@@ -18,10 +18,10 @@
     {
       "id": "issue23-market",
       "title": "Heald Green Christmas Markets",
-      "disposition": "whats_on",
+      "disposition": "whats_on_expired",
       "checked": "2026-11-27",
       "event_id": "heald-green-christmas-market-2026-11-29",
-      "reason": "Existing verified event refreshed; council source does not confirm separate switch-on time."
+      "reason": "Existing verified event refreshed; council source does not confirm separate switch-on time. [Expired and removed from live event data on 2026-11-30; preserved as Issue 23 historical editorial handoff.]"
     },
     {
       "id": "issue23-station",
