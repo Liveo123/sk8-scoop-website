@@ -12,17 +12,16 @@
       22,
       23,
       29,
-      30,
-      31
+      30
     ],
-    "date": "21–23 and 29–31 Dec",
+    "date": "21–23 and 29–30 Dec",
     "venue": "Thorn Grove Primary, SK8 7LD",
     "price": "From £29 short / £34 standard",
     "hours": "9:30–15:30 short; 8:00–18:00 standard",
     "detail": "Reception to Year 6; pack lunch; final price and places at booking.",
     "url": "https://wearelsc.co.uk/holiday-clubs/thorn-grove-primary-school/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
   },
   {
     "name": "Fun Fest · Bramhall",
@@ -41,14 +40,14 @@
       30,
       31
     ],
-    "date": "21–31 Dec (check 28 Dec)",
+    "date": "21–24 and 29–31 Dec",
     "venue": "Queensgate Primary, SK7 1NE",
     "price": "£40 full / £24 half; sibling full day £36",
     "hours": "7:30–18:00; 24 & 31 Dec finish 15:00",
     "detail": "Closed Christmas Day, Boxing Day and New Year's Day. Ask about the 28 Dec substitute bank holiday before booking; voucher/payment transition notice.",
     "url": "https://fun-fest.co.uk/cheview/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
   },
   {
     "name": "LSC · St Winifred’s",
@@ -63,17 +62,16 @@
       22,
       23,
       29,
-      30,
-      31
+      30
     ],
-    "date": "21–23 and 29–31 Dec",
+    "date": "21–23 and 29–30 Dec",
     "venue": "St Winifred’s RC Primary, SK4 3JH",
-    "price": "General LSC rates from £29/£34; confirm",
-    "hours": "Standard 8:00–18:00; confirm short day",
+    "price": "From £29 short / £34 standard",
+    "hours": "9:30–15:30 short; 8:00–18:00 standard",
     "detail": "Reception to Year 6; pack lunch; check price and spaces.",
     "url": "https://wearelsc.co.uk/holiday-clubs/st-winifreds-primary-school/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
   },
   {
     "name": "LSC · Broadstone Hall",
@@ -86,16 +84,18 @@
     "days": [
       21,
       22,
-      23
+      23,
+      29,
+      30
     ],
-    "date": "21–23 Dec",
+    "date": "21–23 and 29–30 Dec",
     "venue": "Broadstone Hall Primary, SK4 5JD",
     "price": "£27 short / £31 standard",
     "hours": "9:30–15:30 short; 8:00–17:00 standard",
     "detail": "Reception to Year 6; pack lunch; confirm current booking.",
     "url": "https://wearelsc.co.uk/holiday-clubs/broadstone-hall-primary-school/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
   },
   {
     "name": "LSC · St Catherine’s",
@@ -110,17 +110,83 @@
       22,
       23,
       29,
-      30,
-      31
+      30
     ],
-    "date": "21–23 and 29–31 Dec",
+    "date": "21–23 and 29–30 Dec",
     "venue": "St Catherine’s Primary School, Didsbury",
     "price": "Confirm price at booking",
     "hours": "Confirm session options",
     "detail": "Reception to Year 6; check exact venue address, dates and charges.",
     "url": "https://wearelsc.co.uk/holiday-clubs/st-catherines-primary-school/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
+  },
+  {
+    "name": "Junior Sport Stars · Christmas gymnastics",
+    "area": "Heaton Mersey",
+    "type": "Gymnastics",
+    "ages": [
+      5,
+      14
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "date": "21–23 Dec",
+    "venue": "Sunaco House, SK4 3EF",
+    "price": "£32 a day / £90 for three days",
+    "hours": "9:00–15:00; early 8:15 (+£3), late until 16:00 (+£4)",
+    "detail": "Gymnastics activities for beginners and experienced children. The holiday booking page lists this Christmas block; check specific days and collection instructions with the organiser.",
+    "url": "https://junior-sport-stars.classforkids.io/camp/297",
+    "source": "Organiser’s dated booking page",
+    "checked": "2 December 2026"
+  },
+  {
+    "name": "Progressive Sports · Christmas activity camp",
+    "area": "Heaton Chapel",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "date": "21–24 Dec",
+    "venue": "St Anne’s RC Voluntary Academy, SK4 2QP",
+    "price": "£25 a day / £75 for the advertised block",
+    "hours": "9:30–15:00 or 9:30–13:30; check your day",
+    "detail": "Sports, games and Christmas crafts. Some days may have shorter hours; confirm the selected session before booking.",
+    "url": "https://progressive-sports-manchester.classforkids.io/camp/435",
+    "source": "Organiser’s dated booking page",
+    "checked": "2 December 2026"
+  },
+  {
+    "name": "Progressive Sports · 1:1 SEND Christmas camp",
+    "area": "Heaton Chapel",
+    "type": "1:1 SEND",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "date": "21–23 Dec",
+    "venue": "St Anne’s RC Voluntary Academy, SK4 2QP",
+    "price": "£100 a day / £300 for three days",
+    "hours": "10:00–14:00",
+    "detail": "Separate 1:1 option for children with SEND. The organiser contacts families before camp to agree support. Confirm arrangements and availability directly.",
+    "url": "https://progressive-sports-manchester.classforkids.io/camp/436",
+    "source": "Organiser’s dated booking page",
+    "checked": "2 December 2026"
   },
   {
     "name": "UK Sports · Pre-Academy",
@@ -137,7 +203,7 @@
     "detail": "U7–U8 football groups; confirm age/season eligibility, late collection and costs.",
     "url": "https://www.uksportscoaching.co.uk/christmas-football-camps-stockport-2026",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
   },
   {
     "name": "UK Sports · Striker",
@@ -155,7 +221,7 @@
     "detail": "U7–U11 groups; confirm age/season eligibility, late collection and costs.",
     "url": "https://www.uksportscoaching.co.uk/christmas-football-camps-stockport-2026",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
   },
   {
     "name": "UK Sports · Technical Futsal",
@@ -172,7 +238,7 @@
     "detail": "U7–U12 groups; confirm age/season eligibility, late collection and costs.",
     "url": "https://www.uksportscoaching.co.uk/christmas-football-camps-stockport-2026",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
   },
   {
     "name": "UK Sports · Goalkeeper",
@@ -189,6 +255,26 @@
     "detail": "U7–U11 groups; confirm age/season eligibility, late collection and costs.",
     "url": "https://www.uksportscoaching.co.uk/christmas-football-camps-stockport-2026",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "2 December 2026"
+  },
+  {
+    "name": "Rascals · Nativity holiday camp",
+    "area": "Timperley",
+    "type": "Performing arts",
+    "ages": [
+      4,
+      12
+    ],
+    "days": [
+      22
+    ],
+    "date": "22 Dec",
+    "venue": "Timperley Methodist Church, WA15 7UG",
+    "price": "£28; additional siblings £21 each",
+    "hours": "10:00–15:00",
+    "detail": "A one-day drama, dance and craft club for ages 4–12. Parents and carers are invited back at 14:45 for the performance.",
+    "url": "https://rascals-timperley.classforkids.io/camp/12",
+    "source": "Organiser’s dated booking page",
+    "checked": "2 December 2026"
   }
 ]
