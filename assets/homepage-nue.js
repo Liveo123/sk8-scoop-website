@@ -205,11 +205,16 @@
   const renderExplore = data => {
     const grid = document.querySelector('[data-explore-grid]');
     if (!grid) return;
+    // Retain the two homepage-only illustrations from the accessible static fallback
+    // when live category metadata hydrates the grid.
+    const homepageArt = new Map([...grid.querySelectorAll('a[data-home-local-art]')]
+      .map(link => [link.getAttribute('href'), link.querySelector('img.home-local-art')]));
     grid.innerHTML = '';
 
     (data.explore || []).forEach(item => {
       const isOpen = item.status === 'OPEN' && item.href;
-      const hasPhoto = item.visual === 'photo' && item.image;
+      const localIllustration = isOpen && homepageArt.get(item.href);
+      const hasPhoto = localIllustration || (item.visual === 'photo' && item.image);
       const node = document.createElement(isOpen ? 'a' : 'div');
       node.className = `reader-explore-tile${isOpen ? '' : ' is-soon'}`;
       if (isOpen) node.href = item.href;
@@ -217,7 +222,10 @@
       const visual = document.createElement('span');
       visual.className = `reader-explore-visual ${hasPhoto ? 'reader-explore-photo' : 'reader-explore-editorial-fallback'}`;
       visual.setAttribute('aria-hidden', 'true');
-      if (hasPhoto) {
+      if (localIllustration) {
+        node.setAttribute('data-home-local-art','');
+        visual.appendChild(localIllustration);
+      } else if (hasPhoto) {
         if (item.fit === 'contain') {
           visual.classList.add('is-guide-logo');
           visual.style.backgroundImage = `url("${item.image}")`;

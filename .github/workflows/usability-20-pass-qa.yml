@@ -61,6 +61,7 @@ jobs:
           base="https://${slug}.previews.sk8scoop.com"
           for attempt in $(seq 1 24); do
             if curl -fsSL --max-time 25 "$base/" -o /tmp/sk8-ux-home.html 2>/dev/null &&
+               curl -fsSL --max-time 25 "$base/assets/homepage-nue.js?v=home-art-1" -o /tmp/sk8-ux-home-nue.js 2>/dev/null &&
                curl -fsSL --max-time 25 "$base/whats-on/" -o /tmp/sk8-ux-whatson.html 2>/dev/null &&
                curl -fsSL --max-time 25 "$base/assets/site.js" -o /tmp/sk8-ux-site.js 2>/dev/null &&
                curl -fsSL --max-time 25 "$base/assets/reader-first.css" -o /tmp/sk8-ux-reader.css 2>/dev/null &&
@@ -69,6 +70,8 @@ jobs:
                curl -fsSL --max-time 25 "$base/assets/homepage-visual-refresh-20261024.css" -o /tmp/sk8-ux-refresh.css 2>/dev/null &&
                curl -fsSL --max-time 25 "$base/assets/homepage-52-adventures-image.css" -o /tmp/sk8-ux-adventure.css 2>/dev/null &&
                curl -fsSL --max-time 25 "$base/data/events.json" -o /tmp/sk8-ux-events.json 2>/dev/null &&
+               cmp -s index.html /tmp/sk8-ux-home.html &&
+               cmp -s assets/homepage-nue.js /tmp/sk8-ux-home-nue.js &&
                cmp -s assets/site.js /tmp/sk8-ux-site.js &&
                cmp -s assets/reader-first.css /tmp/sk8-ux-reader.css &&
                cmp -s assets/whats-on.js /tmp/sk8-ux-whatson.js &&
@@ -81,7 +84,7 @@ jobs:
                grep -Fq 'homepage-52-adventures-image.css' /tmp/sk8-ux-home.html &&
                grep -Fq 'data-event-audience="family"' /tmp/sk8-ux-whatson.html; then
               echo "PREVIEW_URL=$base" >> "$GITHUB_ENV"
-              echo "Verified preview exact JS/CSS bytes: $base/"
+              echo "Verified preview exact HTML/JS/CSS bytes: $base/"
               exit 0
             fi
             echo "Preview not yet at checked-out source revision (attempt $attempt/24)"

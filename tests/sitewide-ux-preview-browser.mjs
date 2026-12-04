@@ -472,6 +472,98 @@ try {
   await screenshot('desktop-search-1366.png');
 
 
+
+  // Homepage resource shelf: inspect the exact source and verify the reader order at three widths.
+  const shelfSource=await readFile('index.html');
+  const shelfResponse=await fetch(BASE+'/',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  check('Home resource shelf uses exact checked-out HTML',shelfResponse.ok&&(await shelfResponse.text())===shelfSource.toString());
+  for (const [width,height,mobile] of [[320,720,true],[390,844,true],[1366,900,false]]) {
+    await viewport(width,height,mobile);
+    await navigate('/');
+    await waitFor("Boolean(document.querySelector('.home-resource-grid'))",'resource shelf at '+width+'px');
+    await evaluate("document.querySelector('.home-resources-section').scrollIntoView({block:'start',behavior:'instant'});true");
+    await waitFor("!document.querySelector('.home-seasonal-feature') || Boolean(document.querySelector('.home-seasonal-art img')?.naturalWidth)",'seasonal raster artwork at '+width+'px',14000);
+    const shelf=await evaluate(`(() => {
+      const section=document.querySelector('.home-resources-section');
+      const feature=section.querySelector('.home-seasonal-feature');
+      const grid=section.querySelector('.home-resource-grid');
+      const cards=[...grid.children];
+      const box=e=>{const r=e?.getBoundingClientRect();return r&&[r.left,r.top,r.right,r.bottom,r.width,r.height]};
+      const cta=feature?.querySelector('.home-seasonal-cta');
+      const ctaBox=box(cta);
+      const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      const art=feature?.querySelector('img');
+      return {
+        scroll:document.documentElement.scrollWidth,width:innerWidth,client:document.documentElement.clientWidth,viewportHeight:innerHeight,
+        titles:cards.map(e=>e.querySelector('h3')?.textContent),
+        cards:cards.map(box),cover:box(section.querySelector('.reader-latest-cover')),
+        currentIssue:cards[0]?.querySelector('.button')?.getAttribute('href'),
+        feature:box(feature),heading:box(feature?.querySelector('h3')),
+        title:feature?.querySelector('h3')?.textContent,cta:ctaBox,href:cta?.href,
+        art:art?.complete&&art?.naturalWidth>0,grid:box(grid),active:day<='2027-01-03'
+      };
+    })()`);
+    const [first,second,third]=shelf.cards;
+    check(width+'px homepage resource shelf gives the direct seasonal action priority without crowding existing guides',
+      shelf.width===width&&shelf.scroll<=shelf.client+2&&shelf.cards.length===3&&
+      /^Issue \d+$/.test(shelf.titles[0])&&shelf.titles[1]==='Free & Cheap Guide'&&shelf.titles[2]==='52 Adventures'&&
+      /^\/issues\/issue-\d+\/$/.test(shelf.currentIssue)&&shelf.cover?.[5]<=130&&
+      (mobile?first[3]<=second[1]&&second[3]<=third[1]:
+        Math.abs(first[1]-second[1])<2&&Math.abs(second[1]-third[1])<2&&first[2]<second[0]&&second[2]<third[0])&&
+      (shelf.active?Boolean(shelf.feature&&shelf.title==='Christmas & New Year Guide'&&shelf.art&&
+        shelf.feature[3]<=shelf.grid[1]&&shelf.heading?.[3]<=shelf.cta?.[1]&&shelf.cta?.[1]>=0&&
+        shelf.cta?.[3]<=shelf.viewportHeight&&shelf.cta?.[5]>=44&&shelf.cta?.[2]<=shelf.client+1&&
+        shelf.href==='https://sk8-christmas-guide-2026.sk8scoop-3277.chatgpt.site/'):!shelf.feature),
+      JSON.stringify(shelf));
+    await screenshot(width+'-home-resource-shelf.png');
+  }
+  // The six requested homepage cards are the only users of these original assets.
+  const categories = ['cheadle','cheadle-hulme','gatley','heald-green','kids-family','outdoors'];
+  const homeScript='/assets/homepage-nue.js';
+  const homeScriptPreview=await fetch(BASE+homeScript+'?v=home-art-1',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  check('Homepage category hydration uses the exact checked-out script',
+    homeScriptPreview.ok&&(await homeScriptPreview.text())===(await readFile('.'+homeScript,'utf8')));
+  const assetPairs=await Promise.all(categories.map(async name=>{
+    const path='/assets/images/home-local/'+name+'.webp';
+    const [expected,response]=await Promise.all([readFile('.'+path),fetch(BASE+path,{cache:'no-store',signal:AbortSignal.timeout(15000)})]);
+    const served=Buffer.from(await response.arrayBuffer());
+    return { name, bytes:served.length, matches:response.ok&&response.headers.get('content-type')?.includes('image/webp')&&expected.equals(served) };
+  }));
+  check('All six compressed local illustrations match the checked-out WebP files',
+    assetPairs.every(x=>x.matches&&x.bytes<80000)&&assetPairs.reduce((n,x)=>n+x.bytes,0)<350000,
+    JSON.stringify(assetPairs));
+  for (const [width,height,mobile] of [[320,780,true],[390,844,true],[1366,900,false]]) {
+    await viewport(width,height,mobile);
+    await navigate('/?illustrated-home-qa='+width);
+    await waitFor("Boolean(document.querySelector('[data-explore-grid] a[data-home-local-art]'))",'two illustrated category covers on homepage');
+    await evaluate("document.querySelector('#your-area').scrollIntoView({block:'start',behavior:'instant'});true");
+    await waitFor("[...document.querySelectorAll('#your-area img.home-local-art')].every(img=>img.complete&&img.naturalWidth>0)",'four village illustrations at '+width);
+    await screenshot(width+'-home-locality-illustrations.png');
+    await evaluate("document.querySelector('[data-explore-grid]').scrollIntoView({block:'start',behavior:'instant'});true");
+    await waitFor("[...document.querySelectorAll('[data-explore-grid] img.home-local-art')].every(img=>img.complete&&img.naturalWidth>0)",'two illustrated category covers at '+width);
+    const artwork=await evaluate(`(() => {
+      const titles=['Cheadle','Cheadle Hulme','Gatley','Heald Green','Kids & Family','Outdoors'];
+      const path=['/cheadle/','/cheadle-hulme/','/gatley/','/heald-green/','/kids-family/','/outdoors/'];
+      const cards=[...document.querySelectorAll('#your-area .home-locality-links a,[data-explore-grid] a[data-home-local-art]')];
+      const w=document.documentElement.clientWidth;
+      return {fits:document.documentElement.scrollWidth<=w+1,
+       cards:cards.map((a,i)=>{
+        const art=a.querySelector('img.home-local-art'), label=a.querySelector(i<4?'span':'.reader-explore-copy strong');
+        const r=a.getBoundingClientRect(),pageArt=art.getBoundingClientRect(),text=label.getBoundingClientRect();
+        return { matches:a.getAttribute('href')===path[i]&&label.textContent.trim()===titles[i],
+         shown:art.complete&&art.naturalWidth>300&&art.getAttribute('alt')===''&&art.loading==='lazy'&&art.currentSrc.includes('/home-local/'),
+         usable:r.height>=100 && r.left>=0 && r.right<=w+1 && pageArt.width>=100&&pageArt.height>=90&&getComputedStyle(art).objectFit==='cover',
+         clear:text.height>=12 && text.left>=r.left && text.right<=r.right+1 && (i<4?pageArt.bottom<=text.top+1:pageArt.bottom<=text.top+1||pageArt.right<=text.left+1) };
+       })
+      };
+    })()`);
+    check(width+'px: all six linked illustrations decode, have readable independent labels and fit the viewport',
+      artwork.fits&&artwork.cards.length===6&&artwork.cards.every(x=>x.matches&&x.shown&&x.usable&&x.clear),
+      JSON.stringify(artwork));
+    await screenshot(width+'-home-category-illustrations.png');
+  }
+
+
   // Issue 24: test the exact polished HTML and the actual narrow layout.
   const editionRoute='/issues/issue-24/';
   const editionSource=await readFile('issues/issue-24/index.html');
