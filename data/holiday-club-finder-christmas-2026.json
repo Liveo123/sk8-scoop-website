@@ -12,17 +12,56 @@
       22,
       23,
       29,
-      30,
-      31
+      30
     ],
-    "date": "21–23 and 29–31 Dec",
+    "date": "21–23 and 29–30 Dec",
     "venue": "Thorn Grove Primary, SK8 7LD",
     "price": "From £29 short / £34 standard",
     "hours": "9:30–15:30 short; 8:00–18:00 standard",
     "detail": "Reception to Year 6; pack lunch; final price and places at booking.",
     "url": "https://wearelsc.co.uk/holiday-clubs/thorn-grove-primary-school/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "SportsCool Cheshire · Etchells Primary",
+    "area": "Heald Green",
+    "type": "Multi-activity",
+    "ages": null,
+    "ageLabel": "Check age with SportsCool",
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Etchells Primary School, East Avenue, SK8 3DL",
+    "price": "Check paid booking price; funded places for eligible families",
+    "hours": "Paid: 9am–3.30pm. Funded session: 8.55am–12.55pm",
+    "detail": "Christmas party on 23 December. Funded places use a voucher; the optional funded-session extension is £4.50. Closed 24 December.",
+    "url": "https://www.sportscoolcheshire.org/etchellshc",
+    "source": "Organiser’s Christmas 2026 programme",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "8BY8Football · Handforth Grange",
+    "area": "Handforth",
+    "type": "Multi-activity",
+    "ages": [
+      4,
+      11
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Handforth Grange Primary School, SK9 3NG",
+    "price": "Check price with the organiser",
+    "hours": "Check session times with the organiser",
+    "detail": "Reception to Year 6; confirm the Christmas session and places with 8BY8Football.",
+    "url": "https://8by8football.classforkids.io/camp/152",
+    "source": "Organiser’s booking listing",
+    "checked": "4 December 2026"
   },
   {
     "name": "Fun Fest · Bramhall",
@@ -51,6 +90,91 @@
     "checked": "26 November 2026"
   },
   {
+    "name": "Edstart South Manchester · Christmas Escape Days",
+    "area": "Wythenshawe",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      14
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Ringway Primary School, M22 0WW",
+    "price": "£20/day or £45 for the block",
+    "hours": "9am–3pm; early and late options cost extra",
+    "detail": "Holiday activities at Ringway Primary. Bring a packed lunch and check optional extended hours when booking.",
+    "url": "https://edstart-south-mcr.classforkids.io/camp/84",
+    "source": "Organiser booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Edstart South Manchester · St Peter’s",
+    "area": "Wythenshawe",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      14
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "St Peter’s Catholic Primary, Firbank Road, M23 2YS",
+    "price": "£20/day or £75 for the block",
+    "hours": "9am–3pm; Christmas Eve ends at 2pm",
+    "detail": "Christmas Escape Days. Extended care is extra; confirm the hours when booking.",
+    "url": "https://edstart-south-mcr.classforkids.io/camp/83",
+    "source": "Organiser’s booking listing",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Progressive Sports · Baguley Hall",
+    "area": "Wythenshawe",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "Baguley Hall Primary School, M23 1LB",
+    "price": "Check live booking price",
+    "hours": "Check hours at booking",
+    "detail": "The organiser advertises a Christmas multi-activity camp. Check hours, price, eligibility and remaining places.",
+    "url": "https://progressive-sports-manchester.classforkids.io/camp/438",
+    "source": "Organiser’s Christmas programme or booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "SportsCool Cheshire · SS John Fisher & Thomas More",
+    "area": "Benchill",
+    "type": "Multi-activity",
+    "ages": null,
+    "ageLabel": "Check age with SportsCool",
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "SS John Fisher & Thomas More, Woodhouse Lane, M22 9NW",
+    "price": "Check paid price; Manchester HAF for eligible children",
+    "hours": "9am–3.30pm on 21–23 Dec; 9am–1pm on 24 Dec",
+    "detail": "Christmas Eve party finishes at 1pm. Check age and funded eligibility with the organiser.",
+    "url": "https://www.sportscoolcheshire.org/mcr",
+    "source": "Organiser’s Christmas 2026 programme",
+    "checked": "4 December 2026"
+  },
+  {
     "name": "LSC · St Winifred’s",
     "area": "Heaton Mersey",
     "type": "Multi-activity",
@@ -63,17 +187,37 @@
       22,
       23,
       29,
-      30,
-      31
+      30
     ],
-    "date": "21–23 and 29–31 Dec",
+    "date": "21–23 and 29–30 Dec",
     "venue": "St Winifred’s RC Primary, SK4 3JH",
     "price": "General LSC rates from £29/£34; confirm",
     "hours": "Standard 8:00–18:00; confirm short day",
     "detail": "Reception to Year 6; pack lunch; check price and spaces.",
     "url": "https://wearelsc.co.uk/holiday-clubs/st-winifreds-primary-school/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Junior Sport Stars · Christmas gymnastics",
+    "area": "Heaton Mersey",
+    "type": "Gymnastics",
+    "ages": [
+      5,
+      14
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Sunaco House, Bletchley Road, SK4 3EF",
+    "price": "£32/day or £90 for three days",
+    "hours": "9am–3pm; early and late options cost extra",
+    "detail": "Gymnastics-based activities for beginners and more experienced gymnasts.",
+    "url": "https://junior-sport-stars.classforkids.io/camp/297",
+    "source": "Organiser booking page",
+    "checked": "4 December 2026"
   },
   {
     "name": "LSC · Broadstone Hall",
@@ -86,16 +230,40 @@
     "days": [
       21,
       22,
-      23
+      23,
+      29,
+      30
     ],
-    "date": "21–23 Dec",
+    "date": "21–23 and 29–30 Dec",
     "venue": "Broadstone Hall Primary, SK4 5JD",
     "price": "£27 short / £31 standard",
     "hours": "9:30–15:30 short; 8:00–17:00 standard",
     "detail": "Reception to Year 6; pack lunch; confirm current booking.",
     "url": "https://wearelsc.co.uk/holiday-clubs/broadstone-hall-primary-school/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Progressive Sports · St Anne’s",
+    "area": "Heaton Chapel",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "St Anne’s RC Voluntary Academy, SK4 2QP",
+    "price": "Check price with the organiser",
+    "hours": "Check session times with the organiser",
+    "detail": "Christmas multi-activity camp. Confirm the length of the session and places with the organiser.",
+    "url": "https://progressive-sports-manchester.classforkids.io/camp/435",
+    "source": "Organiser’s booking listing",
+    "checked": "4 December 2026"
   },
   {
     "name": "LSC · St Catherine’s",
@@ -110,17 +278,16 @@
       22,
       23,
       29,
-      30,
-      31
+      30
     ],
-    "date": "21–23 and 29–31 Dec",
+    "date": "21–23 and 29–30 Dec",
     "venue": "St Catherine’s Primary School, Didsbury",
     "price": "Confirm price at booking",
     "hours": "Confirm session options",
     "detail": "Reception to Year 6; check exact venue address, dates and charges.",
     "url": "https://wearelsc.co.uk/holiday-clubs/st-catherines-primary-school/",
     "source": "Operator programme and booking information",
-    "checked": "26 November 2026"
+    "checked": "4 December 2026"
   },
   {
     "name": "UK Sports · Pre-Academy",
@@ -190,5 +357,197 @@
     "url": "https://www.uksportscoaching.co.uk/christmas-football-camps-stockport-2026",
     "source": "Operator programme and booking information",
     "checked": "26 November 2026"
+  },
+  {
+    "name": "Rocket Holiday Camps · CHS South",
+    "area": "Chorlton",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "CHS South, Mauldeth Road West, M21 7SX",
+    "price": "From £32.50 per session",
+    "hours": "8.15am–5pm",
+    "detail": "Sports, performing arts and problem-solving activities. Bring a nut-free packed lunch.",
+    "url": "https://enrolmy.com/rocket-holiday-camps/activity/54-Christmas_Holiday_Camps_Chorlton",
+    "source": "Organiser booking page",
+    "checked": "4 December 2026",
+    "ageLabel": "School Years 1–7"
+  },
+  {
+    "name": "Altrincham FC Elite Coaching · St Ambrose",
+    "area": "Hale Barns",
+    "type": "Football",
+    "ages": [
+      7,
+      16
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "St Ambrose College, Hale Barns, WA15 0HE",
+    "price": "£35 per day",
+    "hours": "9am–3pm",
+    "detail": "Football coaching camp. Check times and available places with the club before booking.",
+    "url": "https://altrinchamfc.com/pages/2026-27-elite-coaching-camps",
+    "source": "Club’s 2026–27 camp programme",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "The Outdoors Project · Altrincham CE Primary",
+    "area": "Altrincham",
+    "type": "Outdoor activities",
+    "ages": [
+      5,
+      11
+    ],
+    "days": [
+      21,
+      22
+    ],
+    "venue": "Altrincham CE Primary School, WA14 4DS",
+    "price": "£39.50 per day",
+    "hours": "8.45am–3.15pm",
+    "detail": "Festive outdoor activities; follow the hours listed against the specific booking.",
+    "url": "https://www.theoutdoorsproject.co.uk/dates/?courseType=Event&franchiseId=17",
+    "ageLabel": "School Years 1–6",
+    "source": "Organiser’s Christmas programme or booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Aim 4 Hope · Broomwood Christmas HAF",
+    "area": "Timperley",
+    "type": "Multi-activity",
+    "ages": [
+      4,
+      13
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "Broomwood Community Wellbeing Centre, WA15 7JU",
+    "price": "Free for eligible Trafford HAF children",
+    "hours": "10am–2pm",
+    "detail": "Trafford HAF eligibility applies. A meal is included; check the booking page for eligibility and places.",
+    "url": "https://eequ.org/book/hope-christmas-camp-with-aim-4-hope-cic-37169",
+    "source": "Organiser’s Christmas programme or booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Rocket Holiday Camps · Sale Grammar",
+    "area": "Sale",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Sale Grammar School, Marsland Road, M33 3NH",
+    "price": "From £35 per session",
+    "hours": "8.15am–5pm",
+    "detail": "Sports, performing arts and problem-solving activities. Bring a nut-free packed lunch.",
+    "url": "https://enrolmy.com/rocket-holiday-camps/activity/53-Christmas_Holiday_Camps_Sale",
+    "source": "Organiser booking page",
+    "checked": "4 December 2026",
+    "ageLabel": "School Years 1–7"
+  },
+  {
+    "name": "Grip Adventure · Christmas outdoor HAF",
+    "area": "Sale",
+    "type": "Outdoor activities",
+    "ages": [
+      5,
+      16
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Walton Park, Sale, M33 4AW",
+    "price": "Free for eligible Trafford HAF children",
+    "hours": "9am–1pm; check extra sessions at booking",
+    "detail": "Trafford HAF eligibility applies. The organiser lists different maximum ages in different places, so ask if your child is 17.",
+    "url": "https://eequ.org/book/christmas-haf-outdoor-adventure-camp-with-andrew-jenkinson-25912",
+    "source": "Organiser’s Christmas programme or booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Go Active · St Mary’s Primary",
+    "area": "Levenshulme",
+    "type": "Multi-activity",
+    "ages": [
+      3,
+      11
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "St Mary’s Primary School, Levenshulme, M19 2QW",
+    "price": "Check price in the organiser’s schedule",
+    "hours": "Check full- and half-day options with the organiser",
+    "detail": "Christmas camp. Check which session length applies for your child’s age.",
+    "url": "https://go-active.classforkids.io/camps",
+    "source": "Organiser’s published schedule",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Progressive Sports · 1:1 SEND Christmas camp",
+    "area": "Heaton Chapel",
+    "type": "1:1 SEND",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "date": "21–23 Dec",
+    "venue": "St Anne’s RC Voluntary Academy, SK4 2QP",
+    "price": "£100 a day / £300 for three days",
+    "hours": "10:00–14:00",
+    "detail": "Separate 1:1 option for children with SEND. The organiser contacts families before camp to agree support. Confirm arrangements and availability directly.",
+    "url": "https://progressive-sports-manchester.classforkids.io/camp/436",
+    "source": "Organiser’s dated booking page",
+    "checked": "2 December 2026"
+  },
+  {
+    "name": "Rascals · Nativity holiday camp",
+    "area": "Timperley",
+    "type": "Performing arts",
+    "ages": [
+      4,
+      12
+    ],
+    "days": [
+      22
+    ],
+    "date": "22 Dec",
+    "venue": "Timperley Methodist Church, WA15 7UG",
+    "price": "£28; additional siblings £21 each",
+    "hours": "10:00–15:00",
+    "detail": "A one-day drama, dance and craft club for ages 4–12. Parents and carers are invited back at 14:45 for the performance.",
+    "url": "https://rascals-timperley.classforkids.io/camp/12",
+    "source": "Organiser’s dated booking page",
+    "checked": "2 December 2026"
   }
 ]
