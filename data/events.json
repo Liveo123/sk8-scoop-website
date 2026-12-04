@@ -168,24 +168,6 @@
     "status": "verified"
   },
   {
-    "status": "verified",
-    "checked": "2026-11-20",
-    "id": "stockroom-winter-creative-networking-2026-12-03",
-    "title": "Winter creative networking at Stockroom",
-    "date": "2026-12-03",
-    "time": "16:00",
-    "date_mode": "single",
-    "area": "Stockport",
-    "venue": "Stockroom, Merseyway Shopping Centre, Stockport SK1 1PR",
-    "cost": "Free; RSVP requested",
-    "cost_type": "free",
-    "category": "Arts / Community",
-    "description": "Free creative networking session hosted by Armani Syed on Thursday 3 December, 4–5.30pm in Stockroom's Living Room. Aimed at people who want to meet fellow creatives; RSVP via the event page.",
-    "source_url": "https://www.stockroomsk.co.uk/events/winter-creative-networking?date=2026-12-03",
-    "verification": "ORGANISER_OR_VENUE_PRIMARY_DATE_SPECIFIC_2026_11_20",
-    "end_time": "17:30"
-  },
-  {
     "id": "quarry-bank-enchanted-winter-walk-2026-dec",
     "title": "Enchanted Winter Walk at Quarry Bank",
     "status": "verified",
@@ -508,23 +490,5 @@
     "description": "Stockroom's free Christmas storytime with Father Christmas has two sessions on Wednesday 23 December, at 11am and 2pm. Drop-in, no advance booking indicated on the venue listing. Check before travelling in case space is limited.",
     "source_url": "https://www.stockroomsk.co.uk/events/father-christmas-storytime-special?date=2026-12-23",
     "verification": "ORGANISER_OR_VENUE_PRIMARY_DATE_SPECIFIC_2026_11_20"
-  },
-  {
-    "id": "stockport-town-hall-christmas-fayre-2026-12-03",
-    "title": "Stockport Town Hall Christmas Fayre",
-    "status": "verified",
-    "date": "2026-12-03",
-    "date_mode": "single",
-    "time": "12:00",
-    "end_time": "18:00",
-    "area": "Stockport",
-    "venue": "Stockport Town Hall, Edward Street, SK1 3DQ",
-    "cost": "Free entry; Santa grotto costs extra",
-    "cost_type": "free",
-    "category": "Market / Community",
-    "description": "Festive stalls, live entertainment and a silent disco at Stockport Town Hall. Free entry; check the organiser for grotto details.",
-    "source_url": "https://www.stockport.gov.uk/events/christmas-fayre",
-    "checked": "2026-11-27",
-    "verification": "STOCKPORT_COUNCIL_ORGANISER_SUBMITTED_LISTING_2026_11_27"
   }
 ]
