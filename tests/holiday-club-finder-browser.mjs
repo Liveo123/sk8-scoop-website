@@ -85,7 +85,11 @@ try {
   if (!seasonExpired) {
   check(await evalJS("document.querySelectorAll('#club-list .club-card a[href^=\"https://\"]').length===9"),'9 provider detail links, HTTPS');
   check(await evalJS("Boolean(document.getElementById('finder-join-free')) && document.getElementById('finder-join-free').getAttribute('href')==='/join/'"),'Optional newsletter continuation');
-  check(await evalJS("document.querySelector('.finder-help')?.textContent.includes('HAF')"),'Official HAF guidance visible');
+  check(await evalJS("document.querySelector('.finder-help a')?.href===\"https://www.stockport.gov.uk/information-for-parents-and-carers-haf/about-the-haf-programme\""),'Official HAF guidance URL is canonical');
+  check(await evalJS("!document.getElementById('expired') && !document.body.innerText.includes('These Christmas listings have expired')"),'No visible or attached expired notice while current clubs remain');
+  const sourceHtml=await (await fetch(BASE+'/kids-family/holiday-club-finder/')).text();
+  const noScript=sourceHtml.match(/<noscript>[\s\S]*?<\/noscript>/)?.[0] || '';
+  check(noScript.includes('Turn on JavaScript') && noScript.includes('https://www.stockport.gov.uk/information-for-parents-and-carers-haf/about-the-haf-programme') && !noScript.includes('wearelsc.co.uk'), 'No-JavaScript view provides useful evergreen links without booking stale dates');
   check(await evalJS("document.documentElement.scrollWidth<=innerWidth+1"),'No desktop horizontal overflow');
   await screenshot('desktop-all.png');
   check(await setFilter('area','Cheadle Hulme'),'Area filter accepts input');
@@ -141,7 +145,15 @@ try {
   await rpc('Page.navigate',{url:BASE+'/kids-family/what-indoor-play-really-costs/'});
   check(await ready("document.body?.innerText.includes('play trip really cost') && !!document.querySelector('a[href=\\\"/indoor-play/#finder\\\"]')"),'Supporting article and live finder link load');
   await rpc('Page.removeScriptToEvaluateOnNewDocument',{identifier:clock.identifier});
-  await freeze('2027-01-01T12:00:00Z'); seasonExpired=true;
+  const partialClock=await freeze('2026-12-23T12:00:00Z');
+  await rpc('Page.navigate',{url:BASE+'/kids-family/holiday-club-finder/'});
+  check(await ready("document.querySelectorAll('#club-list .club-card').length===8"),'Only clubs with any dates from 23 December remain');
+  check(await evalJS("Array.from(document.getElementById('day').options).filter(o=>['21','22'].includes(o.value)).every(o=>o.hidden&&o.disabled)"),'Elapsed day choices hidden and disabled');
+  check(await evalJS("document.querySelector('.club-card .club-facts dd')?.textContent==='23 and 29–30 Dec'"),'Cards advertise only dates still ahead');
+  await setFilter('day','31');
+  check(await count()===1 && await evalJS("document.querySelector('.club-card h2')?.textContent.includes('Fun Fest')"),'31 December only shows the Fun Fest location');
+  await rpc('Page.removeScriptToEvaluateOnNewDocument',{identifier:partialClock.identifier});
+  await freeze('2027-01-01T00:00:00Z'); seasonExpired=true;
   await goto();
   {
     check(await evalJS("document.getElementById('expired')?.hidden===false && document.getElementById('expired')?.textContent.includes('These Christmas listings have expired')"),
