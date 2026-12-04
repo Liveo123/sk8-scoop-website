@@ -37,6 +37,94 @@
   <link rel="stylesheet" href="assets/usability-pass-20261023.css?v=1" data-sk8-usability-pass>
   <link rel="stylesheet" href="assets/homepage-visual-refresh-20261024.css?v=1">
   <link rel="stylesheet" href="assets/homepage-52-adventures-image.css?v=1">
+
+  <style id="sk8-resource-shelf-styles">
+    /* The homepage resource shelf only: seasonal decision first, compact evergreen cards. */
+    .home-resources-section .home-seasonal-feature{
+      display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:stretch;
+      margin:0 0 17px;overflow:hidden;border:1px solid #143f36;border-radius:16px;
+      background:#103f39;color:#fff8e7;box-shadow:0 10px 25px #203d2a1a;
+    }
+    .home-resources-section .home-seasonal-copy{min-width:0;padding:clamp(18px,3.9vw,43px)}
+    .home-resources-section .home-seasonal-kicker{margin:0 0 8px;color:#f3d997;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .home-resources-section .home-seasonal-copy h3{color:#fff9ed;font:700 clamp(1.82rem,3.6vw,3.05rem)/1.06 Georgia,serif;letter-spacing:-.024em;margin:0 0 .3em;text-wrap:balance;overflow-wrap:anywhere}
+    .home-resources-section .home-seasonal-copy p:not([class]){color:#f1f4ea;max-width:44ch;margin:0 0 13px;line-height:1.48}
+    .home-resources-section a.home-seasonal-cta{
+      box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      max-width:100%;min-height:44px;margin:0;padding:9px 12px;border:1px solid #efd18f;
+      border-radius:7px;background:#f3dcab!important;color:#163c34!important;font-weight:800;
+      line-height:1.25;text-align:left;text-decoration:none;overflow-wrap:anywhere;
+    }
+    .home-resources-section a.home-seasonal-cta:hover{background:#fff3d1!important;text-decoration:underline}
+    .home-resources-section a.home-seasonal-cta:focus-visible{outline:3px solid #ffe4a4;outline-offset:4px}
+    .home-resources-section .home-seasonal-note{margin:8px 0 0;color:#dcebe0;font-size:.83rem}
+    .home-resources-section .home-seasonal-art{position:relative;min-width:0;min-height:180px;margin:0;background:#235044;overflow:hidden}
+    .home-resources-section .home-seasonal-art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%}
+    .home-resources-section .home-seasonal-art figcaption{
+      position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);padding:3px 7px;
+      border-radius:4px;background:#0b302beb;color:#fff9e9;font-size:.68rem;line-height:1.3;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid{
+      grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto!important;
+      align-items:stretch!important;gap:13px!important;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .home-resource-card{
+      display:flex!important;flex-direction:column!important;grid-area:auto!important;
+      min-height:0!important;border-radius:12px!important;box-shadow:0 3px 13px #153b2e12!important;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .reader-latest-cover{
+      display:flex!important;align-items:center;justify-content:space-between;gap:8px;
+      height:125px!important;min-height:125px!important;padding:13px!important;border-bottom:2px solid #e4ba72!important;
+      background:#1f5e53!important;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .reader-latest-cover::after{content:none}
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .reader-latest-cover img{
+      position:static!important;width:clamp(95px,11vw,143px)!important;max-width:59%!important;padding:5px!important;box-shadow:none!important;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .reader-latest-cover .home-issue-label{
+      position:static!important;color:#fff4d7!important;font-size:.73rem!important;letter-spacing:.05em!important;
+      text-align:right;line-height:1.22;margin:0;padding:5px 7px;border:1px solid #b5d4bf;border-radius:5px;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .reader-latest-cover .home-issue-number,
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .reader-latest-cover .home-issue-motto{display:none!important}
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .home-resource-guide .home-resource-visual{
+      width:100%!important;height:125px!important;min-height:125px!important;max-height:125px!important;
+      flex:0 0 125px;border-right:0;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-guide .home-poster{
+      min-height:0!important;height:100%!important;display:flex!important;align-items:flex-start;
+      flex-direction:column;justify-content:center!important;gap:2px!important;padding:10px 12px!important;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-guide .home-poster-headline{font-size:1.78rem!important;line-height:.96!important}
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-guide .home-poster-series,
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-guide .home-poster-foot{font-size:.58rem!important}
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .home-resource-card .home-resource-copy{
+      display:flex!important;flex:1;flex-direction:column;align-items:flex-start;min-width:0;padding:14px!important;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-copy h3{
+      font-family:Georgia,serif;font-size:1.36rem!important;line-height:1.12!important;margin:0 0 5px!important;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-copy p{font-size:.9rem!important;line-height:1.45!important;margin:0 0 10px!important}
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-copy .button{
+      max-width:100%;margin-top:auto;white-space:normal;line-height:1.22!important;overflow-wrap:anywhere;
+    }
+    body.reader-home.homepage-v3.reader-first-mode .home-resources-section .reader-latest-panel .reader-link{margin-top:9px}
+    @media(max-width:850px){
+      body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .reader-latest-panel{grid-column:1/-1!important}
+    }
+    @media(max-width:620px){
+      .home-resources-section .home-seasonal-feature{grid-template-columns:minmax(0,1fr)}
+      .home-resources-section .home-seasonal-art{min-height:142px}
+      .home-resources-section .home-seasonal-copy .home-seasonal-cta{width:100%;text-align:center}
+      body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid{grid-template-columns:minmax(0,1fr)!important}
+      body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .reader-latest-cover,
+      body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .home-resource-guide .home-resource-visual{
+        height:100px!important;min-height:100px!important;max-height:100px!important;flex-basis:100px;
+      }
+    }
+    @media(prefers-reduced-motion:reduce){body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .home-resource-card{transition:none!important}}
+  </style>
 </head>
 <body class="reader-home reader-first-mode" data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -140,12 +228,6 @@
           </a>
         </div>
       </section>
-      <section id="christmas-guide" aria-labelledby="home-christmas-reader-heading" data-expire-after="2027-01-03" style="margin:16px 0;padding:16px;border-radius:14px;background:#103f39;color:#fffaf0">
-        <p style="margin:0 0 4px;color:#f6d78f;font-size:.8rem;font-weight:700">FREE FESTIVE GUIDE · 4 DECEMBER TO 3 JANUARY</p>
-        <h2 id="home-christmas-reader-heading" style="margin:0 0 6px;color:inherit">55 Christmas ideas near SK8</h2>
-        <p style="margin:0 0 8px">Lights walks, pantos and free days out, with prices and booking links.</p>
-        <a href="https://sk8-christmas-guide-2026.sk8scoop-3277.chatgpt.site/" data-track-event="homepage_story_click" data-link-location="christmas-guide" style="min-height:44px;display:inline-flex;align-items:center;border-radius:8px;padding:8px 12px;background:#fff3d6;color:#163c38;font-weight:700;text-underline-offset:3px">Open the free Christmas Guide →</a>
-      </section>
     </div>
 
     <section class="section reader-worth" data-experiment="issue18-home-owned-continuation"><div class="wrap"><div class="section-head reader-section-head home-worth-head"><div><div class="home-section-kicker">Know · Do · Discover</div><h2>3 things worth your attention now</h2><p class="home-section-intro">Sunday travel changes, current events and a local history story from Gatley.</p></div><a class="reader-link home-section-link" href="/whats-on/">Check current events →</a></div><div class="reader-card-grid"><article class="reader-story" data-home-story><div class="reader-story-image dicm-visual"><img class="dicm-art" src="/assets/images/editorial-20261010/SK8-13-useful-updates.webp" alt="General SK8 Scoop transport illustration" loading="lazy"><span class="dicm-mode-label">KNOW THIS</span></div><div class="reader-story-body"><h3>Sunday travel: airport trains and parade road closures</h3><p class="reader-meta">Sun 6 Dec · Gatley · Heald Green · Manchester</p><p data-story-summary>See which airport trains are replaced by buses and where Manchester’s parade affects roads and parking.</p><a class="reader-link" href="/issues/issue-24/#sunday-travel" data-track-event="homepage_story_click" data-link-location="home-three-picks">Check Sunday travel changes →</a></div></article><article class="reader-story" data-home-story><div class="reader-story-image" style="background-image:url('/assets/images/nue/explore-outdoors.webp')"><span class="dicm-mode-label">PLAN THIS WEEKEND</span></div><div class="reader-story-body"><h3>What’s on around SK8 this weekend?</h3><p class="reader-meta">Cheadle · Cheadle Hulme · Gatley · Heald Green</p><p data-story-summary>Browse current dates, prices and booking information for local events and activities. Check the organiser’s latest details before heading out.</p><a class="reader-link" href="/whats-on/?filter=weekend" data-nue-link data-nue-type="current-events" data-track-event="homepage_story_click" data-link-location="home-three-picks">See this weekend’s listings →</a></div></article><article class="reader-story" data-home-story><div class="reader-story-image dicm-visual"><img class="dicm-art" src="/assets/images/editorial-20261010/SK8-12-local-history.webp" alt="General SK8 Scoop local-history illustration" loading="lazy"><span class="dicm-mode-label orange-label">DISCOVER THIS</span></div><div class="reader-story-body"><h3>The Gatley children who paid for a church font</h3><p class="reader-meta">Gatley · Local history</p><p data-story-summary>The children collected 3,000 pennies for St James’s stone font. Find out where the bricks came from and why the church began with chairs.</p><a class="reader-link" href="/local-history/gatley-st-james-font/" data-track-event="homepage_story_click" data-link-location="home-three-picks">Read Gatley’s 3,000-pennies story →</a></div></article></div></div></section>
@@ -186,6 +268,19 @@
           <div><div class="home-section-kicker">Keep going</div><h2>What would be useful today?</h2></div>
           <a class="reader-link home-section-link" href="guides/">See all guides →</a>
         </div>
+        <section class="home-seasonal-feature" id="christmas-guide" aria-labelledby="home-christmas-reader-heading" data-expire-after="2027-01-03">
+          <div class="home-seasonal-copy">
+            <p class="home-seasonal-kicker">55 local ideas · 4 December to 3 January</p>
+            <h3 id="home-christmas-reader-heading">Christmas &amp; New Year Guide</h3>
+            <p>Find lights walks, pantos and free days out around SK8. Compare dates and prices, then follow the booking links.</p>
+            <a class="button home-seasonal-cta" href="https://sk8-christmas-guide-2026.sk8scoop-3277.chatgpt.site/" data-track-event="homepage_story_click" data-link-location="christmas-guide">Open the free Christmas &amp; New Year Guide <span aria-hidden="true">→</span></a>
+            <p class="home-seasonal-note">No signup needed</p>
+          </div>
+          <figure class="home-seasonal-art">
+            <img src="https://sk8-christmas-guide-2026.sk8scoop-3277.chatgpt.site/assets/hero.webp" alt="Illustrated village green at dusk with a Christmas tree, market stalls and lights." width="1320" height="880" loading="lazy" decoding="async">
+            <figcaption>SK8 Scoop illustration · imagined scene</figcaption>
+          </figure>
+        </section>
         <div class="home-resource-grid">
           <article class="home-resource-card reader-latest-panel">
             <div class="reader-latest-cover"><img src="assets/sk8-scoop-logo.webp" alt="SK8 Scoop"><span class="home-issue-label">ISSUE 24</span><strong class="home-issue-number" aria-hidden="true" data-current-issue-number>24</strong><small class="home-issue-motto" aria-hidden="true">THE WEEK<br>IN SK8</small></div>

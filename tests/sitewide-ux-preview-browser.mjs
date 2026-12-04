@@ -472,6 +472,52 @@ try {
   await screenshot('desktop-search-1366.png');
 
 
+
+  // Homepage resource shelf: inspect the exact source and verify the reader order at three widths.
+  const shelfSource=await readFile('index.html');
+  const shelfResponse=await fetch(BASE+'/',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  check('Home resource shelf uses exact checked-out HTML',shelfResponse.ok&&(await shelfResponse.text())===shelfSource.toString());
+  for (const [width,height,mobile] of [[320,720,true],[390,844,true],[1366,900,false]]) {
+    await viewport(width,height,mobile);
+    await navigate('/');
+    await waitFor("Boolean(document.querySelector('.home-resource-grid'))",'resource shelf at '+width+'px');
+    await evaluate("document.querySelector('.home-resources-section').scrollIntoView({block:'start',behavior:'instant'});true");
+    await waitFor("!document.querySelector('.home-seasonal-feature') || Boolean(document.querySelector('.home-seasonal-art img')?.naturalWidth)",'seasonal raster artwork at '+width+'px',14000);
+    const shelf=await evaluate(`(() => {
+      const section=document.querySelector('.home-resources-section');
+      const feature=section.querySelector('.home-seasonal-feature');
+      const grid=section.querySelector('.home-resource-grid');
+      const cards=[...grid.children];
+      const box=e=>{const r=e?.getBoundingClientRect();return r&&[r.left,r.top,r.right,r.bottom,r.width,r.height]};
+      const cta=feature?.querySelector('.home-seasonal-cta');
+      const ctaBox=box(cta);
+      const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      const art=feature?.querySelector('img');
+      return {
+        scroll:document.documentElement.scrollWidth,width:innerWidth,client:document.documentElement.clientWidth,viewportHeight:innerHeight,
+        titles:cards.map(e=>e.querySelector('h3')?.textContent),
+        cards:cards.map(box),cover:box(section.querySelector('.reader-latest-cover')),
+        currentIssue:cards[0]?.querySelector('.button')?.getAttribute('href'),
+        feature:box(feature),heading:box(feature?.querySelector('h3')),
+        title:feature?.querySelector('h3')?.textContent,cta:ctaBox,href:cta?.href,
+        art:art?.complete&&art?.naturalWidth>0,grid:box(grid),active:day<='2027-01-03'
+      };
+    })()`);
+    const [first,second,third]=shelf.cards;
+    check(width+'px homepage resource shelf gives the direct seasonal action priority without crowding existing guides',
+      shelf.width===width&&shelf.scroll<=shelf.client+2&&shelf.cards.length===3&&
+      /^Issue \d+$/.test(shelf.titles[0])&&shelf.titles[1]==='Free & Cheap Guide'&&shelf.titles[2]==='52 Adventures'&&
+      /^\/issues\/issue-\d+\/$/.test(shelf.currentIssue)&&shelf.cover?.[5]<=130&&
+      (mobile?first[3]<=second[1]&&second[3]<=third[1]:
+        Math.abs(first[1]-second[1])<2&&Math.abs(second[1]-third[1])<2&&first[2]<second[0]&&second[2]<third[0])&&
+      (shelf.active?Boolean(shelf.feature&&shelf.title==='Christmas & New Year Guide'&&shelf.art&&
+        shelf.feature[3]<=shelf.grid[1]&&shelf.heading?.[3]<=shelf.cta?.[1]&&shelf.cta?.[1]>=0&&
+        shelf.cta?.[3]<=shelf.viewportHeight&&shelf.cta?.[5]>=44&&shelf.cta?.[2]<=shelf.client+1&&
+        shelf.href==='https://sk8-christmas-guide-2026.sk8scoop-3277.chatgpt.site/'):!shelf.feature),
+      JSON.stringify(shelf));
+    await screenshot(width+'-home-resource-shelf.png');
+  }
+
   // Issue 24: test the exact polished HTML and the actual narrow layout.
   const editionRoute='/issues/issue-24/';
   const editionSource=await readFile('issues/issue-24/index.html');
