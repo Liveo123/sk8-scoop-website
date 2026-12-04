@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:light;--fg:#192242;--muted:#465470;--paper:#f5f6ff;--line:#ccd2ed;--accent:#4343a6;--accent-dark:#242768;--green:#e2f9f0;--green-ink:#16493f;--gold:#ffe085;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--fg);line-height:1.52}a{color:#34318a;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a34c00;outline-offset:3px}button,input,select{font:inherit}.wrap{max-width:1180px;width:calc(100% - 40px);margin-inline:auto}
-.skip{position:absolute;top:8px;left:8px;z-index:2;transform:translateY(-200%);padding:10px;background:white}.skip:focus{transform:none}.mast{background:white;border-bottom:1px solid var(--line)}.mast-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:13px}.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--fg);font-weight:900;letter-spacing:-.035em;font-size:1.2rem}.mark{display:grid;place-items:center;border-radius:11px;background:#322d81;color:white;width:37px;height:37px;font-size:.8rem;letter-spacing:.01em}.mast nav{display:flex;flex-wrap:wrap;gap:6px 18px}.mast nav a{font-size:.92rem;font-weight:700}.hero{margin-top:20px;overflow:hidden;position:relative;border-radius:30px;padding:clamp(24px,6vw,60px);color:white;background:radial-gradient(ellipse at 96% -10%,#6850c0 0,transparent 46%),linear-gradient(125deg,#242552,#4940a1 72%,#593984)}
+.skip{position:absolute;top:8px;left:8px;z-index:2;transform:translateY(-200%);padding:10px;background:white}.skip:focus{transform:none}.mast{background:white;border-bottom:1px solid var(--line)}.mast-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:13px}.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--fg);font-weight:900;letter-spacing:-.035em;font-size:1.2rem}.mast nav{display:flex;flex-wrap:wrap;gap:6px 18px}.mast nav a{font-size:.92rem;font-weight:700}.hero{margin-top:20px;overflow:hidden;position:relative;border-radius:30px;padding:clamp(24px,6vw,60px);color:white;background:radial-gradient(ellipse at 96% -10%,#6850c0 0,transparent 46%),linear-gradient(125deg,#242552,#4940a1 72%,#593984)}
 .hero:after{content:"";position:absolute;pointer-events:none;right:19px;bottom:-98px;height:235px;width:235px;border:18px solid #fff2;border-radius:50%;box-shadow:0 0 0 24px #fff1}.hero>*{position:relative;z-index:1}.eyebrow{letter-spacing:.11em;font-weight:850;font-size:.72rem;text-transform:uppercase}.hero .eyebrow{color:#fff0b1}.hero h1{font:700 clamp(2.7rem,8vw,5.25rem)/.99 Georgia,serif;letter-spacing:-.037em;margin:12px 0 14px}.hero p{max-width:66ch;margin:0;color:#fbfaff;font-size:clamp(1rem,2vw,1.16rem)}.badges{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:18px 0 0}.badges li{background:#fff2;border:1px solid #e2ddff80;padding:5px 10px;border-radius:30px;font-size:.77rem;font-weight:750}
 .controls,.parent-panel,.offer{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(15px,3vw,25px);margin:20px 0}.controls h2,.parent-panel h2,.offer h2{margin:0 0 6px}.controls p,.parent-panel p,.offer p{margin:4px 0 12px;color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.field{display:grid;gap:5px;font-weight:750;font-size:.88rem}.field input,.field select{min-width:0;width:100%;min-height:46px;border:1px solid #989fc4;border-radius:10px;padding:7px 9px;background:#fff;color:var(--fg)}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}.actions .tick{display:flex;align-items:center;flex:1;gap:8px;min-width:220px;font-size:.91rem}.tick input{accent-color:#3b398e;width:20px;height:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border:1px solid var(--accent-dark);border-radius:11px;background:var(--accent-dark);color:#fff;text-decoration:none;font-size:.9rem;font-weight:800;cursor:pointer}.btn:hover{background:#40338a;color:#fff}.btn.light{background:white;color:#302970}.btn.light:hover{background:#eae6fc}
@@ -20,13 +20,47 @@
 @media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.cards{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:calc(100% - 24px)}.mast-row{align-items:flex-start}.mast nav{justify-content:flex-end;gap:4px 12px}.mast nav a{font-size:.8rem}.hero{border-radius:20px}.controls,.parent-panel,.offer{margin:15px 0}.field.search{grid-column:1/-1}}
 @media(max-width:350px){.wrap{width:calc(100% - 18px)}.fields{grid-template-columns:1fr}.field.search{grid-column:auto}.hero{padding:21px 17px}}
+
+/* Official SK8 masthead and high-contrast illustration-led Tutor Finder hero. */
+.mast .brand{flex:0 0 auto;line-height:0}
+.mast .brand img{display:block;width:clamp(137px,19vw,216px);height:auto}
+.mast nav a{min-height:38px;display:inline-flex;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(20px,4.5vw,55px);background:radial-gradient(ellipse at 98% -10%,#077671 0%,transparent 56%),linear-gradient(127deg,#102842 0%,#15408d 56%,#1748ce 100%);padding:clamp(24px,4.8vw,57px);border:1px solid #1748ce;box-shadow:0 12px 32px #1d415529}
+.hero:after{display:none}
+.hero-copy{min-width:0}
+.hero h1{font:900 clamp(2.7rem,6.1vw,5.05rem)/.96 "Arial Black","Aptos Display","Trebuchet MS",system-ui,sans-serif;letter-spacing:-.065em;margin:11px 0 14px;text-wrap:balance}
+.hero p{max-width:48ch;color:#fff}
+.hero-kicker{display:inline-flex;gap:.5em;align-items:center;padding:5px 9px;border-radius:100px;background:#ffcf53;color:#102842!important;letter-spacing:.07em}
+.hero-kicker span{opacity:.8}
+.hero-jump{display:inline-flex;min-height:46px;gap:10px;align-items:center;justify-content:center;margin-top:17px;padding:7px 13px;border-radius:10px;background:#1748ce;color:#fff;border:1px solid #e5edff;font-weight:900;text-decoration:none;box-shadow:0 2px 0 #101f56}
+.hero-jump:hover{background:#1037a8;color:#fff;text-decoration:underline}
+.hero-jump:focus-visible{outline-color:#fff;outline-offset:4px}
+.hero .badges{margin-top:16px;gap:6px}
+.hero .badges li{background:#102842d6;border-color:#c7e3f398;color:#fff}
+.hero-illustration{position:relative;margin:0;isolation:isolate}
+.hero-illustration:before{position:absolute;content:"";background:#ff735c;inset:9px -7px -7px 9px;border-radius:21px;transform:rotate(2.2deg);z-index:-1}
+.hero-illustration img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 57%;border:3px solid #ffcf53;border-radius:18px;background:#123154;box-shadow:0 8px 20px #0d2a5660}
+#filters{scroll-margin-top:18px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:15px}.hero-illustration{order:-1}.hero-illustration img{aspect-ratio:2.04;object-position:center 59%}.hero-illustration:before{inset:4px -3px -4px 4px;transform:none}}
+@media(max-width:600px){.mast-row{align-items:center;gap:8px;padding-block:9px}.mast nav a{min-height:34px}.mast nav{gap:0 8px}.hero{margin-top:13px;padding:16px 16px 20px}.hero p{font-size:.98rem;line-height:1.42}.hero h1{font-size:clamp(2.45rem,10.8vw,3.25rem);margin:9px 0 10px}.hero .badges{margin-top:12px}.hero-jump{margin-top:12px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="wrap mast-row"><a class="brand" href="/" aria-label="SK8 Scoop home"><span class="mark" aria-hidden="true">SK8</span> Scoop</a><nav aria-label="Site navigation"><a href="/kids-family/">Kids &amp; Family</a><a href="/guides/">Guides</a><a href="/latest">Newsletter</a></nav></div></header>
+<header class="mast"><div class="wrap mast-row"><a class="brand" href="/" aria-label="SK8 Scoop home"><img src="/assets/sk8-scoop-logo.webp" alt="SK8 Scoop" width="1280" height="390" decoding="async" fetchpriority="high"></a><nav aria-label="Site navigation"><a href="/kids-family/">Kids &amp; Family</a><a href="/guides/">Guides</a><a href="/latest">Newsletter</a></nav></div></header>
 <main class="wrap" id="main">
-<section class="hero" aria-labelledby="title"><div class="eyebrow">SK8 Scoop · Kids &amp; Family</div><h1 id="title">Tutor Finder</h1><p>Extra help with reading, maths, exams or a new subject. Compare tutors in Cheadle, Cheadle Hulme, Gatley and Heald Green first; widen the search to nearby areas or online if you need to.</p><ul class="badges"><li>Local first</li><li>Published fees where available</li><li>Links to the original sources</li></ul></section>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <div class="eyebrow hero-kicker">Kids &amp; Family <span aria-hidden="true">/</span> Learning support</div>
+    <h1 id="title">Tutor Finder</h1>
+    <p>Find extra help with maths, English or exam preparation. Start with Cheadle, Cheadle Hulme, Gatley and Heald Green, then widen your search to nearby or online tuition.</p>
+    <a class="hero-jump" href="#filters">Find a tutor <span aria-hidden="true">↓</span></a>
+    <ul class="badges"><li>Local first</li><li>Published fees where available</li><li>Links to the original sources</li></ul>
+  </div>
+  <figure class="hero-illustration">
+    <img src="https://res.cloudinary.com/gocq00bt/image/upload/c_limit,w_960/f_webp,q_80/v1796396412/sk8-scoop/tutor-finder/study-table-editorial-20261204.webp" width="960" height="720" decoding="async" fetchpriority="high" alt="Illustration of two people working together at a brightly coloured study desk.">
+  </figure>
+</section>
 <form class="controls" id="filters" aria-label="Tutor filters">
 <h2>Find a tutor</h2><p>Look for the subject and stage you need, then narrow by location, lesson format or price.</p>
 <div class="fields">
