@@ -1,0 +1,119 @@
+name: Tutor Finder QA
+
+on:
+  pull_request:
+    paths:
+      - 'kids-family/tutor-finder/**'
+      - 'tests/tutor-finder-browser.mjs'
+      - '.github/workflows/tutor-finder-qa.yml'
+
+permissions:
+  contents: read
+  checks: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  tutor-finder-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Find Chromium
+        shell: bash
+        run: |
+          set -eu
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v chromium >/dev/null 2>&1; then
+            echo "CHROME=$(command -v chromium)" >> "$GITHUB_ENV"
+          else
+            echo "Chrome/Chromium unavailable"
+            exit 1
+          fi
+      - name: Confirm browser test syntax
+        run: node --check tests/tutor-finder-browser.mjs
+      - name: Serve exact PR files
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/sk8-holiday-finder.log 2>&1 &
+          for i in $(seq 1 25); do
+            if curl -fsS --max-time 3 http://127.0.0.1:8765/kids-family/tutor-finder/ -o /tmp/sk8-holiday-finder-page.html; then
+              break
+            fi
+            sleep 1
+          done
+          test -s /tmp/sk8-holiday-finder-page.html
+      - name: Browser QA desktop and small phone
+        env:
+          PREVIEW_URL: http://127.0.0.1:8765
+        run: node tests/tutor-finder-browser.mjs
+      - name: Upload finder screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tutor-finder-desktop-mobile
+          path: visual-qa/tutor-finder
+          if-no-files-found: ignore
+
+  hosted-finder-qa:
+    needs: tutor-finder-qa
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Find Chromium
+        shell: bash
+        run: |
+          set -eu
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v chromium >/dev/null 2>&1; then
+            echo "CHROME=$(command -v chromium)" >> "$GITHUB_ENV"
+          else
+            echo "Chrome/Chromium unavailable"
+            exit 1
+          fi
+      - name: Resolve Cloudflare exact-revision preview
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PREVIEW_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PREVIEW_SHA"
+          bash -n scripts/resolve-cloudflare-preview.sh
+          base="$(bash scripts/resolve-cloudflare-preview.sh)"
+          curl --fail --silent --show-error --max-time 20 "$base/kids-family/tutor-finder/" -o /tmp/sk8-finder-exact-preview.html
+          cmp -s kids-family/tutor-finder/index.html /tmp/sk8-finder-exact-preview.html || { echo "Hosted Finder bytes do not match the checked-out head" >&2; exit 1; }
+          echo "PREVIEW_URL=$base" >> "$GITHUB_ENV"
+          echo "Verified the exact SHA and byte-identical hosted Finder HTML"
+      - name: Confirm family navigation is the same hosted revision
+        shell: bash
+        env:
+          PREVIEW_URL: ${{ env.PREVIEW_URL }}
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 20 "$PREVIEW_URL/kids-family/" -o /tmp/tutor-parent.html
+          cmp -s kids-family/index.html /tmp/tutor-parent.html
+          grep -Fq '/kids-family/tutor-finder/' /tmp/tutor-parent.html
+      - name: Exercise hosted Cloudflare finder on desktop and phone
+        env:
+          PREVIEW_URL: ${{ env.PREVIEW_URL }}
+        run: node tests/tutor-finder-browser.mjs
+      - name: Store hosted finder screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-tutor-finder-desktop-mobile
+          path: visual-qa/tutor-finder
+          if-no-files-found: ignore
+
