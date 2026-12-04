@@ -31,12 +31,7 @@
 .wr-section{margin-block:clamp(1.7rem,5vw,3.25rem)}
 .wr-map{margin:0;background:var(--wr-paper);border:1px solid var(--wr-line);border-radius:1rem;padding:clamp(.75rem,3vw,1.5rem)}
 .wr-map-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(13rem,1fr);gap:1rem}
-.wr-plot{min-height:16.5rem;position:relative;border:1px solid #b5cac7;border-radius:.8rem;background:repeating-linear-gradient(0deg,transparent 0,transparent 31px,#c4d8d47d 31px,#c4d8d47d 32px),repeating-linear-gradient(90deg,#e6efee 0,#e6efee 31px,#c4d8d47d 31px,#c4d8d47d 32px)}
-.wr-north{position:absolute;top:.55rem;right:.65rem;font-size:.86rem;font-weight:760}
-.wr-pin{transform:translate(-50%,-50%);position:absolute;z-index:1;left:var(--x);top:var(--y);display:grid;place-items:center;min-width:44px;min-height:44px;padding:.1rem .42rem;border:2px solid white;border-radius:999px;background:var(--tone);color:white!important;font-weight:800;line-height:1;text-decoration:none;box-shadow:0 2px 5px #1a3e4460}
 .wr-free{--tone:var(--wr-blue)}.wr-drink{--tone:var(--wr-rust)}
-.wr-pair{--tone:#364c52}
-.wr-pin:hover{border-color:#ffdb9a}
 .wr-key{margin:0;padding:0;list-style:none;display:grid;gap:.3rem}
 .wr-key a{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:.3rem .35rem;font-weight:700;line-height:1.25}
 .wr-key-no{flex:0 0 1.7rem;display:grid;place-items:center;height:1.7rem;border-radius:50%;background:var(--tone);color:white}
@@ -54,12 +49,36 @@
 .wr-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .wr-note{border-left:4px solid #0c515d;padding:.8rem 1.1rem;background:#edf5f3}
 .wr-note p{margin:.45rem 0}
-@media(max-width:43rem){.wr-map-grid,.wr-venues{grid-template-columns:minmax(0,1fr)}.wr-plot{min-height:16rem}.wr-key{grid-template-columns:repeat(2,minmax(0,1fr))}.wr-crumb{overflow-wrap:anywhere}}
+@media(max-width:43rem){.wr-map-grid,.wr-venues{grid-template-columns:minmax(0,1fr)}.wr-key{grid-template-columns:repeat(2,minmax(0,1fr))}.wr-crumb{overflow-wrap:anywhere}}
 @media(max-width:23rem){.wr-key{grid-template-columns:minmax(0,1fr)}.wr-page{width:calc(100% - 1.2rem)}}
 .wr-photo{clear:both;margin:.8rem 0 0}
 .wr-photo img{display:block;width:100%;height:auto;border-radius:.6rem;background:#edf5f3}
 .wr-photo figcaption{font-size:.9rem;line-height:1.45;margin-top:.45rem;color:#35525b}
 .wr-photo-credit{display:block;margin-top:.25rem}
+
+.wr-map-pane{min-width:0}
+.wr-street-map{width:100%;height:clamp(22rem,48vw,32rem);min-height:22rem;border:1px solid #a5b9b6;border-radius:.72rem;background:#ebf3f0;isolation:isolate}
+.wr-street-map[hidden],.wr-map-load[hidden]{display:none!important}
+.wr-map-status{margin:.55rem 0 .4rem;font-size:.94rem;line-height:1.45}
+.wr-map-load{min-height:44px;background:#0c515d;color:white;border:0;border-radius:.38rem;padding:.45rem .7rem;font-weight:750;cursor:pointer}
+.wr-street-map .leaflet-control-attribution{font-size:.78rem}
+.wr-street-map .leaflet-popup-content a{font-size:1rem}
+.wr-street-map .leaflet-marker-icon:focus{outline:0}
+.wr-street-map .leaflet-marker-icon:focus .wr-map-number{outline:3px solid #953b13;outline-offset:2px}
+.wr-location-icon{background:none;border:0}
+.wr-map-number{position:absolute;z-index:3;left:var(--pin-x,0px);top:var(--pin-y,0px);transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;color:#fff;background:var(--tone);border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #112d33a8;font:800 1.05rem/1 system-ui;cursor:pointer}
+.wr-marker-4{--pin-x:-32px;--pin-y:19px}
+.wr-marker-5{--pin-x:32px;--pin-y:-20px}
+.wr-location-icon:has(.wr-marker-4)::before,.wr-location-icon:has(.wr-marker-5)::before{content:"";position:absolute;z-index:2;left:-4px;top:-4px;width:8px;height:8px;background:#19343a;border:2px solid white;border-radius:50%;box-shadow:0 1px 3px #19343a}
+.wr-location-icon:has(.wr-marker-4)::after,.wr-location-icon:has(.wr-marker-5)::after{content:"";position:absolute;z-index:1;top:0;left:0;width:36px;height:2px;background:#28444a;transform-origin:left;transform:rotate(-32deg)}
+.wr-location-icon:has(.wr-marker-4)::after{transform:rotate(149deg)}
+.wr-emoji{display:inline-block;margin-right:.18rem;font-size:.9em}
+.wr-deck{font-weight:800;font-size:1.12rem;color:#103e47;margin:.35rem 0 .38rem}
+.wr-why{margin:.3rem 0 .8rem}
+.wr-venue .wr-facts{border-block:1px solid #deebea;padding:.35rem 0}
+.wr-venue .wr-facts div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.6rem;padding:.32rem 0}
+.wr-venue .wr-facts dt{color:#103e47}
+@media(max-width:31rem){.wr-venue .wr-facts div{grid-template-columns:5.6rem minmax(0,1fr);gap:.45rem}.wr-street-map{height:23rem}}
 </style>
 </head>
 <body class="reader-page">
@@ -72,20 +91,18 @@
 <p class="wr-meta">SK8 Scoop · Winter days out · <time datetime="2026-12-04">4 December 2026</time></p>
 <h1>Six places to read around SK8 this winter</h1>
 <p class="wr-intro">When it’s cold and dark before tea, take the book you keep meaning to finish somewhere other than the sofa.</p>
-<p>We’ve picked three free libraries and three places to read over a drink, from an independent Gatley coffee shop to a railway-style booth in Cheadle Hulme. If you only have half an hour, start with the one nearest you.</p>
+<p>For a free Saturday chapter, try Cheadle Library. For a read over coffee and cake on Sunday, start with COFFEEFIX. Four more stops cover everything from a shared library story to a hot chocolate beside the station.</p>
 <p><a href="#reading-map">See the map</a> · <a href="#six-spots">Jump to the six spots</a></p>
 </header>
 <section id="reading-map" class="wr-section" aria-labelledby="wr-map-title">
 <h2 id="wr-map-title">Where they are</h2>
 <figure class="wr-map">
 <div class="wr-map-grid">
-<div class="wr-plot" role="group" aria-label="Schematic map of SK8, north up">
-<span class="wr-north" aria-hidden="true">↑ North</span>
-<a class="wr-pin wr-free" style="--x:42%;--y:17%" href="#cheadle-library" aria-label="1. Cheadle Library, free library">1</a>
-<a class="wr-pin wr-drink" style="--x:13%;--y:22%" href="#coffeefix" aria-label="2. COFFEEFIX, buy a drink">2</a>
-<a class="wr-pin wr-free" style="--x:23%;--y:69%" href="#heald-green-library" aria-label="3. Heald Green Library, free library">3</a>
-<a class="wr-pin wr-pair" style="--x:72%;--y:60%" href="#cheadle-hulme-library" aria-label="4 and 5. Cheadle Hulme Library and The Station House, see the adjacent entries">4 + 5</a>
-<a class="wr-pin wr-drink" style="--x:84%;--y:87%" href="#damson-tree" aria-label="6. The Damson Tree, buy a drink">6</a>
+<div class="wr-map-pane">
+  <div id="wr-street-map" class="wr-street-map" aria-label="Interactive street map of six winter reading spots around SK8" aria-describedby="wr-map-status" hidden></div>
+  <p id="wr-map-status" class="wr-map-status" role="status">The street map uses OpenStreetMap. All six directions links work without the map.</p>
+  <button type="button" id="wr-map-load" class="wr-map-load" hidden>Load street map</button>
+  <noscript><p>The interactive map needs JavaScript. Use the venue list and directions links instead.</p></noscript>
 </div>
 <ol class="wr-key" aria-label="Map key with links to all six spots"><li class="wr-free"><a href="#cheadle-library"><span class="wr-key-no" aria-hidden="true">1</span><span>Cheadle Library<small>Free library</small></span></a></li>
 <li class="wr-drink"><a href="#coffeefix"><span class="wr-key-no" aria-hidden="true">2</span><span>COFFEEFIX<small>Buy a drink</small></span></a></li>
@@ -94,26 +111,116 @@
 <li class="wr-drink"><a href="#station-house"><span class="wr-key-no" aria-hidden="true">5</span><span>The Station House<small>Buy a drink</small></span></a></li>
 <li class="wr-drink"><a href="#damson-tree"><span class="wr-key-no" aria-hidden="true">6</span><span>The Damson Tree<small>Buy a drink</small></span></a></li></ol>
 </div>
-<figcaption>North is up. Pins are approximate postcode centres; 4 and 5 share a marker because they’re close together. This is not a walking route. Use the address or directions link for each venue.</figcaption>
+<figcaption>Zoom to see the streets. All six places have separate pins; the short lines by 4 and 5 point to the marker positions on the map. Pins identify the venue or address area, not a surveyed entrance. This is not a walking route. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.</figcaption>
 </figure>
 </section>
 <section id="six-spots" class="wr-section" aria-labelledby="wr-spots-title">
 <h2 id="wr-spots-title">Six spots for a chapter or two</h2>
-<ol class="wr-venues"><li id="cheadle-library" class="wr-venue wr-free"><p class="wr-meta">1 · Cheadle · Free library</p><h3>Cheadle Library</h3><p>For a Saturday chapter without spending anything, start here. Bring the book still on your bedside table or find your next one on the shelves. Go during staffed hours if you want help joining or borrowing.</p><dl class="wr-facts"><div><dt>Where</dt><dd>23 Ashfield Road, Cheadle, SK8 1BB</dd></div><div><dt>When</dt><dd>Saturday staffed: 10am–2pm</dd></div></dl><p class="wr-links"><a href="https://www.stockport.gov.uk/directories/entry/one-stockport-live-well-directory/cheadle-library">Council library details</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheadle%20Library%2C%2023%20Ashfield%20Road%2C%20Cheadle%2C%20SK8%201BB" aria-label="Map directions for Cheadle Library">Map directions</a></p></li>
-<li id="coffeefix" class="wr-venue wr-drink"><p class="wr-meta">2 · Gatley · Buy a drink or snack</p><h3>COFFEEFIX</h3><p>The Sunday pick: take a paperback to this independent Gatley coffee shop and order a coffee or a slice of cake. If there’s a queue for tables, save the long chapter for another time.</p><dl class="wr-facts"><div><dt>Where</dt><dd>80 Church Road, Gatley, SK8 4NQ</dd></div><div><dt>When</dt><dd>Listed opening: 8:30am–3:30pm daily</dd></div></dl><p class="wr-links"><a href="https://www.wearecoffeefix.co.uk/">Venue opening times</a><a href="https://www.google.com/maps/search/?api=1&amp;query=COFFEEFIX%2C%2080%20Church%20Road%2C%20Gatley%2C%20SK8%204NQ" aria-label="Map directions for COFFEEFIX">Map directions</a></p></li>
-<li id="heald-green-library" class="wr-venue wr-free"><p class="wr-meta">3 · Heald Green · Free library</p><h3>Heald Green Library</h3><p>For a free stop on Finney Lane, take a book of your own or see what’s on the shelves. The council lists an accessible toilet; check before relying on it outside staffed hours.</p><dl class="wr-facts"><div><dt>Where</dt><dd>Finney Lane, Heald Green, SK8 3JB</dd></div><div><dt>When</dt><dd>Saturday staffed: 10am–2pm</dd></div></dl><p class="wr-links"><a href="https://www.stockport.gov.uk/directories/entry/heald-green-library">Council library details</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Heald%20Green%20Library%2C%20Finney%20Lane%2C%20Heald%20Green%2C%20SK8%203JB" aria-label="Map directions for Heald Green Library">Map directions</a></p><figure class="wr-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Heald_Green_Library.jpg/960px-Heald_Green_Library.jpg" alt="Exterior of Heald Green Library on Finney Lane" width="960" height="720" loading="lazy" decoding="async"><figcaption>The library on Finney Lane, photographed in September 2021.<span class="wr-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Heald_Green_Library.jpg">Heald Green Library, Benjamin Shaw</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span></figcaption></figure></li>
-<li id="cheadle-hulme-library" class="wr-venue wr-free"><p class="wr-meta">4 · Cheadle Hulme · Free library</p><h3>Cheadle Hulme Library</h3><p>Choose the library if you’ve got half an hour near the station and want to read without ordering something. The council lists an accessible toilet, but it may not be available during self-service hours.</p><dl class="wr-facts"><div><dt>Where</dt><dd>Mellor Road, Cheadle Hulme, SK8 5AJ</dd></div><div><dt>When</dt><dd>Saturday staffed: 10am–2pm</dd></div></dl><p class="wr-links"><a href="https://www.stockport.gov.uk/directories/entry/libraries/cheadle-hulme-library">Council library details</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheadle%20Hulme%20Library%2C%20Mellor%20Road%2C%20Cheadle%20Hulme%2C%20SK8%205AJ" aria-label="Map directions for Cheadle Hulme Library">Map directions</a></p></li>
-<li id="station-house" class="wr-venue wr-drink"><p class="wr-meta">5 · Cheadle Hulme · Buy a drink or snack</p><h3>The Station House</h3><p>If you’d rather sit in a railway-inspired booth with a coffee, try the pub by the station. Earlier is a better bet than the Sunday roast rush if you’re looking for a quieter stretch, but no table or quiet spot is guaranteed.</p><dl class="wr-facts"><div><dt>Where</dt><dd>47 Station Road, Cheadle Hulme, SK8 7AA</dd></div><div><dt>When</dt><dd>Pub opens at 9am daily; coffee served seven days</dd></div></dl><p class="wr-links"><a href="https://www.almond-pubs.co.uk/pubs/the-station-house/">Venue opening times</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Station%20House%2C%2047%20Station%20Road%2C%20Cheadle%20Hulme%2C%20SK8%207AA" aria-label="Map directions for The Station House">Map directions</a></p><figure class="wr-photo"><img src="https://s0.geograph.org.uk/geophotos/07/59/67/7596798_79b881f2.jpg" alt="The former Platform 5 pub building seen from Cheadle Hulme railway station in 2022" width="640" height="480" loading="lazy" decoding="async"><figcaption>Archive photo: the building now occupied by The Station House, photographed as Platform 5 in 2022, before the 2025 refurbishment. It does not show today’s pub interior or exterior.<span class="wr-photo-credit">Photo: <a href="https://www.geograph.org.uk/photo/7596798">Platform 5, Bill Boaden</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</span></figcaption></figure></li>
-<li id="damson-tree" class="wr-venue wr-drink"><p class="wr-meta">6 · Cheadle Hulme · Buy a drink or snack</p><h3>The Damson Tree</h3><p>Go for a book and homemade cake on Fountains Road. The café advertises free parking, which makes this a useful option if you’re taking the car rather than looking for somewhere beside the station.</p><dl class="wr-facts"><div><dt>Where</dt><dd>66 Fountains Road, Cheadle Hulme, SK8 7PY</dd></div><div><dt>When</dt><dd>Saturday café hours: 10am–2pm</dd></div></dl><p class="wr-links"><a href="https://www.thedamsontree.co.uk/">Venue opening times</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Damson%20Tree%2C%2066%20Fountains%20Road%2C%20Cheadle%20Hulme%2C%20SK8%207PY" aria-label="Map directions for The Damson Tree">Map directions</a></p></li></ol>
+<ol class="wr-venues"><li id="cheadle-library" class="wr-venue wr-free"><p class="wr-meta">1 · Cheadle · Free library</p><h3><span class="wr-emoji" aria-hidden="true">📚</span> Cheadle Library</h3><p class="wr-deck">A chapter and a free cuppa.</p><p class="wr-why">Bring the book you never manage to finish at home, or choose a new one from the shelves. It’s the easiest Saturday pick if all you want is a warm room and half an hour without having to buy anything.</p><dl class="wr-facts"><div><dt>Where</dt><dd>23 Ashfield Road, Cheadle, SK8 1BB</dd></div><div><dt>When</dt><dd>Saturday staffed: 10am–2pm</dd></div><div><dt>Facilities</dt><dd>Free Wi‑Fi and computers, baby-changing and an accessible toilet are listed. Go during staffed hours if you need help borrowing.</dd></div><div><dt>Food &amp; drink</dt><dd>The council’s <a href="https://www.stockport.gov.uk/news/find-a-warm-welcome-across-stockport-this-winter">winter warm spaces scheme</a> lists free hot drinks at its libraries. Check with staff rather than counting on a cuppa during self-service.</dd></div></dl><p class="wr-links"><a href="https://www.stockport.gov.uk/directories/entry/one-stockport-live-well-directory/cheadle-library">Council library details</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheadle%20Library%2C%2023%20Ashfield%20Road%2C%20Cheadle%2C%20SK8%201BB" aria-label="Map directions for Cheadle Library">Map directions</a></p></li>
+<li id="coffeefix" class="wr-venue wr-drink"><p class="wr-meta">2 · Gatley · Buy a drink or snack</p><h3><span class="wr-emoji" aria-hidden="true">☕</span> COFFEEFIX</h3><p class="wr-deck">A coffee-and-cake chapter in Gatley.</p><p class="wr-why">This independent café works with several coffee roasters and makes its own cakes. It’s our Sunday pick if a proper brew is part of the ritual. Come back at a quieter moment if tables are busy.</p><dl class="wr-facts"><div><dt>Where</dt><dd>80 Church Road, Gatley, SK8 4NQ</dd></div><div><dt>When</dt><dd>Listed opening: 8:30am–3:30pm daily</dd></div><div><dt>Facilities</dt><dd>Order at the bar. The operator does not publish seating or step-free access details, so check directly if either matters to you.</dd></div><div><dt>Food &amp; drink</dt><dd>Coffee, homemade cakes and fresh breakfasts and lunches. The weekend kitchen runs 9am–2:30pm; the café itself opens at 8:30am.</dd></div></dl><p class="wr-links"><a href="https://www.wearecoffeefix.co.uk/">Venue opening times</a><a href="https://www.google.com/maps/search/?api=1&amp;query=COFFEEFIX%2C%2080%20Church%20Road%2C%20Gatley%2C%20SK8%204NQ" aria-label="Map directions for COFFEEFIX">Map directions</a></p></li>
+<li id="heald-green-library" class="wr-venue wr-free"><p class="wr-meta">3 · Heald Green · Free library</p><h3><span class="wr-emoji" aria-hidden="true">🧸</span> Heald Green Library</h3><p class="wr-deck">A chapter for you, and a story for them.</p><p class="wr-why">Take a young reader to the Finney Lane library and find something to share, or give older children a browse of their own. It’s a good way to make reading the outing rather than a stop between errands.</p><dl class="wr-facts"><div><dt>Where</dt><dd>Finney Lane, Heald Green, SK8 3JB</dd></div><div><dt>When</dt><dd>Saturday staffed: 10am–2pm</dd></div><div><dt>Facilities</dt><dd>Free Wi‑Fi and computers, baby-changing and an accessible toilet are listed. Saturday morning is a staffed first-visit option.</dd></div><div><dt>Food &amp; drink</dt><dd>Included in the council’s winter warm spaces scheme. Ask about the hot drinks offer during staffed hours; don’t assume it’s available in Open+.</dd></div></dl><p class="wr-links"><a href="https://www.stockport.gov.uk/directories/entry/heald-green-library">Council library details</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Heald%20Green%20Library%2C%20Finney%20Lane%2C%20Heald%20Green%2C%20SK8%203JB" aria-label="Map directions for Heald Green Library">Map directions</a></p><figure class="wr-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Heald_Green_Library.jpg/960px-Heald_Green_Library.jpg" alt="Exterior of Heald Green Library on Finney Lane" width="960" height="720" loading="lazy" decoding="async"><figcaption>The library on Finney Lane, photographed in September 2021.<span class="wr-photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Heald_Green_Library.jpg">Heald Green Library, Benjamin Shaw</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span></figcaption></figure></li>
+<li id="cheadle-hulme-library" class="wr-venue wr-free"><p class="wr-meta">4 · Cheadle Hulme · Free library</p><h3><span class="wr-emoji" aria-hidden="true">🗓️</span> Cheadle Hulme Library</h3><p class="wr-deck">A midweek reading break near the station.</p><p class="wr-why">If Saturday is already full, Wednesday is staffed noon–6pm. Bring a book or pick one up, and use the library as a no-spend stop rather than rushing home.</p><dl class="wr-facts"><div><dt>Where</dt><dd>Mellor Road, Cheadle Hulme, SK8 5AJ</dd></div><div><dt>When</dt><dd>Saturday staffed: 10am–2pm</dd></div><div><dt>Facilities</dt><dd>Free Wi‑Fi and computers, baby-changing and an accessible toilet are listed. Open+ lists Sunday 9am–4pm as self-service, not staffed.</dd></div><div><dt>Food &amp; drink</dt><dd>Part of the council’s winter warm spaces scheme. The easiest time to ask about a free hot drink is when staff are there.</dd></div></dl><p class="wr-links"><a href="https://www.stockport.gov.uk/directories/entry/libraries/cheadle-hulme-library">Council library details</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cheadle%20Hulme%20Library%2C%20Mellor%20Road%2C%20Cheadle%20Hulme%2C%20SK8%205AJ" aria-label="Map directions for Cheadle Hulme Library">Map directions</a></p></li>
+<li id="station-house" class="wr-venue wr-drink"><p class="wr-meta">5 · Cheadle Hulme · Buy a drink or snack</p><h3><span class="wr-emoji" aria-hidden="true">🚉</span> The Station House</h3><p class="wr-deck">A chapter with the departures board in view.</p><p class="wr-why">The railway-inspired décor suits a pub beside a station, and the café area has a live departures board. It’s an especially good fit if you want to read before your train. It’s still a pub, so don’t expect a library hush.</p><dl class="wr-facts"><div><dt>Where</dt><dd>47 Station Road, Cheadle Hulme, SK8 7AA</dd></div><div><dt>When</dt><dd>Pub opens at 9am daily; coffee served seven days</dd></div><div><dt>Facilities</dt><dd>The <a href="https://www.almond-pubs.co.uk/venue-hire-cheadle-hulme/">venue describes café seating and a bookable Snug</a>. Don’t count on an available booth or access to the Snug without checking.</dd></div><div><dt>Food &amp; drink</dt><dd>The bar opens from 9am and serves barista coffee daily. The <a href="https://www.almond-pubs.co.uk/pubs/the-station-house/">menu</a> also lists pots of tea and deluxe hot chocolate with cream and marshmallows.</dd></div></dl><p class="wr-links"><a href="https://www.almond-pubs.co.uk/pubs/the-station-house/">Venue opening times</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Station%20House%2C%2047%20Station%20Road%2C%20Cheadle%20Hulme%2C%20SK8%207AA" aria-label="Map directions for The Station House">Map directions</a></p><figure class="wr-photo"><img src="https://s0.geograph.org.uk/geophotos/07/59/67/7596798_79b881f2.jpg" alt="The former Platform 5 pub building seen from Cheadle Hulme railway station in 2022" width="640" height="427" loading="lazy" decoding="async"><figcaption>Archive photo: the building now occupied by The Station House, photographed as Platform 5 in 2022, before the 2025 refurbishment. It does not show today’s pub interior or exterior.<span class="wr-photo-credit">Photo: <a href="https://www.geograph.org.uk/photo/7596798">Platform 5, Bill Boaden</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</span></figcaption></figure></li>
+<li id="damson-tree" class="wr-venue wr-drink"><p class="wr-meta">6 · Cheadle Hulme · Buy a drink or snack</p><h3><span class="wr-emoji" aria-hidden="true">🍰</span> The Damson Tree</h3><p class="wr-deck">A toasted teacake and another few pages.</p><p class="wr-why">Forget making a day of it: the Fountains Road café is an easy place to pause with a paperback and something warm. There’s a little gift shop too, in case reading turns into browsing.</p><dl class="wr-facts"><div><dt>Where</dt><dd>66 Fountains Road, Cheadle Hulme, SK8 7PY</dd></div><div><dt>When</dt><dd>Saturday café hours: 10am–2pm</dd></div><div><dt>Facilities</dt><dd>The café advertises free parking. Saturday is 10am–2pm, and weekday hours change in the school holidays.</dd></div><div><dt>Food &amp; drink</dt><dd>Worker Bee coffee, tea and homemade treats. The <a href="https://www.thedamsontree.co.uk/menu">café menu</a> lists toasted teacake with butter and jam and soup with granary bread.</dd></div></dl><p class="wr-links"><a href="https://www.thedamsontree.co.uk/">Venue opening times</a><a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Damson%20Tree%2C%2066%20Fountains%20Road%2C%20Cheadle%20Hulme%2C%20SK8%207PY" aria-label="Map directions for The Damson Tree">Map directions</a></p></li></ol>
 </section>
 <aside class="wr-note wr-section" aria-labelledby="wr-note-title">
 <h2 id="wr-note-title">Before you go</h2>
-<p>These are ordinary published hours, not Christmas opening times. Check the venue’s own page before setting off. For a first library visit, staffed hours are simplest; <a href="https://www.stockport.gov.uk/opening-times-libraries/open-plus-libraries">Stockport’s Open+ self-service access</a> generally needs a library card and PIN.</p>
+<p>These are ordinary published hours, not Christmas opening times. Check the venue before setting off. Café seating, quieter times and exact step-free access are not confirmed. For a first library visit use staffed hours. <a href="https://www.stockport.gov.uk/opening-times-libraries/open-plus-libraries">Stockport’s Open+ self-service access</a> generally needs a card and PIN, and toilets can be closed during Open+.</p>
 <p>Details checked on <time datetime="2026-12-04">4 December 2026</time> using council and venue listings, not on-site visits. Found a better reading corner? <a href="/contact/">Tell SK8 Scoop</a>. For more local ideas, <a href="/join/">get the free Friday newsletter</a>.</p>
 </aside>
 </article>
 </main>
 <footer class="site-footer"><div class="wrap footer-grid"><div><img class="footer-logo" src="/assets/sk8-scoop-logo.webp" alt="SK8 Scoop"><p>The useful, the local and the mildly nosy.</p></div><div class="footer-links"><a href="/guides/">Guides</a><a href="/whats-on/">What’s On</a><a href="/contact/">Contact</a></div><div class="footer-links"><a href="/editorial-policy.html">Editorial policy</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></div></footer>
+
+<script type="application/json" id="wr-map-points">[{"id":"cheadle-library","n":1,"kind":"free","name":"Cheadle Library","lat":53.39407,"lng":-2.21302,"address":"23 Ashfield Road, Cheadle, SK8 1BB"},{"id":"coffeefix","n":2,"kind":"drink","name":"COFFEEFIX","lat":53.391884,"lng":-2.236672,"address":"80 Church Road, Gatley, SK8 4NQ"},{"id":"heald-green-library","n":3,"kind":"free","name":"Heald Green Library","lat":53.370111,"lng":-2.228629,"address":"Finney Lane, Heald Green, SK8 3JB"},{"id":"cheadle-hulme-library","n":4,"kind":"free","name":"Cheadle Hulme Library","lat":53.373973,"lng":-2.188919,"address":"Mellor Road, Cheadle Hulme, SK8 5AJ"},{"id":"station-house","n":5,"kind":"drink","name":"The Station House","lat":53.37539,"lng":-2.1877,"address":"47 Station Road, Cheadle Hulme, SK8 7AA"},{"id":"damson-tree","n":6,"kind":"drink","name":"The Damson Tree","lat":53.36082,"lng":-2.180452,"address":"66 Fountains Road, Cheadle Hulme, SK8 7PY"}]</script>
+<script>
+(() => {
+  'use strict';
+  const box = document.getElementById('wr-street-map');
+  const trigger = document.getElementById('wr-map-load');
+  const status = document.getElementById('wr-map-status');
+  const points = JSON.parse(document.getElementById('wr-map-points').textContent);
+  let initiated = false;
+  trigger.hidden = false;
+  const loadAsset = (kind, url, sri) => new Promise((resolve, reject) => {
+    const e = document.createElement(kind === 'css' ? 'link' : 'script');
+    let timer = window.setTimeout(() => { e.remove(); reject(new Error('Map dependency timed out')); }, 9000);
+    function finish(fn) { window.clearTimeout(timer); fn(); }
+    e.addEventListener('load', () => finish(resolve), {once:true});
+    e.addEventListener('error', () => finish(() => { e.remove(); reject(new Error('Map dependency unavailable')); }), {once:true});
+    e.crossOrigin = 'anonymous';
+    e.integrity = sri;
+    if (kind === 'css') { e.rel = 'stylesheet'; e.href = url; } else { e.src = url; }
+    document.head.append(e);
+  });
+  const fallback = () => {
+    box.hidden = true;
+    trigger.hidden = true;
+    status.textContent = 'Street-map imagery is unavailable. Use the six venue and directions links below.';
+  };
+  function addPin(map, point) {
+    const icon = L.divIcon({
+      className:'wr-location-icon',
+      iconSize:[0,0],
+      iconAnchor:[0,0],
+      popupAnchor:[0,-26],
+      html:'<span class="wr-map-number wr-'+point.kind+' wr-marker-'+point.n+'" aria-hidden="true">'+point.n+'</span>'
+    });
+    const marker = L.marker([point.lat,point.lng], {icon,keyboard:true,title:point.n+'. '+point.name,zIndexOffset:point.n===4||point.n===5?700:0}).addTo(map);
+    marker.getElement()?.setAttribute('aria-label',point.n+'. '+point.name);
+    const detail = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = point.name;
+    const addr = document.createElement('p');
+    addr.textContent = point.address;
+    const link = document.createElement('a');
+    link.href = '#'+point.id;
+    link.textContent = 'Read about this spot';
+    detail.append(title,addr,link);
+    link.addEventListener('click', () => window.setTimeout(() => marker.closePopup(),0));
+    marker.bindPopup(detail,{maxWidth:215,autoPanPadding:[25,22]});
+  }
+  async function showMap() {
+    if (initiated) return;
+    initiated = true;
+    trigger.disabled = true;
+    status.textContent = 'Loading the street map…';
+    try {
+      await Promise.all([
+        loadAsset('css','https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css','sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='),
+        loadAsset('js','https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=')
+      ]);
+      if (!window.L) throw new Error('Map library missing');
+      box.hidden = false;
+      trigger.hidden = true;
+      const map = L.map(box,{keyboard:true,scrollWheelZoom:false,minZoom:11,maxZoom:18});
+      map.fitBounds(L.latLngBounds(points.map(p=>[p.lat,p.lng])),{padding:[50,42],maxZoom:14,animate:false});
+      let loadedTiles = false;
+      let loadTimer = window.setTimeout(()=> { if (!loadedTiles) { map.remove(); fallback(); } }, 10000);
+      const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+        maxZoom:18,referrerPolicy:'strict-origin-when-cross-origin',updateWhenIdle:true,keepBuffer:1
+      });
+      tiles.once('tileload', () => {
+        loadedTiles = true;
+        window.clearTimeout(loadTimer);
+        status.textContent = 'Use + and − to zoom. Open any numbered pin for the place or use the list.';
+      });
+      tiles.addTo(map);
+      points.forEach(point=>addPin(map,point));
+    } catch {
+      fallback();
+    }
+  }
+  trigger.addEventListener('click',showMap);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry=>entry.isIntersecting)) { observer.disconnect(); showMap(); }
+    },{rootMargin:'80px'});
+    observer.observe(trigger);
+  }
+})();
+</script>
 <script src="/assets/config.js"></script>
 <script src="/assets/site.js?v=20261007-navfix4"></script>
 </body>
