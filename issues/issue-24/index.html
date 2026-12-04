@@ -58,10 +58,10 @@ body{
   border:1px solid #e4bf7380;border-radius:7px;background:#071f1955;
   color:#ffe6ad;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
 }
-.issue-main h1{color:#fffaf0;font-size:clamp(1.93rem,5.5vw,4.15rem);line-height:1.02;letter-spacing:-.025em;max-width:23ch;margin:0 0 .34em;text-wrap:balance}
+.issue-main h1{color:#fffaf0;font-size:clamp(1.93rem,5vw,3.72rem);line-height:1.04;letter-spacing:-.025em;max-width:27ch;margin:0 0 .34em;text-wrap:balance}
 .issue-hero .issue-lead{max-width:66ch;color:#f3f4ea;font-size:clamp(1rem,2vw,1.25rem);line-height:1.5;margin:0}
 .issue-hero .issue-notice{margin:16px 0 0;padding:9px 0 9px 13px;max-width:64ch;border-left:2px solid var(--gold);color:#e4ece3;font-size:.89rem}
-.issue-jump{display:flex;flex-wrap:wrap;gap:8px 9px;margin-top:clamp(16px,3.2vw,28px)}
+.issue-jump{display:flex;flex-wrap:wrap;gap:8px 9px;margin-top:clamp(14px,2.5vw,22px)}
 .issue-jump a{
   display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:7px 13px;
   border:1px solid #c7dcc080;border-radius:7px;background:#f3fff20b;
@@ -137,7 +137,17 @@ body{
   .issue-jump{gap:6px}
   .issue-jump a{padding:6px 9px;font-size:.83rem}
 }
-@media(max-width:375px){.issue-main h1{font-size:1.88rem;line-height:1.08}.issue-hero .issue-label{letter-spacing:.025em}.issue-hero{padding:16px}}
+@media(max-width:375px){
+  .issue-main h1{font-size:1.76rem;line-height:1.06;text-wrap:wrap}
+  .issue-hero{padding:15px}
+  .issue-hero > a:first-child{padding:5px 8px}
+  .issue-hero img{width:118px}
+  .issue-hero nav[aria-label="Breadcrumb"]{margin-top:8px}
+  .issue-hero nav[aria-label="Breadcrumb"] a{min-height:26px}
+  .issue-hero .issue-label{letter-spacing:.025em;margin-top:8px}
+  .issue-hero .issue-lead{font-size:.94rem;line-height:1.43}
+  .issue-hero .issue-notice{font-size:.82rem;line-height:1.4;margin-top:12px;padding-block:6px}
+}
 @media print{
   body,.issue-hero,.issue-main > section,.issue-card,.issue-list li{background:#fff;color:#142c26;box-shadow:none}
   .issue-hero{border:1px solid #adb8ad}
@@ -157,8 +167,8 @@ body{
 <p class="issue-label">Issue 24 · <time datetime="2026-12-04">Friday 4 December 2026</time></p>
 <h1>Manchester’s free Christmas Parade, cosy cafés and Gatley’s 3,000 pennies</h1>
 <p class="issue-lead">A free Christmas parade, an artwork that follows your footsteps, cosy local cafés and Christmas ideas for every budget. This is the public companion to the newsletter.</p>
-<p class="issue-notice">Event details date from this edition. Check the organiser’s current times, prices and availability before booking or travelling.</p>
 <nav class="issue-jump" aria-label="On this page"><a href="#weekend-headlines">Main picks</a> <a href="#sunday-travel">Travel</a> <a href="#guides-and-finders">Guides and Finders</a> <a href="#local-stories">Local stories</a> <a href="#pinboard">Pinboard</a> <a href="#weekend-challenge">Games</a> <a href="#book-ahead">Book ahead</a> <a href="#everything-else">All 10 quick listings</a></nav>
+<p class="issue-notice">Event details date from this edition. Check the organiser’s current times, prices and availability before booking or travelling.</p>
 </header>
 
 <section id="weekend-headlines" aria-labelledby="weekend-headlines-title"><h2 id="weekend-headlines-title">The big picks</h2>
