@@ -1,4 +1,4 @@
-name: October Holiday Club Finder QA
+name: Holiday Club Finder QA
 
 on:
   pull_request:
@@ -68,9 +68,11 @@ jobs:
   hosted-finder-qa:
     needs: holiday-finder-qa
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -96,25 +98,47 @@ jobs:
           set -euo pipefail
           [ -n "${PR_NUMBER}" ] || { echo "Manual run needs PR number"; exit 1; }
           api="https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments?per_page=100"
-          short_sha="${HEAD_SHA:0:7}"
-          for n in $(seq 1 30); do
-            payload="$(curl -fsSL --max-time 20 -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "$api" || true)"
-            body="$(printf '%s' "$payload" | jq -r '[.[]? | select(.user.login=="cloudflare-workers-and-pages[bot]")][-1].body // ""' 2>/dev/null || true)"
-            line="$(printf '%s\n' "$body" | grep -F '### Preview URL:' | head -n 1 || true)"
-            url="$(printf '%s\n' "$line" | grep -Eo 'https://[^ )]+' | head -n 1 || true)"
-            reported="$(printf '%s\n' "$line" | grep -Eo 'commit [0-9a-f]{7,40}' | awk '{print $2}' | head -n 1 || true)"
-            if [ "$reported" = "$short_sha" ] && [ -n "$url" ]; then
-              code="$(curl -sSL --max-time 20 -o /tmp/sk8-finder-exact-preview.html -w '%{http_code}' "${url}/kids-family/holiday-club-finder/" || true)"
-              if [ "$code" = 200 ] && grep -Fq "holiday_club_booking_click" /tmp/sk8-finder-exact-preview.html; then
+          for n in $(seq 1 90); do
+            payload="$(curl -fsS --max-time 15 -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "$api" || true)"
+            url="$(printf '%s' "$payload" | python3 -c '
+          import base64, json, re, sys
+          sha = sys.argv[1]
+          try:
+              comments = json.load(sys.stdin)
+          except ValueError:
+              comments = []
+          for comment in reversed(comments):
+              if comment.get("user", {}).get("login") != "cloudflare-workers-and-pages[bot]":
+                  continue
+              match = re.search(r"(?m)^\[cloudflare-bot-data\]: #([A-Za-z0-9_+/=-]+)\s*$", comment.get("body", ""))
+              if not match:
+                  continue
+              try:
+                  data = json.loads(base64.b64decode(match[1], altchars=b"-_", validate=True))
+              except (ValueError, TypeError):
+                  continue
+              if data.get("version") != 2 or data.get("worker_name") != "sk8-scoop":
+                  continue
+              for row in data.get("rows", []):
+                  if row.get("commit_hash") != sha or row.get("status") != "Deployed":
+                      continue
+                  for url in row.get("deployment_urls", []):
+                      if re.fullmatch(r"https://[a-f0-9]{8}\.previews\.sk8scoop\.com/?", url):
+                          print(url.rstrip("/"))
+                          sys.exit(0)
+          ' "$HEAD_SHA")"
+            if [ -n "$url" ]; then
+              code="$(curl -sS --max-time 15 -o /tmp/sk8-finder-exact-preview.html -w '%{http_code}' "$url/kids-family/holiday-club-finder/" || true)"
+              if [ "$code" = 200 ] && cmp -s kids-family/holiday-club-finder/index.html /tmp/sk8-finder-exact-preview.html; then
                 echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
-                echo "Verified finder route at exact commit ${short_sha}"
+                echo "Verified hosted finder HTML is identical to the checked-out revision"
                 exit 0
               fi
             fi
-            echo "Waiting for exact finder preview $short_sha ($n/30)"
+            echo "Waiting for exact finder preview ${HEAD_SHA:0:7} ($n/90)"
             sleep 10
           done
-          echo "No matching Cloudflare finder preview; refusing obsolete October branch URL" >&2
+          echo "No matching Cloudflare preview. Refusing a stale revision or a non-preview host." >&2
           exit 1
       - name: Wait for Cloudflare finder route and assets
         shell: bash
