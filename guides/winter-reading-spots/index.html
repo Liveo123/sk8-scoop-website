@@ -66,12 +66,11 @@
 .wr-street-map .leaflet-marker-icon:focus{outline:0}
 .wr-street-map .leaflet-marker-icon:focus .wr-map-number{outline:3px solid #953b13;outline-offset:2px}
 .wr-location-icon{background:none;border:0}
-.wr-map-number{position:absolute;z-index:3;left:var(--pin-x,0px);top:var(--pin-y,0px);transform:translate(-50%,-50%);width:44px;height:44px;display:grid;place-items:center;color:#fff;background:var(--tone);border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #112d33a8;font:800 1.05rem/1 system-ui;cursor:pointer}
-.wr-marker-4{--pin-x:-32px;--pin-y:19px}
-.wr-marker-5{--pin-x:32px;--pin-y:-20px}
-.wr-location-icon:has(.wr-marker-4)::before,.wr-location-icon:has(.wr-marker-5)::before{content:"";position:absolute;z-index:2;left:-4px;top:-4px;width:8px;height:8px;background:#19343a;border:2px solid white;border-radius:50%;box-shadow:0 1px 3px #19343a}
-.wr-location-icon:has(.wr-marker-4)::after,.wr-location-icon:has(.wr-marker-5)::after{content:"";position:absolute;z-index:1;top:0;left:0;width:36px;height:2px;background:#28444a;transform-origin:left;transform:rotate(-32deg)}
-.wr-location-icon:has(.wr-marker-4)::after{transform:rotate(149deg)}
+.wr-map-number{position:absolute;z-index:3;inset:0;width:44px;height:44px;display:grid;place-items:center;color:#fff;background:var(--tone);border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #112d33a8;font:800 1.05rem/1 system-ui;cursor:pointer}
+.wr-location-offset-4{--pin-anchor-x:54px;--pin-anchor-y:3px;--leader-angle:149deg}
+.wr-location-offset-5{--pin-anchor-x:-10px;--pin-anchor-y:42px;--leader-angle:-32deg}
+.wr-location-offset-4::before,.wr-location-offset-5::before{content:"";position:absolute;z-index:2;pointer-events:none;left:calc(var(--pin-anchor-x) - 4px);top:calc(var(--pin-anchor-y) - 4px);width:8px;height:8px;background:#19343a;border:2px solid white;border-radius:50%;box-shadow:0 1px 3px #19343a}
+.wr-location-offset-4::after,.wr-location-offset-5::after{content:"";position:absolute;z-index:1;pointer-events:none;top:var(--pin-anchor-y);left:var(--pin-anchor-x);width:37px;height:2px;background:#28444a;transform-origin:left;transform:rotate(var(--leader-angle))}
 .wr-emoji{display:inline-block;margin-right:.18rem;font-size:.9em}
 .wr-deck{font-weight:800;font-size:1.12rem;color:#103e47;margin:.35rem 0 .38rem}
 .wr-why{margin:.3rem 0 .8rem}
@@ -159,11 +158,12 @@
     status.textContent = 'Street-map imagery is unavailable. Use the six venue and directions links below.';
   };
   function addPin(map, point) {
+    const offset = point.n === 4 ? [-32,19] : point.n === 5 ? [32,-20] : [0,0];
     const icon = L.divIcon({
-      className:'wr-location-icon',
-      iconSize:[0,0],
-      iconAnchor:[0,0],
-      popupAnchor:[0,-26],
+      className:'wr-location-icon wr-location-offset-'+point.n,
+      iconSize:[44,44],
+      iconAnchor:[22-offset[0],22-offset[1]],
+      popupAnchor:[offset[0],offset[1]-24],
       html:'<span class="wr-map-number wr-'+point.kind+' wr-marker-'+point.n+'" aria-hidden="true">'+point.n+'</span>'
     });
     const marker = L.marker([point.lat,point.lng], {icon,keyboard:true,title:point.n+'. '+point.name,zIndexOffset:point.n===4||point.n===5?700:0}).addTo(map);
