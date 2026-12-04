@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const BASE = (process.env.PREVIEW_URL || '').replace(/\/$/, '');
 assert.match(BASE, /^https:\/\/[a-z0-9-]+\.previews\.sk8scoop\.com$/i,
@@ -470,6 +470,49 @@ try {
   await screenshot('desktop-whatson-compact.png');
   await navigate('/search/?q=free');
   await screenshot('desktop-search-1366.png');
+
+
+  // Issue 24: test the exact polished HTML and the actual narrow layout.
+  const editionRoute='/issues/issue-24/';
+  const editionSource=await readFile('issues/issue-24/index.html');
+  const editionResponse=await fetch(BASE+editionRoute,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  const editionBytes=Buffer.from(await editionResponse.arrayBuffer());
+  check('Issue 24 hosted HTML exactly matches the checked-out companion',editionResponse.ok && editionBytes.equals(editionSource));
+  for (const [width,height,mobile] of [[320,720,true],[1366,900,false]]) {
+    await viewport(width,height,mobile);
+    await navigate(editionRoute);
+    const edition=await evaluate(`(() => {
+      const hero=document.querySelector('.issue-hero');
+      const lead=hero?.querySelector('.issue-lead');
+      const cta=hero?.querySelector('a[href="#weekend-headlines"]');
+      const title=hero?.querySelector('h1');
+      const box=e=>{const r=e?.getBoundingClientRect();return r&&[r.left,r.top,r.right,r.bottom,r.width,r.height]};
+      const img=hero?.querySelector('img');
+      return {
+        width:innerWidth,scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,
+        heroBackground:hero&&getComputedStyle(hero).backgroundImage,logo:img?.complete&&img?.naturalWidth>0,
+        title:box(title),lead:box(lead),cta:box(cta),ctaHref:cta?.getAttribute('href'),
+        titleText:title?.textContent,leadText:lead?.textContent,ctaText:cta?.textContent,screenshotHeight:innerHeight,
+        firstCards:[...document.querySelectorAll('#weekend-headlines .issue-card')].map(box),
+        outline:[...document.querySelectorAll('.issue-main > section')].map(e=>e.id),
+        lastCount:document.querySelectorAll('#everything-else li').length
+      };
+    })()`);
+    const [first,second]=edition.firstCards;
+    check(width+'px Edition 24 keeps the lead, 44px jump CTA and ordered content readable',
+      edition.width===width && edition.scroll<=edition.client+2 && edition.logo &&
+      edition.heroBackground?.includes('linear-gradient') &&
+      edition.titleText?.includes('Christmas Parade') && edition.leadText?.includes('free Christmas parade') &&
+      edition.ctaText==='Main picks' && edition.ctaHref==='#weekend-headlines' &&
+      edition.title?.[1]>=0 && edition.title?.[3]<=edition.lead?.[1] &&
+      edition.lead?.[3]<=edition.cta?.[1] && edition.cta?.[3]<=edition.screenshotHeight &&
+      edition.cta?.[5]>=44 && edition.cta?.[2]<=edition.client+1 &&
+      edition.outline.join(',')==='weekend-headlines,sunday-travel,weekend-at-a-glance,guides-and-finders,local-stories,pinboard,weekend-challenge,book-ahead,everything-else,poll' &&
+      edition.lastCount===10 && first && second &&
+      (mobile ? first[3]<=second[1] : Math.abs(first[1]-second[1])<1 && first[2]<second[0]),
+      JSON.stringify(edition));
+    await screenshot(width+'-edition-24-companion.png');
+  }
 
   await writeFile('visual-qa/sitewide/results.json',JSON.stringify({
     base:BASE,mode:'read-only-preview',checks:results

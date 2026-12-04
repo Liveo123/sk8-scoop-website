@@ -12,18 +12,152 @@
 <meta property="og:url" content="https://www.sk8scoop.com/issues/issue-24/">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/styles.css">
-<style>body{background:#f7f6f1;color:#203938;margin:0;font:17px/1.6 Arial,sans-serif}.issue-main{max-width:1020px;margin:0 auto;padding:clamp(16px,4vw,42px)}.issue-hero{border-top:8px solid #0f6470;background:#fff;padding:clamp(16px,5vw,42px);border-radius:8px}.issue-hero img{width:140px;height:auto}.issue-main h1,.issue-main h2,.issue-main h3{font-family:Georgia,serif}.issue-main h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.12;margin:.15em 0 .5em}.issue-main h2{font-size:clamp(1.55rem,4vw,2.05rem);margin:1.45em 0 .4em}.issue-main h3{font-size:1.26rem;margin:0;line-height:1.27}.issue-main a{color:#0b5d62;font-weight:700;text-underline-offset:.17em}.issue-main a:focus-visible{outline:2px solid #124748;outline-offset:3px}.issue-jump{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:18px}.issue-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid #98b4b2;border-radius:5px}.issue-label,.meta{color:#315b5b}.issue-label{font-size:.88rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.issue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.issue-card,.issue-list li{background:#fff;padding:16px;border:1px solid #d6e0dc;border-radius:8px}.issue-card p{margin:.5em 0}.issue-card .meta{font-size:.9rem}.issue-card a{display:inline-flex;align-items:center;min-height:44px}.issue-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:12px}.issue-main footer{margin-top:32px;padding-top:18px;border-top:2px solid #c9d8d5}.issue-main footer .button{background:#0f6470;color:#fff}.issue-main footer .button:focus-visible{outline-color:#203938}</style>
+<style>
+/* Edition 24, scoped to the public issue companion. */
+:root{color-scheme:light}
+body{
+  --paper:#f6f1e7;--white:#fffdf8;--ink:#203936;--body:#344a43;
+  --forest:#103f39;--dark:#082a29;--teal:#0b5d55;--mint:#e6f0e9;
+  --gold:#edc679;--line:#d9e1d7;--shadow:0 12px 32px #102e2510;
+  background:linear-gradient(180deg,#efe9dc 0,#f6f1e7 42rem);
+  color:var(--ink);margin:0;font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.issue-main{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:clamp(12px,4vw,48px) clamp(12px,4vw,40px) 48px}
+.issue-main :where(a,h1,h2,h3,p,li){overflow-wrap:break-word}
+.issue-main a{color:var(--teal);text-decoration-thickness:.08em;text-underline-offset:.21em;font-weight:700}
+.issue-main a:focus-visible{outline:3px solid #8f4a20;outline-offset:4px;border-radius:4px}
+.issue-main :where(h1,h2,h3){color:var(--forest);font-family:Georgia,"Times New Roman",serif}
+.issue-main :where(section,article)[id]{scroll-margin-top:1.1rem}
+
+.issue-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #092b28;border-top:5px solid var(--gold);
+  border-radius:25px;background:linear-gradient(130deg,#092d2a 0%,#123e37 58%,#205d4b 100%);
+  padding:clamp(18px,4.8vw,52px);color:#fbf6e8;box-shadow:0 20px 46px #0d38262a;
+}
+.issue-hero::before{
+  content:"";position:absolute;inset:-130px -130px auto auto;width:370px;aspect-ratio:1;z-index:-1;
+  border-radius:50%;border:1px solid #edc67945;box-shadow:0 0 0 24px #edc67919,0 0 0 54px #edc67919,0 0 0 78px #edc67912;
+  pointer-events:none;
+}
+.issue-hero::after{
+  content:"";position:absolute;z-index:-1;top:56px;right:clamp(30px,7vw,100px);width:80px;height:80px;pointer-events:none;opacity:.72;
+  background:radial-gradient(circle at 16px 18px,#edc679 0 1.5px,transparent 2.25px),radial-gradient(circle at 52px 31px,#edc679 0 2.1px,transparent 2.8px),radial-gradient(circle at 31px 63px,#edc679 0 1.1px,transparent 1.8px),linear-gradient(#edc679,#edc679) 55px 48px/1px 15px no-repeat,linear-gradient(#edc679,#edc679) 48px 55px/15px 1px no-repeat;
+}
+.issue-hero > a:first-child{
+  display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;
+  min-height:44px;border-radius:10px;background:#fffdf6;box-shadow:0 4px 10px #05231b3b;
+}
+.issue-hero img{display:block;width:clamp(124px,26vw,180px);height:auto}
+.issue-hero nav[aria-label="Breadcrumb"]{margin:14px 0 0;color:#d2e3d9;font-size:.84rem;line-height:1.55}
+.issue-hero nav[aria-label="Breadcrumb"] a{display:inline-flex;align-items:center;min-height:32px;color:#edf4ed}
+.issue-hero a:focus-visible{outline-color:#ffe5a8}
+.issue-hero .issue-label{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.35em;max-width:max-content;
+  margin:clamp(13px,2.6vw,26px) 0 10px;padding:5px 10px;
+  border:1px solid #e4bf7380;border-radius:7px;background:#071f1955;
+  color:#ffe6ad;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+}
+.issue-main h1{color:#fffaf0;font-size:clamp(1.93rem,5.5vw,4.15rem);line-height:1.02;letter-spacing:-.025em;max-width:23ch;margin:0 0 .34em;text-wrap:balance}
+.issue-hero .issue-lead{max-width:66ch;color:#f3f4ea;font-size:clamp(1rem,2vw,1.25rem);line-height:1.5;margin:0}
+.issue-hero .issue-notice{margin:16px 0 0;padding:9px 0 9px 13px;max-width:64ch;border-left:2px solid var(--gold);color:#e4ece3;font-size:.89rem}
+.issue-jump{display:flex;flex-wrap:wrap;gap:8px 9px;margin-top:clamp(16px,3.2vw,28px)}
+.issue-jump a{
+  display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:7px 13px;
+  border:1px solid #c7dcc080;border-radius:7px;background:#f3fff20b;
+  color:#fffaf0;font-size:.88rem;text-decoration:none;line-height:1.24;
+}
+.issue-jump a:first-child{background:#f4d38e;border-color:#f4d38e;color:#193930}
+.issue-jump a:hover,.issue-jump a:focus-visible{background:#fdf0cc;border-color:#fdf0cc;color:#183f36}
+
+.issue-main > section{
+  margin-top:clamp(22px,4.2vw,44px);padding:clamp(15px,3.1vw,30px);
+  border:1px solid #e0ddd1;border-radius:18px;background:#fbf8f1;box-shadow:0 6px 22px #283f2b08;
+}
+.issue-main > section > h2{display:flex;align-items:center;gap:10px;margin:0 0 .6em;font-size:clamp(1.6rem,3.65vw,2.5rem);line-height:1.11;letter-spacing:-.015em}
+.issue-main > section > h2::before{
+  content:"";flex:0 0 .4em;width:.4em;height:.4em;
+  border-radius:1px;transform:rotate(45deg);background:#b8792e;border:1px solid #915719;
+}
+.issue-main > section > p{max-width:73ch;margin:.55em 0 .9em;color:var(--body)}
+.issue-main > section > :where(.issue-grid,.issue-list) + p{margin:14px 1px 0}
+.issue-grid,.issue-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,17px)}
+.issue-card,.issue-list li{
+  min-width:0;padding:clamp(13px,2.4vw,23px);border:1px solid var(--line);
+  border-radius:12px;background:var(--white);box-shadow:var(--shadow);
+}
+.issue-card{display:flex;flex-direction:column;align-items:flex-start}
+.issue-main h3{font-size:clamp(1.22rem,2.6vw,1.6rem);line-height:1.19;margin:0 0 4px}
+.issue-card > p{margin:.45em 0 .55em;color:var(--body)}
+.issue-card .meta{
+  display:block;max-width:100%;padding:5px 9px;background:var(--mint);border:1px solid #d4e4d8;
+  border-radius:6px;color:#244b3e;font-size:.81rem;font-weight:700;line-height:1.4;
+}
+.issue-card > a{
+  display:inline-flex;align-items:center;gap:9px;box-sizing:border-box;max-width:100%;min-height:44px;margin-top:auto;
+  padding:7px 11px;border:1px solid #b9d1c7;border-radius:7px;background:#ecf5ee;
+  color:#105942;font-size:.9rem;line-height:1.23;text-decoration:none;
+}
+.issue-card > a::after{
+  content:"";display:inline-block;width:6px;height:6px;flex:0 0 6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);
+}
+.issue-card > a:hover,.issue-card > a:focus-visible{background:#dbece0;border-color:#88b2a2;text-decoration:underline}
+#weekend-headlines,#guides-and-finders{background:#edf4ed;border-color:#ceded3}
+#weekend-headlines #parade,#guides-and-finders #christmas-guide{border-top:4px solid #bf863a}
+#weekend-headlines #parade > a,#guides-and-finders #christmas-guide > a{background:#144c3d;border-color:#144c3d;color:#fff9e9}
+#weekend-headlines #parade > a:hover,#guides-and-finders #christmas-guide > a:hover{background:#0d3a32}
+#sunday-travel,#book-ahead{background:#f5ebd5;border-color:#e5d5ae}
+#sunday-travel .issue-list li{background:#fffaf0}
+#weekend-challenge{background:#e9eff0;border-color:#d2e0e0}
+#everything-else .issue-list{counter-reset:more}
+.issue-list{list-style:none;margin:0;padding:0}
+.issue-list li{line-height:1.45;color:var(--body)}
+.issue-list li a{display:inline-flex;align-items:center;min-height:44px;line-height:1.18}
+#everything-else .issue-list li{
+  box-shadow:none;border-radius:8px;border-left:3px solid #bf8b47;
+  padding-block:9px 13px;
+}
+#everything-else .issue-list li a{font-weight:750}
+#poll{background:#f4e7e7;border-color:#e5cdcd}
+#poll h2,#poll a{color:#6d3441}
+#poll h2::before{background:#a95061;border-color:#894356}
+.issue-main footer{
+  margin-top:clamp(23px,4vw,44px);padding:clamp(18px,4vw,34px);
+  border:1px solid #d5ded3;border-radius:15px;background:#e9efea;color:var(--body);
+}
+.issue-main footer .button{display:inline-flex;align-items:center;min-height:44px;background:#103f39;color:#fff9ee;border:1px solid #103f39;padding:8px 14px;border-radius:7px}
+.issue-main footer p{margin:.75em 0 0}
+@media(max-width:650px){
+  .issue-main{padding-bottom:28px}
+  .issue-grid,.issue-list{grid-template-columns:minmax(0,1fr)}
+  .issue-hero{border-radius:17px}
+  .issue-hero::before{width:240px;right:-150px;top:-160px;opacity:.68}
+  .issue-hero::after{right:-22px;top:2px;opacity:.30}
+  .issue-main > section{border-radius:14px}
+  .issue-jump{gap:6px}
+  .issue-jump a{padding:6px 9px;font-size:.83rem}
+}
+@media(max-width:375px){.issue-main h1{font-size:1.88rem;line-height:1.08}.issue-hero .issue-label{letter-spacing:.025em}.issue-hero{padding:16px}}
+@media print{
+  body,.issue-hero,.issue-main > section,.issue-card,.issue-list li{background:#fff;color:#142c26;box-shadow:none}
+  .issue-hero{border:1px solid #adb8ad}
+  .issue-hero :where(h1,p,a,time),.issue-hero .issue-label{color:#142c26}
+  .issue-hero .issue-label{background:none}
+  .issue-hero::before,.issue-hero::after,.issue-jump{display:none!important}
+  .issue-card,.issue-list li{break-inside:avoid}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "PublicationIssue", "name": "SK8 Scoop Issue 24", "issueNumber": "24", "datePublished": "2026-12-04", "url": "https://www.sk8scoop.com/issues/issue-24/", "isPartOf": {"@type": "Periodical", "name": "SK8 Scoop", "url": "https://www.sk8scoop.com/"}}</script>
 </head>
 <body>
 <main class="issue-main">
 <header class="issue-hero">
-<a href="/" aria-label="SK8 Scoop home"><img src="/assets/sk8-scoop-logo.webp" alt="SK8 Scoop"></a>
+<a href="/" aria-label="SK8 Scoop home"><img src="/assets/sk8-scoop-logo.webp" width="1280" height="390" alt="SK8 Scoop"></a>
 <nav aria-label="Breadcrumb"><a href="/">Home</a> · <a href="/archive.html">Newsletter archive</a> · <a href="/whats-on/">What’s On</a></nav>
 <p class="issue-label">Issue 24 · <time datetime="2026-12-04">Friday 4 December 2026</time></p>
 <h1>Manchester’s free Christmas Parade, cosy cafés and Gatley’s 3,000 pennies</h1>
-<p>A free Christmas parade, an artwork that follows your footsteps, cosy local cafés and Christmas ideas for every budget. This is the public companion to the newsletter.</p>
-<p>Event details date from this edition. Check the organiser’s current times, prices and availability before booking or travelling.</p>
+<p class="issue-lead">A free Christmas parade, an artwork that follows your footsteps, cosy local cafés and Christmas ideas for every budget. This is the public companion to the newsletter.</p>
+<p class="issue-notice">Event details date from this edition. Check the organiser’s current times, prices and availability before booking or travelling.</p>
 <nav class="issue-jump" aria-label="On this page"><a href="#weekend-headlines">Main picks</a> <a href="#sunday-travel">Travel</a> <a href="#guides-and-finders">Guides and Finders</a> <a href="#local-stories">Local stories</a> <a href="#pinboard">Pinboard</a> <a href="#weekend-challenge">Games</a> <a href="#book-ahead">Book ahead</a> <a href="#everything-else">All 10 quick listings</a></nav>
 </header>
 
