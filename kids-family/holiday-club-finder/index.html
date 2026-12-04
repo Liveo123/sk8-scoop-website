@@ -20,7 +20,7 @@
 .finder-shell .club-card .club-facts dd{font-size:1rem;line-height:1.3}
 .finder-shell .club-card .club-actions{margin-top:4px}
 .finder-shell .club-card .finder-note{color:#40565c}
-</style>
+.local-directory h3{margin:16px 0 4px;color:#173a3d}.local-directory p{margin:4px 0 8px;color:#263f42}.local-directory li{color:#173a3d}.finder-intro .finder-actions{flex-wrap:wrap}</style>
 </head>
 <body class="reader-page">
 <a class="skip-link" href="#finder">Skip to holiday clubs</a>
@@ -28,20 +28,21 @@
 <main class="finder-shell" id="finder">
 <section class="finder-intro">
 <div class="finder-kicker">SK8 Scoop · Christmas holiday helper</div><h1>Holiday clubs, without the 14 open tabs.</h1>
-<p>Need childcare over Christmas? Compare dated December 2026 programmes near SK8 and Stockport, then check availability directly with the organiser. The results include general childcare and specialist camps. The separate October directory below is for planning future holidays, not for Christmas bookings.</p>
+<p>Need childcare over Christmas? Compare dated December 2026 programmes near SK8 and Stockport, then check availability directly with the organiser. Start with dated camps in SK8, then look at the nearby choices. If you’re planning beyond Christmas, there’s a separate directory for Cheadle, Cheadle Hulme, Gatley and Heald Green.</p>
 <p><strong>Stockport Council term ends 18 December; school returns 4 January 2027.</strong> Check individual school dates and provider opening. <a href="https://www.stockport.gov.uk/school-term-dates/2026-to-2027-term-dates">Council dates</a>.</p>
-<div class="finder-actions"><a href="#club-list" id="find-club-link" hidden>Find a club ↓</a><a href="/kids-family/">More family ideas</a><a href="#past-clubs">Browse previous clubs ↓</a></div>
+<div class="finder-actions"><a href="#club-list" id="find-club-link" hidden>Find a club ↓</a><a href="/kids-family/">More family ideas</a><a href="#more-in-sk8">More clubs in SK8 ↓</a><a href="#past-clubs">October archive ↓</a></div>
 </section>
 <aside class="finder-help" aria-label="Free holiday activities for eligible families"><strong>Eligible for free holiday activities?</strong> Stockport Council operates Holiday Activities and Food support for eligible families. Check the <a class="finder-link" href="https://www.stockport.gov.uk/information-for-parents-and-carers-haf/about-the-haf-programme">council’s HAF guidance</a> for eligibility and how to book. Check with the council for availability.</aside>
 <div class="finder-filters" role="group" aria-label="Filter clubs" hidden>
-<div><label for="area">Area</label><select id="area"><option value="">Any area</option><option>Cheadle Hulme</option><option>Handforth</option><option>Bramhall</option><option>Wythenshawe</option><option>Heaton Mersey</option><option>Heaton Chapel</option><option>Didsbury</option><option>Chorlton</option><option>Bredbury</option><option>Sale</option></select></div>
+<div><label for="area">Area</label><select id="area"><option value="">Any area</option><option>Cheadle Hulme</option><option>Heald Green</option><option>Handforth</option><option>Bramhall</option><option>Wythenshawe</option><option>Benchill</option><option>Heaton Mersey</option><option>Heaton Chapel</option><option>Didsbury</option><option>Bredbury</option><option>Chorlton</option><option>Hale Barns</option><option>Altrincham</option><option>Timperley</option><option>Sale</option><option>Levenshulme</option></select></div>
 <div><label for="age">Child's age</label><select id="age"><option value="">Any age</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option></select></div>
 <div><label for="day">Day</label><select id="day"><option value="">Any day</option><option value="21">Mon 21 Dec</option><option value="22">Tue 22 Dec</option><option value="23">Wed 23 Dec</option><option value="24">Thu 24 Dec</option><option value="29">Tue 29 Dec</option><option value="30">Wed 30 Dec</option><option value="31">Thu 31 Dec</option></select></div>
-<div><label for="type">Activity</label><select id="type"><option value="">All types</option><option>Football</option><option>Gymnastics</option><option>Multi-activity</option></select></div>
+<div><label for="type">Activity</label><select id="type"><option value="">All types</option><option>Football</option><option>Gymnastics</option><option>Multi-activity</option><option>Outdoor activities</option></select></div>
 </div>
 <div class="finder-meta"><strong id="count" aria-live="polite"></strong><span class="finder-note">Provider check dates shown on each card · Places not guaranteed · No paid positions</span><button type="button" id="reset-filters" class="finder-reset" hidden>Clear filters</button></div>
-<p class="finder-note">Core SK8 choices come first, followed by nearby clubs. Different venues run by the same provider are shown separately because they offer different drop-off locations.</p><template id="expired-template"><aside class="finder-help" id="expired" role="status"><h2>These Christmas listings have expired</h2><p>Do not use past dates or prices for another school holiday. Browse <a class="finder-link" href="/kids-family/">current Kids &amp; Family information</a> or check the provider directly.</p></aside></template>
+<p class="finder-note">Start in SK8: Thorn Grove Primary in Cheadle Hulme and Etchells Primary in Heald Green have published Christmas dates. Other SK8 operators and venues are listed separately below, with no claim that they are open at Christmas.</p><template id="expired-template"><aside class="finder-help" id="expired" role="status"><h2>These Christmas listings have expired</h2><p>Do not use past dates or prices for another school holiday. Browse <a class="finder-link" href="/kids-family/">current Kids &amp; Family information</a> or check the provider directly.</p></aside></template>
 <section id="club-list" class="finder-grid" aria-label="Holiday club results"></section><noscript><p>Turn on JavaScript to see any remaining Christmas 2026 sessions. You can still browse <a class="finder-link" href="/kids-family/">Kids &amp; Family</a> or read the <a class="finder-link" href="https://www.stockport.gov.uk/information-for-parents-and-carers-haf/about-the-haf-programme">council’s holiday activities guidance</a>.</p></noscript><div id="empty" class="finder-empty" hidden>No clubs match all your filters. Try another area, age or day. Some clubs may require you to contact the organiser to confirm prices or places.</div>
+<section class="finder-help past-clubs local-directory" id="more-in-sk8" aria-labelledby="more-in-sk8-heading"><h2 id="more-in-sk8-heading">24 more holiday-club options in SK8</h2><p><strong>For future planning, not Christmas bookings.</strong> These operators run holiday activities at the listed venues. Some serve only pupils at their school or have other eligibility rules. Confirm dates, places, times and fees with the organiser.</p><h3>Cheadle</h3><ul><li><strong>ESC Schools · Meadowbank Primary</strong><p>Holiday camps and eligible HAF provision</p><a class="finder-link" href="https://www.esc-schools.co.uk/" aria-label="Check operator or venue details for ESC Schools · Meadowbank Primary">Check future dates or eligibility</a></li><li><strong>LSC · Cheadle Town Football Club</strong><p>Registered football holiday club; check current sessions</p><a class="finder-link" href="https://files.ofsted.gov.uk/v1/file/50299028" aria-label="Check operator or venue details for LSC · Cheadle Town Football Club">Check future dates or eligibility</a></li><li><strong>IFA Sports · Cheadle Heath Sports</strong><p>School half-term football camps; no Christmas dates confirmed</p><a class="finder-link" href="https://ifasports.co.uk/holiday-camps/" aria-label="Check operator or venue details for IFA Sports · Cheadle Heath Sports">Check future dates or eligibility</a></li><li><strong>Energize Gymnastics · Ladybridge Primary</strong><p>Holiday gymnastics; next dates to be announced</p><a class="finder-link" href="https://energizesportscoaching.co.uk/holiday-courses/" aria-label="Check operator or venue details for Energize Gymnastics · Ladybridge Primary">Check future dates or eligibility</a></li><li><strong>Cheadle Kingsway Tennis Club</strong><p>Venue offers holiday tennis camps; winter dates unconfirmed</p><a class="finder-link" href="https://clubspark.lta.org.uk/CheadleKingswaySportsClubLimited/Membership/Join" aria-label="Check operator or venue details for Cheadle Kingsway Tennis Club">Check future dates or eligibility</a></li><li><strong>Barney’s Breakout · Lady Barn House School</strong><p>School holiday provision; confirm pupil eligibility with the school. Christmas not listed.</p><a class="finder-link" href="https://files.ofsted.gov.uk/v1/file/50263850" aria-label="Check operator or venue details for Barney’s Breakout · Lady Barn House School">Check future dates or eligibility</a></li></ul><h3>Cheadle Hulme</h3><ul><li><strong>School of Play · Oak Tree Primary</strong><p>School holiday activity camp</p><a class="finder-link" href="https://www.schoolofplay.org.uk/holiday-camps/camp-venues/oak-tree-primary/" aria-label="Check operator or venue details for School of Play · Oak Tree Primary">Check future dates or eligibility</a></li><li><strong>Kickstart · Bradshaw Hall Primary</strong><p>Holiday childcare; check venue-specific dates</p><a class="finder-link" href="https://www.stockport.gov.uk/directories/results//haf" aria-label="Check operator or venue details for Kickstart · Bradshaw Hall Primary">Check future dates or eligibility</a></li><li><strong>SK Football Coaching · Club Cheadle Hulme</strong><p>School-holiday football camps</p><a class="finder-link" href="https://www.skfootballcoaching.com/sk-holiday-camps" aria-label="Check operator or venue details for SK Football Coaching · Club Cheadle Hulme">Check future dates or eligibility</a></li><li><strong>Pro Football Arena · Earl Road</strong><p>Football camps for school Years 1–6</p><a class="finder-link" href="https://profootballarena.com/holiday-camps/" aria-label="Check operator or venue details for Pro Football Arena · Earl Road">Check future dates or eligibility</a></li><li><strong>Kings Camps · Cheadle Hulme School</strong><p>Easter and summer programme, not listed for Christmas</p><a class="finder-link" href="https://www.kingscamps.org/venue/manchester-cheadle-hulme/" aria-label="Check operator or venue details for Kings Camps · Cheadle Hulme School">Check future dates or eligibility</a></li><li><strong>Activate Camps · Cheadle Hulme School</strong><p>Sports camp operator; no Christmas dates confirmed</p><a class="finder-link" href="https://www.activatecamps.co.uk/venues/cheadle-hulme-school/" aria-label="Check operator or venue details for Activate Camps · Cheadle Hulme School">Check future dates or eligibility</a></li><li><strong>Topspin Tennis · Ryecroft Park</strong><p>Tennis holiday camps; no Christmas dates confirmed</p><a class="finder-link" href="https://www.ryecroftpark.co.uk/" aria-label="Check operator or venue details for Topspin Tennis · Ryecroft Park">Check future dates or eligibility</a></li><li><strong>Manchester City Football School · Cheadle Hulme School</strong><p>Holiday football programme; register interest for the Cheadle venue</p><a class="finder-link" href="https://www.mancity.com/football-programs/uk/manchester/programs/holiday-camps/" aria-label="Check operator or venue details for Manchester City Football School · Cheadle Hulme School">Check future dates or eligibility</a></li><li><strong>ACE Coaching · Club Cheadle Hulme</strong><p>Trampolining and gymnastics holiday courses; next dates not confirmed</p><a class="finder-link" href="https://www.acecoachinguk.co.uk/class-types/holiday-courses/" aria-label="Check operator or venue details for ACE Coaching · Club Cheadle Hulme">Check future dates or eligibility</a></li><li><strong>Junior Sport Stars · Lane End Primary</strong><p>Recurring activity camps; Christmas Sunaco camp is a different venue</p><a class="finder-link" href="https://juniorsportstars.co.uk/activity-camps/" aria-label="Check operator or venue details for Junior Sport Stars · Lane End Primary">Check future dates or eligibility</a></li><li><strong>Practically Family · Greenbank Prep</strong><p>February half-term: 15–19 February 2027. Not listed for Christmas.</p><a class="finder-link" href="https://practicallyfamily.co.uk/holiday-club/book/" aria-label="Check operator or venue details for Practically Family · Greenbank Prep">Check future dates or eligibility</a></li><li><strong>Elm Cottage · Hursthead</strong><p>Holiday childcare; check current term’s programme</p><a class="finder-link" href="https://bookings.elm-cottage.com/hursthead/" aria-label="Check operator or venue details for Elm Cottage · Hursthead">Check future dates or eligibility</a></li><li><strong>Seashell · CADS school-holiday programme</strong><p>Inclusive programme for children with SEND and siblings aged 8–16; apply with Seashell</p><a class="finder-link" href="https://www.seashelltrust.org.uk/seashell-active/cads/" aria-label="Check operator or venue details for Seashell · CADS school-holiday programme">Check future dates or eligibility</a></li><li><strong>Practically Family · Cheadle Catholic</strong><p>February half-term: 15–19 February 2027. Not listed for Christmas.</p><a class="finder-link" href="https://practicallyfamily.co.uk/holiday-club/book/" aria-label="Check operator or venue details for Practically Family · Cheadle Catholic">Check future dates or eligibility</a></li></ul><h3>Gatley</h3><ul><li><strong>LSC · Lum Head Primary</strong><p>Holiday provision for pupils at Lum Head; not listed for Christmas</p><a class="finder-link" href="https://www.lumhead.stockport.sch.uk/extended-school/" aria-label="Check operator or venue details for LSC · Lum Head Primary">Check future dates or eligibility</a></li><li><strong>TD Sports · Gatley Primary</strong><p>The school lists holiday clubs; no Christmas dates confirmed</p><a class="finder-link" href="https://gatleyprimary.com/parents/school-partners" aria-label="Check operator or venue details for TD Sports · Gatley Primary">Check future dates or eligibility</a></li><li><strong>Perform to Inspire · Gatley United Reformed Church</strong><p>Activity camp for ages 5–12 in previous holiday periods</p><a class="finder-link" href="https://perform-to-inspire-events.classforkids.io/camps" aria-label="Check operator or venue details for Perform to Inspire · Gatley United Reformed Church">Check future dates or eligibility</a></li></ul><h3>Heald Green</h3><ul><li><strong>Fun Fest · Bolshaw Primary</strong><p>Closed over Christmas; check the next school holiday</p><a class="finder-link" href="https://fun-fest.co.uk/cheadle-bolshaw/" aria-label="Check operator or venue details for Fun Fest · Bolshaw Primary">Check future dates or eligibility</a></li></ul></section>
 <section class="finder-help past-clubs" id="past-clubs" aria-labelledby="past-clubs-heading">
 <h2 id="past-clubs-heading">28 clubs from our October directory</h2>
 <p><strong>Past listings, not Christmas bookings.</strong> These venues ran or advertised an October half-term programme. That does not mean they are running this Christmas. Use the organiser’s current information for future dates and prices.</p>
@@ -105,6 +106,25 @@ const clubs=[
     "detail": "Reception to Year 6; pack lunch; final price and places at booking.",
     "url": "https://wearelsc.co.uk/holiday-clubs/thorn-grove-primary-school/",
     "source": "Operator programme and booking information",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "SportsCool Cheshire · Etchells Primary",
+    "area": "Heald Green",
+    "type": "Multi-activity",
+    "ages": null,
+    "ageLabel": "Check age with SportsCool",
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Etchells Primary School, East Avenue, SK8 3DL",
+    "price": "Check paid booking price; funded places for eligible families",
+    "hours": "Paid: 9am–3.30pm. Funded session: 8.55am–12.55pm",
+    "detail": "Christmas party on 23 December. Funded places use a voucher; the optional funded-session extension is £4.50. Closed 24 December.",
+    "url": "https://www.sportscoolcheshire.org/etchellshc",
+    "source": "Organiser’s Christmas 2026 programme",
     "checked": "4 December 2026"
   },
   {
@@ -195,6 +215,48 @@ const clubs=[
     "detail": "Christmas Escape Days. Extended care is extra; confirm the hours when booking.",
     "url": "https://edstart-south-mcr.classforkids.io/camp/83",
     "source": "Organiser’s booking listing",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Progressive Sports · Baguley Hall",
+    "area": "Wythenshawe",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "Baguley Hall Primary School, M23 1LB",
+    "price": "Check live booking price",
+    "hours": "Check hours at booking",
+    "detail": "The organiser advertises a Christmas multi-activity camp. Check hours, price, eligibility and remaining places.",
+    "url": "https://progressive-sports-manchester.classforkids.io/camp/438",
+    "source": "Organiser’s Christmas programme or booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "SportsCool Cheshire · SS John Fisher & Thomas More",
+    "area": "Benchill",
+    "type": "Multi-activity",
+    "ages": null,
+    "ageLabel": "Check age with SportsCool",
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "SS John Fisher & Thomas More, Woodhouse Lane, M22 9NW",
+    "price": "Check paid price; Manchester HAF for eligible children",
+    "hours": "9am–3.30pm on 21–23 Dec; 9am–1pm on 24 Dec",
+    "detail": "Christmas Eve party finishes at 1pm. Check age and funded eligibility with the organiser.",
+    "url": "https://www.sportscoolcheshire.org/mcr",
+    "source": "Organiser’s Christmas 2026 programme",
     "checked": "4 December 2026"
   },
   {
@@ -313,28 +375,6 @@ const clubs=[
     "checked": "4 December 2026"
   },
   {
-    "name": "Rocket Holiday Camps · CHS South",
-    "area": "Chorlton",
-    "type": "Multi-activity",
-    "ages": [
-      5,
-      12
-    ],
-    "days": [
-      21,
-      22,
-      23
-    ],
-    "venue": "CHS South, Mauldeth Road West, M21 7SX",
-    "price": "From £32.50 per session",
-    "hours": "8.15am–5pm",
-    "detail": "Sports, performing arts and problem-solving activities. Bring a nut-free packed lunch.",
-    "url": "https://enrolmy.com/rocket-holiday-camps/activity/54-Christmas_Holiday_Camps_Chorlton",
-    "source": "Organiser booking page",
-    "checked": "4 December 2026",
-    "ageLabel": "School Years 1–7"
-  },
-  {
     "name": "UK Sports · Pre-Academy",
     "area": "Bredbury",
     "type": "Football",
@@ -404,6 +444,92 @@ const clubs=[
     "checked": "26 November 2026"
   },
   {
+    "name": "Rocket Holiday Camps · CHS South",
+    "area": "Chorlton",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "CHS South, Mauldeth Road West, M21 7SX",
+    "price": "From £32.50 per session",
+    "hours": "8.15am–5pm",
+    "detail": "Sports, performing arts and problem-solving activities. Bring a nut-free packed lunch.",
+    "url": "https://enrolmy.com/rocket-holiday-camps/activity/54-Christmas_Holiday_Camps_Chorlton",
+    "source": "Organiser booking page",
+    "checked": "4 December 2026",
+    "ageLabel": "School Years 1–7"
+  },
+  {
+    "name": "Altrincham FC Elite Coaching · St Ambrose",
+    "area": "Hale Barns",
+    "type": "Football",
+    "ages": [
+      7,
+      16
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "St Ambrose College, Hale Barns, WA15 0HE",
+    "price": "£35 per day",
+    "hours": "9am–3pm",
+    "detail": "Football coaching camp. Check times and available places with the club before booking.",
+    "url": "https://altrinchamfc.com/pages/2026-27-elite-coaching-camps",
+    "source": "Club’s 2026–27 camp programme",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "The Outdoors Project · Altrincham CE Primary",
+    "area": "Altrincham",
+    "type": "Outdoor activities",
+    "ages": [
+      5,
+      11
+    ],
+    "days": [
+      21,
+      22
+    ],
+    "venue": "Altrincham CE Primary School, WA14 4DS",
+    "price": "£39.50 per day",
+    "hours": "8.45am–3.15pm",
+    "detail": "Festive outdoor activities; follow the hours listed against the specific booking.",
+    "url": "https://www.theoutdoorsproject.co.uk/dates/?courseType=Event&franchiseId=17",
+    "ageLabel": "School Years 1–6",
+    "source": "Organiser’s Christmas programme or booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Aim 4 Hope · Broomwood Christmas HAF",
+    "area": "Timperley",
+    "type": "Multi-activity",
+    "ages": [
+      4,
+      13
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "Broomwood Community Wellbeing Centre, WA15 7JU",
+    "price": "Free for eligible Trafford HAF children",
+    "hours": "10am–2pm",
+    "detail": "Trafford HAF eligibility applies. A meal is included; check the booking page for eligibility and places.",
+    "url": "https://eequ.org/book/hope-christmas-camp-with-aim-4-hope-cic-37169",
+    "source": "Organiser’s Christmas programme or booking page",
+    "checked": "4 December 2026"
+  },
+  {
     "name": "Rocket Holiday Camps · Sale Grammar",
     "area": "Sale",
     "type": "Multi-activity",
@@ -424,6 +550,48 @@ const clubs=[
     "source": "Organiser booking page",
     "checked": "4 December 2026",
     "ageLabel": "School Years 1–7"
+  },
+  {
+    "name": "Grip Adventure · Christmas outdoor HAF",
+    "area": "Sale",
+    "type": "Outdoor activities",
+    "ages": [
+      5,
+      16
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Walton Park, Sale, M33 4AW",
+    "price": "Free for eligible Trafford HAF children",
+    "hours": "9am–1pm; check extra sessions at booking",
+    "detail": "Trafford HAF eligibility applies. The organiser lists different maximum ages in different places, so ask if your child is 17.",
+    "url": "https://eequ.org/book/christmas-haf-outdoor-adventure-camp-with-andrew-jenkinson-25912",
+    "source": "Organiser’s Christmas programme or booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Go Active · St Mary’s Primary",
+    "area": "Levenshulme",
+    "type": "Multi-activity",
+    "ages": [
+      3,
+      11
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "St Mary’s Primary School, Levenshulme, M19 2QW",
+    "price": "Check price in the organiser’s schedule",
+    "hours": "Check full- and half-day options with the organiser",
+    "detail": "Christmas camp. Check which session length applies for your child’s age.",
+    "url": "https://go-active.classforkids.io/camps",
+    "source": "Organiser’s published schedule",
+    "checked": "4 December 2026"
   }
 ];
 const sk8Areas=new Set(["Cheadle","Cheadle Hulme","Gatley","Heald Green"]);const area=document.getElementById("area"),age=document.getElementById("age"),day=document.getElementById("day"),type=document.getElementById("type"),list=document.getElementById("club-list");
@@ -448,3 +616,4 @@ document.getElementById("finder-join-free").addEventListener("click",()=>{if(typ
 </script>
 <script src="../../assets/site.js" defer></script>
 </body></html>
+
