@@ -58,7 +58,7 @@ jobs:
           path: visual-qa/tutor-finder
           if-no-files-found: ignore
 
-  hosted-finder-qa:
+  hosted-tutor-finder-qa:
     needs: tutor-finder-qa
     runs-on: ubuntu-latest
     timeout-minutes: 25
