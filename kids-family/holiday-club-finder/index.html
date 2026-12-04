@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../../assets/styles.css"><link rel="stylesheet" href="../../assets/reader-pages.css">
 <style>
 .finder-shell{max-width:1100px;margin:auto;padding:28px 16px 75px}.finder-intro{background:#f6efe0;border-radius:22px;padding:clamp(24px,5vw,54px);margin:22px 0 24px;border:1px solid #e5ddca}.finder-intro h1{font:700 clamp(2.2rem,5vw,4rem)/1.06 Georgia,serif;margin:14px 0;color:#173a3d}.finder-intro p{max-width:740px;font-size:1.08rem}.finder-kicker{font-size:.77rem;color:#0f6470;letter-spacing:.13em;text-transform:uppercase;font-weight:900}.finder-filters{background:white;padding:22px;border:1px solid #d9dfda;border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.finder-filters label{display:block;font-size:.84rem;font-weight:800;margin-bottom:7px}.finder-filters select{padding:12px;border:1px solid #b9cac6;border-radius:8px;width:100%;background:#fff;color:#19383d;font:inherit}.finder-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:23px 0}.finder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.club-card{background:white;border:1px solid #d9dfda;border-radius:17px;padding:23px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px rgba(19,45,49,.045)}.club-area{font-weight:900;color:#0f6470;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase}.club-card h2{font:700 1.65rem/1.13 Georgia,serif;margin:0}.club-card p{margin:0}.club-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.club-facts div{padding:10px 12px;background:#f3f7f5;border-radius:9px}.club-facts dt{font-size:.74rem;color:#52646a;font-weight:800;text-transform:uppercase}.club-facts dd{margin:4px 0 0;font-weight:700}.club-actions{margin-top:auto;padding-top:7px}.club-actions a{display:inline-block;background:#0f6470;color:white;text-decoration:none;border-radius:8px;font-weight:850;padding:12px 17px}.finder-help{border-left:4px solid #0f6470;background:#edf5f2;padding:19px 22px;margin:25px 0 20px;border-radius:8px}.finder-help h2{margin-top:0}.finder-empty{padding:27px;background:white;border-radius:14px;border:1px solid #d9dfda}.finder-note{font-size:.85rem;color:#4c5b60}[hidden]{display:none!important}.finder-link{color:#0f6470;text-decoration-thickness:2px}.finder-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.finder-actions a{padding:11px 16px;background:white;border:1px solid #b9cac6;border-radius:9px;font-weight:800;text-decoration:none}.finder-actions a:first-child{background:#0f6470;color:white;border-color:#0f6470}.finder-signup{margin-top:25px;background:#f6efe0;border:1px solid #e5ddca;border-radius:16px;padding:clamp(20px,4vw,30px)}.finder-signup h2{margin:0 0 8px;color:#173a3d}.finder-signup p{margin:0 0 14px;max-width:720px}.finder-join{display:inline-block;background:#0f6470;color:#fff;padding:12px 18px;border-radius:8px;font-weight:850;text-decoration:none}.finder-join:hover,.finder-join:focus-visible{background:#094d55;color:#fff;outline-offset:4px}@media(max-width:800px){.finder-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.finder-grid{grid-template-columns:1fr}}@media(max-width:490px){.finder-filters{grid-template-columns:1fr}.club-facts{grid-template-columns:1fr 1fr}.finder-intro{padding:24px}.club-card{padding:19px}}
+.past-clubs summary{font-weight:700;cursor:pointer;padding:10px 0}.past-clubs ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:8px;margin:10px 0}.past-clubs li{border:1px solid #d0ddd9;border-radius:10px;background:#fff;padding:10px 12px;overflow-wrap:anywhere}.past-clubs li span{color:#435b54;font-size:.88rem}.finder-reset{min-height:44px;border:1px solid #28716c;color:#174044;background:#fff;font-weight:700;border-radius:8px;padding:5px 12px;cursor:pointer}
 </style>
 </head>
 <body class="reader-page">
@@ -17,20 +18,51 @@
 <main class="finder-shell" id="finder">
 <section class="finder-intro">
 <div class="finder-kicker">SK8 Scoop · Christmas holiday helper</div><h1>Holiday clubs, without the 14 open tabs.</h1>
-<p>Need childcare over Christmas? Compare dated December 2026 programmes near SK8 and Stockport, then check availability directly with the organiser. Five general club locations and four specialist football programmes are listed; this is an early edition, not a complete directory.</p>
+<p>Need childcare over Christmas? Compare dated December 2026 programmes near SK8 and Stockport, then check availability directly with the organiser. The results include general childcare and specialist camps. The separate October directory below is for planning future holidays, not for Christmas bookings.</p>
 <p><strong>Stockport Council term ends 18 December; school returns 4 January 2027.</strong> Check individual school dates and provider opening. <a href="https://www.stockport.gov.uk/school-term-dates/2026-to-2027-term-dates">Council dates</a>.</p>
-<div class="finder-actions"><a href="#club-list" id="find-club-link" hidden>Find a club ↓</a><a href="/kids-family/">More family ideas</a></div>
+<div class="finder-actions"><a href="#club-list" id="find-club-link" hidden>Find a club ↓</a><a href="/kids-family/">More family ideas</a><a href="#past-clubs">Browse previous clubs ↓</a></div>
 </section>
 <aside class="finder-help" aria-label="Free holiday activities for eligible families"><strong>Eligible for free holiday activities?</strong> Stockport Council operates Holiday Activities and Food support for eligible families. Check the <a class="finder-link" href="https://www.stockport.gov.uk/information-for-parents-and-carers-haf/about-the-haf-programme">council’s HAF guidance</a> for eligibility and how to book. Check with the council for availability.</aside>
 <div class="finder-filters" role="group" aria-label="Filter clubs" hidden>
-<div><label for="area">Area</label><select id="area"><option value="">Any area</option><option>Cheadle Hulme</option><option>Bramhall</option><option>Heaton Mersey</option><option>Heaton Chapel</option><option>Didsbury</option><option>Bredbury</option></select></div>
+<div><label for="area">Area</label><select id="area"><option value="">Any area</option><option>Cheadle Hulme</option><option>Handforth</option><option>Bramhall</option><option>Wythenshawe</option><option>Heaton Mersey</option><option>Heaton Chapel</option><option>Didsbury</option><option>Chorlton</option><option>Bredbury</option><option>Sale</option></select></div>
 <div><label for="age">Child's age</label><select id="age"><option value="">Any age</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option></select></div>
 <div><label for="day">Day</label><select id="day"><option value="">Any day</option><option value="21">Mon 21 Dec</option><option value="22">Tue 22 Dec</option><option value="23">Wed 23 Dec</option><option value="24">Thu 24 Dec</option><option value="29">Tue 29 Dec</option><option value="30">Wed 30 Dec</option><option value="31">Thu 31 Dec</option></select></div>
-<div><label for="type">Activity</label><select id="type"><option value="">All types</option><option>Multi-activity</option><option>Football</option></select></div>
+<div><label for="type">Activity</label><select id="type"><option value="">All types</option><option>Football</option><option>Gymnastics</option><option>Multi-activity</option></select></div>
 </div>
-<div class="finder-meta"><strong id="count" aria-live="polite"></strong><span class="finder-note">Provider check dates shown on each card · Places not guaranteed · No paid positions</span></div>
+<div class="finder-meta"><strong id="count" aria-live="polite"></strong><span class="finder-note">Provider check dates shown on each card · Places not guaranteed · No paid positions</span><button type="button" id="reset-filters" class="finder-reset" hidden>Clear filters</button></div>
 <p class="finder-note">Core SK8 choices come first, followed by nearby clubs. Different venues run by the same provider are shown separately because they offer different drop-off locations.</p><template id="expired-template"><aside class="finder-help" id="expired" role="status"><h2>These Christmas listings have expired</h2><p>Do not use past dates or prices for another school holiday. Browse <a class="finder-link" href="/kids-family/">current Kids &amp; Family information</a> or check the provider directly.</p></aside></template>
 <section id="club-list" class="finder-grid" aria-label="Holiday club results"></section><noscript><p>Turn on JavaScript to see any remaining Christmas 2026 sessions. You can still browse <a class="finder-link" href="/kids-family/">Kids &amp; Family</a> or read the <a class="finder-link" href="https://www.stockport.gov.uk/information-for-parents-and-carers-haf/about-the-haf-programme">council’s holiday activities guidance</a>.</p></noscript><div id="empty" class="finder-empty" hidden>No clubs match all your filters. Try another area, age or day. Some clubs may require you to contact the organiser to confirm prices or places.</div>
+<section class="finder-help past-clubs" id="past-clubs" aria-labelledby="past-clubs-heading">
+<h2 id="past-clubs-heading">28 clubs from our October directory</h2>
+<p><strong>Past listings, not Christmas bookings.</strong> These venues ran or advertised an October half-term programme. That does not mean they are running this Christmas. Use the organiser’s current information for future dates and prices.</p>
+<details><summary>Show all 28 previous listings</summary><ul><li><strong>ACE Coaching · Trampolining</strong> <span>Cheadle Hulme</span><br><a class="finder-link" href="https://www.acecoachinguk.co.uk/class-types/holiday-courses/" aria-label="See original October source for ACE Coaching · Trampolining">Original October source</a></li>
+<li><strong>Elm Cottage · Hursthead</strong> <span>Cheadle Hulme</span><br><a class="finder-link" href="https://bookings.elm-cottage.com/hursthead/" aria-label="See original October source for Elm Cottage · Hursthead">Original October source</a></li>
+<li><strong>Junior Sport Stars · Lane End</strong> <span>Cheadle Hulme</span><br><a class="finder-link" href="https://junior-sport-stars.classforkids.io/camp/293" aria-label="See original October source for Junior Sport Stars · Lane End">Original October source</a></li>
+<li><strong>LSC Holiday Club · Thorn Grove</strong> <span>Cheadle Hulme</span><br><a class="finder-link" href="https://wearelsc.co.uk/holiday-clubs/thorn-grove-primary-school/" aria-label="See original October source for LSC Holiday Club · Thorn Grove">Original October source</a></li>
+<li><strong>Practically Family · Cheadle Catholic</strong> <span>Cheadle Hulme</span><br><a class="finder-link" href="https://practicallyfamily.co.uk/holiday-club/book" aria-label="See original October source for Practically Family · Cheadle Catholic">Original October source</a></li>
+<li><strong>Practically Family · Greenbank</strong> <span>Cheadle Hulme</span><br><a class="finder-link" href="https://practicallyfamily.co.uk/holiday-club/book" aria-label="See original October source for Practically Family · Greenbank">Original October source</a></li>
+<li><strong>Perform to Inspire · Gatley</strong> <span>Gatley</span><br><a class="finder-link" href="https://perform-to-inspire-events.classforkids.io/camps" aria-label="See original October source for Perform to Inspire · Gatley">Original October source</a></li>
+<li><strong>TD Sports Academy · Gatley</strong> <span>Gatley</span><br><a class="finder-link" href="https://td-sports-academy-limited.classforkids.io/camps" aria-label="See original October source for TD Sports Academy · Gatley">Original October source</a></li>
+<li><strong>Kitty Watson Academy · Heald Green</strong> <span>Heald Green</span><br><a class="finder-link" href="https://kw-academy.co.uk/october-intensive" aria-label="See original October source for Kitty Watson Academy · Heald Green">Original October source</a></li>
+<li><strong>Elite Football Coaching · Laurus Cheadle Hulme</strong> <span>Cheadle Hulme</span><br><a class="finder-link" href="https://elite-football-coaching.classforkids.io/camp/21" aria-label="See original October source for Elite Football Coaching · Laurus Cheadle Hulme">Original October source</a></li>
+<li><strong>Fun Fest · Bramhall</strong> <span>Bramhall</span><br><a class="finder-link" href="https://fun-fest.co.uk/cheview/" aria-label="See original October source for Fun Fest · Bramhall">Original October source</a></li>
+<li><strong>Practically Family · Ladybrook</strong> <span>Bramhall</span><br><a class="finder-link" href="https://practicallyfamily.co.uk/holiday-club/book" aria-label="See original October source for Practically Family · Ladybrook">Original October source</a></li>
+<li><strong>Fun Fest · Cheadle Heath</strong> <span>Cheadle Heath</span><br><a class="finder-link" href="https://fun-fest.co.uk/cheadleheath/" aria-label="See original October source for Fun Fest · Cheadle Heath">Original October source</a></li>
+<li><strong>8BY8Football · Handforth</strong> <span>Handforth</span><br><a class="finder-link" href="https://8by8football.classforkids.io/camp/145" aria-label="See original October source for 8BY8Football · Handforth">Original October source</a></li>
+<li><strong>Elm Cottage · Didsbury Road</strong> <span>Heaton Mersey</span><br><a class="finder-link" href="https://bookings.elm-cottage.com/didsbury-road/" aria-label="See original October source for Elm Cottage · Didsbury Road">Original October source</a></li>
+<li><strong>Junior Sport Stars · Sunaco House</strong> <span>Heaton Mersey</span><br><a class="finder-link" href="https://junior-sport-stars.classforkids.io/camp/291" aria-label="See original October source for Junior Sport Stars · Sunaco House">Original October source</a></li>
+<li><strong>Junior Sport Stars · Tithe Barn</strong> <span>Heaton Moor</span><br><a class="finder-link" href="https://junior-sport-stars.classforkids.io/camp/294" aria-label="See original October source for Junior Sport Stars · Tithe Barn">Original October source</a></li>
+<li><strong>Edstart South Manchester · St Peter&#x27;s</strong> <span>Wythenshawe</span><br><a class="finder-link" href="https://edstart-south-mcr.classforkids.io/camp/80" aria-label="See original October source for Edstart South Manchester · St Peter&#x27;s">Original October source</a></li>
+<li><strong>Progressive Sports Manchester · Baguley Hall</strong> <span>Wythenshawe</span><br><a class="finder-link" href="https://progressive-sports-manchester.classforkids.io/camp/432" aria-label="See original October source for Progressive Sports Manchester · Baguley Hall">Original October source</a></li>
+<li><strong>LSC Holiday Club · Moss Hey</strong> <span>Bramhall</span><br><a class="finder-link" href="https://wearelsc.co.uk/holiday-clubs/moss-hey-primary-school/" aria-label="See original October source for LSC Holiday Club · Moss Hey">Original October source</a></li>
+<li><strong>JWC Sports Coaching · Warren Wood</strong> <span>Offerton</span><br><a class="finder-link" href="https://jwc-sports-coaching.classforkids.io/camp/49" aria-label="See original October source for JWC Sports Coaching · Warren Wood">Original October source</a></li>
+<li><strong>GymForce · Gymnastics &amp; trampolining</strong> <span>Hazel Grove</span><br><a class="finder-link" href="https://gymforce.classforkids.io/camp/58" aria-label="See original October source for GymForce · Gymnastics &amp; trampolining">Original October source</a></li>
+<li><strong>Progressive Sports · St Anne&#x27;s</strong> <span>Heaton Chapel</span><br><a class="finder-link" href="https://progressive-sports-manchester.classforkids.io/camp/430" aria-label="See original October source for Progressive Sports · St Anne&#x27;s">Original October source</a></li>
+<li><strong>LSC Holiday Club · Broadstone Hall</strong> <span>Heaton Chapel</span><br><a class="finder-link" href="https://wearelsc.co.uk/holiday-clubs/broadstone-hall-primary-school/" aria-label="See original October source for LSC Holiday Club · Broadstone Hall">Original October source</a></li>
+<li><strong>Football Fun Factory · Didsbury High</strong> <span>Didsbury</span><br><a class="finder-link" href="https://booking.thefootballfunfactory.co.uk/event/5089" aria-label="See original October source for Football Fun Factory · Didsbury High">Original October source</a></li>
+<li><strong>Rocket Holiday Camps · CHS South</strong> <span>Chorlton</span><br><a class="finder-link" href="https://www.rocketholidaycamps.co.uk/locations/chorlton-manchester-school-holiday-clubs/" aria-label="See original October source for Rocket Holiday Camps · CHS South">Original October source</a></li>
+<li><strong>8BY8Football · Vernon Primary</strong> <span>Poynton</span><br><a class="finder-link" href="https://8by8football.classforkids.io/camp/148" aria-label="See original October source for 8BY8Football · Vernon Primary">Original October source</a></li>
+<li><strong>LSC Holiday Club · St Winifred&#x27;s</strong> <span>Heaton Mersey</span><br><a class="finder-link" href="https://wearelsc.co.uk/holiday-clubs/st-winifreds-primary-school/" aria-label="See original October source for LSC Holiday Club · St Winifred&#x27;s">Original October source</a></li></ul></details></section>
 <section class="finder-help"><h2>Before you book</h2><p>Confirm available spaces, full session hours, drop-off and collection rules, prices, age restrictions and whether Tax-Free Childcare or childcare vouchers are accepted. SK8 Scoop links to organisers; we do not take bookings or independently inspect providers.</p><p><strong>Something missing or incorrect?</strong> <a class="finder-link" href="/contact/">Tell SK8 Scoop</a>. We will review corrections before updating the finder.</p><p class="finder-note">Inclusion is not a recommendation or safeguarding endorsement. Registration, insurance and staff checks should be confirmed directly with the provider where relevant.</p></section>
 <aside class="finder-signup" aria-labelledby="finder-newsletter-heading">
 <h2 id="finder-newsletter-heading">Want the next useful family shortcut?</h2>
@@ -66,6 +98,27 @@ const clubs=[
     "checked": "4 December 2026"
   },
   {
+    "name": "8BY8Football · Handforth Grange",
+    "area": "Handforth",
+    "type": "Multi-activity",
+    "ages": [
+      4,
+      11
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Handforth Grange Primary School, SK9 3NG",
+    "price": "Check price with the organiser",
+    "hours": "Check session times with the organiser",
+    "detail": "Reception to Year 6; confirm the Christmas session and places with 8BY8Football.",
+    "url": "https://8by8football.classforkids.io/camp/152",
+    "source": "Organiser’s booking listing",
+    "checked": "4 December 2026"
+  },
+  {
     "name": "Fun Fest · Bramhall",
     "area": "Bramhall",
     "type": "Multi-activity",
@@ -92,6 +145,49 @@ const clubs=[
     "checked": "26 November 2026"
   },
   {
+    "name": "Edstart South Manchester · Christmas Escape Days",
+    "area": "Wythenshawe",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      14
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Ringway Primary School, M22 0WW",
+    "price": "£20/day or £45 for the block",
+    "hours": "9am–3pm; early and late options cost extra",
+    "detail": "Holiday activities at Ringway Primary. Bring a packed lunch and check optional extended hours when booking.",
+    "url": "https://edstart-south-mcr.classforkids.io/camp/84",
+    "source": "Organiser booking page",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Edstart South Manchester · St Peter’s",
+    "area": "Wythenshawe",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      14
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "St Peter’s Catholic Primary, Firbank Road, M23 2YS",
+    "price": "£20/day or £75 for the block",
+    "hours": "9am–3pm; Christmas Eve ends at 2pm",
+    "detail": "Christmas Escape Days. Extended care is extra; confirm the hours when booking.",
+    "url": "https://edstart-south-mcr.classforkids.io/camp/83",
+    "source": "Organiser’s booking listing",
+    "checked": "4 December 2026"
+  },
+  {
     "name": "LSC · St Winifred’s",
     "area": "Heaton Mersey",
     "type": "Multi-activity",
@@ -113,6 +209,27 @@ const clubs=[
     "detail": "Reception to Year 6; pack lunch; check price and spaces.",
     "url": "https://wearelsc.co.uk/holiday-clubs/st-winifreds-primary-school/",
     "source": "Operator programme and booking information",
+    "checked": "4 December 2026"
+  },
+  {
+    "name": "Junior Sport Stars · Christmas gymnastics",
+    "area": "Heaton Mersey",
+    "type": "Gymnastics",
+    "ages": [
+      5,
+      14
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Sunaco House, Bletchley Road, SK4 3EF",
+    "price": "£32/day or £90 for three days",
+    "hours": "9am–3pm; early and late options cost extra",
+    "detail": "Gymnastics-based activities for beginners and more experienced gymnasts.",
+    "url": "https://junior-sport-stars.classforkids.io/camp/297",
+    "source": "Organiser booking page",
     "checked": "4 December 2026"
   },
   {
@@ -140,6 +257,28 @@ const clubs=[
     "checked": "4 December 2026"
   },
   {
+    "name": "Progressive Sports · St Anne’s",
+    "area": "Heaton Chapel",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "venue": "St Anne’s RC Voluntary Academy, SK4 2QP",
+    "price": "Check price with the organiser",
+    "hours": "Check session times with the organiser",
+    "detail": "Christmas multi-activity camp. Confirm the length of the session and places with the organiser.",
+    "url": "https://progressive-sports-manchester.classforkids.io/camp/435",
+    "source": "Organiser’s booking listing",
+    "checked": "4 December 2026"
+  },
+  {
     "name": "LSC · St Catherine’s",
     "area": "Didsbury",
     "type": "Multi-activity",
@@ -162,6 +301,28 @@ const clubs=[
     "url": "https://wearelsc.co.uk/holiday-clubs/st-catherines-primary-school/",
     "source": "Operator programme and booking information",
     "checked": "4 December 2026"
+  },
+  {
+    "name": "Rocket Holiday Camps · CHS South",
+    "area": "Chorlton",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "CHS South, Mauldeth Road West, M21 7SX",
+    "price": "From £32.50 per session",
+    "hours": "8.15am–5pm",
+    "detail": "Sports, performing arts and problem-solving activities. Bring a nut-free packed lunch.",
+    "url": "https://enrolmy.com/rocket-holiday-camps/activity/54-Christmas_Holiday_Camps_Chorlton",
+    "source": "Organiser booking page",
+    "checked": "4 December 2026",
+    "ageLabel": "School Years 1–7"
   },
   {
     "name": "UK Sports · Pre-Academy",
@@ -231,9 +392,31 @@ const clubs=[
     "url": "https://www.uksportscoaching.co.uk/christmas-football-camps-stockport-2026",
     "source": "Operator programme and booking information",
     "checked": "26 November 2026"
+  },
+  {
+    "name": "Rocket Holiday Camps · Sale Grammar",
+    "area": "Sale",
+    "type": "Multi-activity",
+    "ages": [
+      5,
+      12
+    ],
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "venue": "Sale Grammar School, Marsland Road, M33 3NH",
+    "price": "From £35 per session",
+    "hours": "8.15am–5pm",
+    "detail": "Sports, performing arts and problem-solving activities. Bring a nut-free packed lunch.",
+    "url": "https://enrolmy.com/rocket-holiday-camps/activity/53-Christmas_Holiday_Camps_Sale",
+    "source": "Organiser booking page",
+    "checked": "4 December 2026",
+    "ageLabel": "School Years 1–7"
   }
 ];
-const sk8Areas=new Set(["Cheadle Hulme","Gatley","Heald Green"]);const area=document.getElementById("area"),age=document.getElementById("age"),day=document.getElementById("day"),type=document.getElementById("type"),list=document.getElementById("club-list");
+const sk8Areas=new Set(["Cheadle","Cheadle Hulme","Gatley","Heald Green"]);const area=document.getElementById("area"),age=document.getElementById("age"),day=document.getElementById("day"),type=document.getElementById("type"),list=document.getElementById("club-list");
 function el(tag,cl,t){const n=document.createElement(tag);if(cl)n.className=cl;if(t!==undefined)n.textContent=t;return n}
 function fact(dl,k,v){const box=el("div");box.append(el("dt","",k),el("dd","",v));dl.append(box)}
 function isUpcoming(d,now){return Date.UTC(2026,11,d+1)>now;}
@@ -241,12 +424,13 @@ function isUpcoming(d,now){return Date.UTC(2026,11,d+1)>now;}
 function formatUpcoming(days){const ranges=[];for(const d of days){const tail=ranges.at(-1);if(tail&&tail[1]+1===d)tail[1]=d;else ranges.push([d,d]);}return ranges.map(([a,b])=>a===b?String(a):a+"–"+b).join(" and ")+" Dec";}
 function render(){const now=Date.now(),active=clubs.some(c=>c.days.some(d=>isUpcoming(d,now)));
 const count=document.getElementById("count"),empty=document.getElementById("empty"),expired=document.getElementById("expired"),filters=document.querySelector(".finder-filters"),jump=document.getElementById("find-club-link");
-filters.hidden=!active;jump.hidden=!active;
+filters.hidden=!active;jump.hidden=!active;document.getElementById("reset-filters").hidden=!active||![area,age,day,type].some(x=>x.value);
 if(!active){list.replaceChildren();count.textContent="Christmas 2026 listings have expired";empty.hidden=true;if(!expired){const template=document.getElementById("expired-template");template.after(template.content.cloneNode(true));}return;}
 expired?.remove();
 for(const option of day.options){if(!option.value)continue;option.disabled=!isUpcoming(Number(option.value),now);option.hidden=option.disabled;}
 if(day.selectedOptions[0]?.disabled)day.value="";
-const shown=clubs.filter(c=>(!area.value||c.area===area.value)&&(!age.value||c.ages&&Number(age.value)>=c.ages[0]&&Number(age.value)<=c.ages[1])&&(day.value?c.days.includes(Number(day.value))&&isUpcoming(Number(day.value),now):c.days.some(d=>isUpcoming(d,now)))&&(!type.value||c.type===type.value));list.replaceChildren();shown.forEach(c=>{const card=el("article","club-card");card.append(el("span","club-area",(sk8Areas.has(c.area)?"SK8 · ":"Nearby · ")+c.area+" · "+c.type),el("h2","",c.name),el("p","",c.detail));const dl=el("dl","club-facts");fact(dl,"Dates",formatUpcoming(c.days.filter(d=>isUpcoming(d,now))));fact(dl,"Ages",c.ages?c.ages.join("–"):"Football age group: see detail");fact(dl,"Venue",c.venue);fact(dl,"Price",c.price);fact(dl,"Hours",c.hours);card.append(dl);const actions=el("div","club-actions");const a=el("a","","See current details →");a.href=c.url;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Check details for "+c.name+" on the provider or booking website");a.addEventListener("click",()=>{if(typeof window.sk8Track==="function")window.sk8Track("holiday_club_booking_click",{link_location:"finder_card",area:c.area});});actions.append(a);card.append(actions,el("p","finder-note","Source: "+c.source+" · Source checked "+(c.checked||"26 November 2026")));list.append(card)});document.getElementById("count").textContent=shown.length+" "+(shown.length===1?"option":"options")+" found"+(age.value?" · football age groups need a separate eligibility check (clear age to see them)":"");document.getElementById("empty").hidden=shown.length!==0}
+const shown=clubs.filter(c=>(!area.value||c.area===area.value)&&(!age.value||c.ages&&Number(age.value)>=c.ages[0]&&Number(age.value)<=c.ages[1])&&(day.value?c.days.includes(Number(day.value))&&isUpcoming(Number(day.value),now):c.days.some(d=>isUpcoming(d,now)))&&(!type.value||c.type===type.value));list.replaceChildren();shown.forEach(c=>{const card=el("article","club-card");card.append(el("span","club-area",(sk8Areas.has(c.area)?"SK8 · ":"Nearby · ")+c.area+" · "+c.type),el("h2","",c.name),el("p","",c.detail));const dl=el("dl","club-facts");fact(dl,"Dates",formatUpcoming(c.days.filter(d=>isUpcoming(d,now))));fact(dl,"Ages",c.ageLabel||(c.ages?c.ages.join("–"):"Football age group: see detail"));fact(dl,"Venue",c.venue);fact(dl,"Price",c.price);fact(dl,"Hours",c.hours);card.append(dl);const actions=el("div","club-actions");const a=el("a","","See current details →");a.href=c.url;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Check details for "+c.name+" on the provider or booking website");a.addEventListener("click",()=>{if(typeof window.sk8Track==="function")window.sk8Track("holiday_club_booking_click",{link_location:"finder_card",area:c.area});});actions.append(a);card.append(actions,el("p","finder-note","Source: "+c.source+" · Source checked "+(c.checked||"26 November 2026")));list.append(card)});document.getElementById("count").textContent=shown.length+" "+(shown.length===1?"option":"options")+" found"+(age.value?" · football age groups need a separate eligibility check (clear age to see them)":"");document.getElementById("empty").hidden=shown.length!==0}
+document.getElementById("reset-filters").addEventListener("click",()=>{[area,age,day,type].forEach(x=>x.value="");render();area.focus();});
 [area,age,day,type].forEach(x=>x.addEventListener("change",()=>{render();if(typeof window.sk8Track==="function")window.sk8Track("holiday_club_filter_used",{filter_type:x.id});}));render();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render();});
 function refreshAtMidnight(){const now=Date.now();if(now>=Date.UTC(2027,0,1))return;const tomorrow=(Math.floor(now/86400000)+1)*86400000;setTimeout(()=>{render();refreshAtMidnight();},tomorrow-now+50);}refreshAtMidnight();
