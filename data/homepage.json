@@ -1,20 +1,21 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-04",
+  "introduction": "Sunday travel changes, current events and a local history story from Gatley.",
   "visualStandard": "DICM_BOS_DOUBLE_PASS_NO_CROP_LOSS",
   "stories": [
     {
       "mode": "KNOW",
       "label": "KNOW THIS",
-      "title": "What does a rainy-day play trip really cost?",
-      "meta": "SK8 and nearby · Indoor play · Family budgets",
-      "summary": "Compare example admission prices by area, ages and budget, then check the venue’s actual booking price.",
-      "href": "/kids-family/what-indoor-play-really-costs/",
-      "linkLabel": "Compare indoor play prices →",
+      "title": "Sunday travel: airport trains and parade road closures",
+      "meta": "Sun 6 Dec · Gatley · Heald Green · Manchester",
+      "summary": "See which airport trains are replaced by buses and where Manchester’s parade affects roads and parking.",
+      "href": "/issues/issue-24/#sunday-travel",
+      "linkLabel": "Check Sunday travel changes →",
       "visualType": "dicm",
       "fit": "cover",
       "position": "center",
       "image": "/assets/images/editorial-20261010/SK8-13-useful-updates.webp",
-      "alt": "General SK8 Scoop editorial illustration, not a photograph of an indoor play venue"
+      "alt": "General SK8 Scoop transport illustration"
     },
     {
       "mode": "DO",
@@ -33,16 +34,16 @@
     {
       "mode": "DISCOVER",
       "label": "DISCOVER THIS",
-      "title": "A closer look at Gatley station",
-      "meta": "Gatley · Railway history",
-      "summary": "Spot the original Platform 1 building and the wooden supports beneath it next time you pass through Gatley.",
-      "href": "/issues/issue-23/#gatley",
-      "linkLabel": "Explore Gatley’s railway history →",
+      "title": "The Gatley children who paid for a church font",
+      "meta": "Gatley · Local history",
+      "summary": "The children collected 3,000 pennies for St James’s stone font. Find out where the bricks came from and why the church began with chairs.",
+      "href": "/local-history/gatley-st-james-font/",
+      "linkLabel": "Read Gatley’s 3,000-pennies story →",
       "visualType": "dicm",
       "fit": "cover",
       "position": "center",
       "image": "/assets/images/editorial-20261010/SK8-12-local-history.webp",
-      "alt": "Symbolic SK8 Scoop local-history illustration, not a photograph of Gatley station"
+      "alt": "General SK8 Scoop local-history illustration"
     }
   ],
   "explore": [
