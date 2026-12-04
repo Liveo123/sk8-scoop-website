@@ -517,6 +517,48 @@ try {
       JSON.stringify(shelf));
     await screenshot(width+'-home-resource-shelf.png');
   }
+  // The six requested homepage cards are the only users of these original assets.
+  const categories = ['cheadle','cheadle-hulme','gatley','heald-green','kids-family','outdoors'];
+  const assetPairs=await Promise.all(categories.map(async name=>{
+    const path='/assets/images/home-local/'+name+'.webp';
+    const [expected,response]=await Promise.all([readFile('.'+path),fetch(BASE+path,{cache:'no-store',signal:AbortSignal.timeout(15000)})]);
+    const served=Buffer.from(await response.arrayBuffer());
+    return { name, bytes:served.length, matches:response.ok&&response.headers.get('content-type')?.includes('image/webp')&&expected.equals(served) };
+  }));
+  check('All six compressed local illustrations match the checked-out WebP files',
+    assetPairs.every(x=>x.matches&&x.bytes<80000)&&assetPairs.reduce((n,x)=>n+x.bytes,0)<350000,
+    JSON.stringify(assetPairs));
+  for (const [width,height,mobile] of [[320,780,true],[390,844,true],[1366,900,false]]) {
+    await viewport(width,height,mobile);
+    await navigate('/?illustrated-home-qa='+width);
+    await waitFor("Boolean(document.querySelector('[data-explore-grid] a[data-home-local-art]'))",'two illustrated category covers on homepage');
+    await evaluate("document.querySelector('#your-area').scrollIntoView({block:'start',behavior:'instant'});true");
+    await waitFor("[...document.querySelectorAll('#your-area img.home-local-art')].every(img=>img.complete&&img.naturalWidth>0)",'four village illustrations at '+width);
+    await screenshot(width+'-home-locality-illustrations.png');
+    await evaluate("document.querySelector('[data-explore-grid]').scrollIntoView({block:'start',behavior:'instant'});true");
+    await waitFor("[...document.querySelectorAll('[data-explore-grid] img.home-local-art')].every(img=>img.complete&&img.naturalWidth>0)",'two illustrated category covers at '+width);
+    const artwork=await evaluate(`(() => {
+      const titles=['Cheadle','Cheadle Hulme','Gatley','Heald Green','Kids & Family','Outdoors'];
+      const path=['/cheadle/','/cheadle-hulme/','/gatley/','/heald-green/','/kids-family/','/outdoors/'];
+      const cards=[...document.querySelectorAll('#your-area .home-locality-links a,[data-explore-grid] a[data-home-local-art]')];
+      const w=document.documentElement.clientWidth;
+      return {fits:document.documentElement.scrollWidth<=w+1,
+       cards:cards.map((a,i)=>{
+        const art=a.querySelector('img.home-local-art'), label=a.querySelector(i<4?'span':'.reader-explore-copy strong');
+        const r=a.getBoundingClientRect(),pageArt=art.getBoundingClientRect(),text=label.getBoundingClientRect();
+        return { matches:a.getAttribute('href')===path[i]&&label.textContent.trim()===titles[i],
+         shown:art.complete&&art.naturalWidth>300&&art.getAttribute('alt')===''&&art.loading==='lazy'&&art.currentSrc.includes('/home-local/'),
+         usable:r.height>=100 && r.left>=0 && r.right<=w+1 && pageArt.width>=100&&pageArt.height>=90&&getComputedStyle(art).objectFit==='cover',
+         clear:text.height>=12 && text.left>=r.left && text.right<=r.right+1 && (i<4?pageArt.bottom<=text.top+1:pageArt.bottom<=text.top+1||pageArt.right<=text.left+1) };
+       })
+      };
+    })()`);
+    check(width+'px: all six linked illustrations decode, have readable independent labels and fit the viewport',
+      artwork.fits&&artwork.cards.length===6&&artwork.cards.every(x=>x.matches&&x.shown&&x.usable&&x.clear),
+      JSON.stringify(artwork));
+    await screenshot(width+'-home-category-illustrations.png');
+  }
+
 
   // Issue 24: test the exact polished HTML and the actual narrow layout.
   const editionRoute='/issues/issue-24/';

@@ -125,6 +125,58 @@
     }
     @media(prefers-reduced-motion:reduce){body.reader-home.homepage-v3.reader-first-mode .home-resources-section .home-resource-grid .home-resource-card{transition:none!important}}
   </style>
+  <style id="sk8-local-illustrations">
+    /* Artwork is decorative; all names and link affordances remain HTML. */
+    #your-area { grid-template-columns:minmax(0,1fr);gap:13px;scroll-margin-top:100px }
+    #your-area .home-locality-links a {
+      --locality-tint:#f3e8d0;
+      display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;
+      gap:0 5px;min-width:0;min-height:0!important;padding:0!important;
+      border-color:#c7d6cb!important;background:#fffdf7!important;
+    }
+    #your-area .home-locality-links a[href="/cheadle/"]{--locality-tint:#f0d4ac}
+    #your-area .home-locality-links a[href="/cheadle-hulme/"]{--locality-tint:#c5e0d0}
+    #your-area .home-locality-links a[href="/gatley/"]{--locality-tint:#c5d9e5}
+    #your-area .home-locality-links a[href="/heald-green/"]{--locality-tint:#e7d398}
+    #your-area .home-locality-links a::before{content:none}
+    #your-area .home-locality-links .home-local-art{
+      display:block;grid-column:1/-1;align-self:start;
+      width:100%;height:clamp(99px,12vw,148px);object-fit:cover;object-position:center 56%;
+      background:var(--locality-tint);
+    }
+    #your-area .home-locality-links a span{
+      align-self:center;max-width:none;min-width:0;padding:10px 0 11px 12px;color:#173833!important;
+      font:700 clamp(.90rem,1.45vw,1.16rem)/1.15 Georgia,serif!important;
+      letter-spacing:normal;overflow-wrap:break-word;
+    }
+    #your-area .home-locality-links a span::after{content:none}
+    #your-area .home-locality-links a b{
+      width:23px;height:23px;margin:0 9px 0 0;
+      border:0;background:#dcebe0;color:#17473e!important;font-size:.87rem!important;
+    }
+    #your-area .home-locality-links a:hover span{text-decoration:underline}
+    #your-area .home-locality-links a:focus-visible,
+    body.reader-home.reader-first-mode [data-explore-grid] :is(a[href="/kids-family/"],a[href="/outdoors/"]):focus-visible{
+      outline:3px solid #925017!important;outline-offset:3px!important;
+    }
+    body.reader-home.reader-first-mode [data-explore-grid] a[href="/kids-family/"]{--category-ink:#e6ab76}
+    body.reader-home.reader-first-mode [data-explore-grid] a[href="/outdoors/"]{--category-ink:#9abea3}
+    body.reader-home.reader-first-mode [data-explore-grid] :is(a[href="/kids-family/"],a[href="/outdoors/"]) .reader-explore-visual.reader-explore-photo{
+      background:var(--category-ink)!important;
+      border-bottom-color:var(--category-ink);
+    }
+    body.reader-home.reader-first-mode [data-explore-grid] :is(a[href="/kids-family/"],a[href="/outdoors/"]) .reader-explore-visual.reader-explore-photo::before,
+    body.reader-home.reader-first-mode [data-explore-grid] :is(a[href="/kids-family/"],a[href="/outdoors/"]) .reader-explore-visual.reader-explore-photo::after{content:none}
+    [data-explore-grid] [data-home-local-art] .home-local-art{
+      display:block;width:100%;height:100%;object-fit:cover;object-position:center 62%;
+    }
+    @media(max-width:430px){
+      #your-area .home-locality-links .home-local-art{height:94px}
+      #your-area .home-locality-links a span{padding-left:8px}
+      #your-area .home-locality-links a b{width:19px;height:19px;margin-right:7px}
+    }
+  </style>
+
 </head>
 <body class="reader-home reader-first-mode" data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -242,18 +294,18 @@
           <div class="home-locality-copy">
             <div class="home-section-kicker">More than events</div>
             <strong>Your part of SK8</strong>
-            <span>Explore local changes, history, places and useful ideas for your bit of SK8.</span>
+            <span>Explore local changes, history, places and useful ideas for your bit of SK8. The scenes are illustrations.</span>
           </div>
           <nav class="home-locality-links" aria-label="Browse SK8 by area">
-            <a href="/cheadle/" data-nue-link data-nue-type="locality-hub" data-track-event="homepage_location_click" data-link-location="home-area-strip"><span>Cheadle</span><b aria-hidden="true">→</b></a>
-            <a href="/cheadle-hulme/" data-nue-link data-nue-type="locality-hub" data-track-event="homepage_location_click" data-link-location="home-area-strip"><span>Cheadle Hulme</span><b aria-hidden="true">→</b></a>
-            <a href="/gatley/" data-nue-link data-nue-type="locality-hub" data-track-event="homepage_location_click" data-link-location="home-area-strip"><span>Gatley</span><b aria-hidden="true">→</b></a>
-            <a href="/heald-green/" data-nue-link data-nue-type="locality-hub" data-track-event="homepage_location_click" data-link-location="home-area-strip"><span>Heald Green</span><b aria-hidden="true">→</b></a>
+            <a href="/cheadle/" data-nue-link data-nue-type="locality-hub" data-track-event="homepage_location_click" data-link-location="home-area-strip"><img class="home-local-art" src="/assets/images/home-local/cheadle.webp" alt="" width="448" height="448" loading="lazy" decoding="async"><span>Cheadle</span><b aria-hidden="true">→</b></a>
+            <a href="/cheadle-hulme/" data-nue-link data-nue-type="locality-hub" data-track-event="homepage_location_click" data-link-location="home-area-strip"><img class="home-local-art" src="/assets/images/home-local/cheadle-hulme.webp" alt="" width="448" height="448" loading="lazy" decoding="async"><span>Cheadle Hulme</span><b aria-hidden="true">→</b></a>
+            <a href="/gatley/" data-nue-link data-nue-type="locality-hub" data-track-event="homepage_location_click" data-link-location="home-area-strip"><img class="home-local-art" src="/assets/images/home-local/gatley.webp" alt="" width="448" height="448" loading="lazy" decoding="async"><span>Gatley</span><b aria-hidden="true">→</b></a>
+            <a href="/heald-green/" data-nue-link data-nue-type="locality-hub" data-track-event="homepage_location_click" data-link-location="home-area-strip"><img class="home-local-art" src="/assets/images/home-local/heald-green.webp" alt="" width="448" height="448" loading="lazy" decoding="async"><span>Heald Green</span><b aria-hidden="true">→</b></a>
           </nav>
         </div>
         <div class="reader-explore reader-explore-six" data-explore-grid>
-          <a class="reader-explore-tile" href="/kids-family/"><span class="reader-explore-visual reader-explore-photo" aria-hidden="true" style="background-image:url('/assets/images/editorial-20261010/SK8-10-kids-family.webp')"></span><span class="reader-explore-copy"><strong>Kids &amp; Family</strong><small>Days out &amp; activities</small><em>Open →</em></span></a>
-          <a class="reader-explore-tile" href="/outdoors/"><span class="reader-explore-visual reader-explore-photo" aria-hidden="true" style="background-image:url('/assets/images/editorial-20261010/SK8-11-outdoors.webp')"></span><span class="reader-explore-copy"><strong>Outdoors</strong><small>Walks, parks &amp; fresh air</small><em>Open →</em></span></a>
+          <a class="reader-explore-tile" href="/kids-family/" data-home-local-art><span class="reader-explore-visual reader-explore-photo" aria-hidden="true"><img class="home-local-art" src="/assets/images/home-local/kids-family.webp" alt="" width="508" height="508" loading="lazy" decoding="async"></span><span class="reader-explore-copy"><strong>Kids &amp; Family</strong><small>Days out &amp; activities</small><em>Open →</em></span></a>
+          <a class="reader-explore-tile" href="/outdoors/" data-home-local-art><span class="reader-explore-visual reader-explore-photo" aria-hidden="true"><img class="home-local-art" src="/assets/images/home-local/outdoors.webp" alt="" width="508" height="508" loading="lazy" decoding="async"></span><span class="reader-explore-copy"><strong>Outdoors</strong><small>Walks, parks &amp; fresh air</small><em>Open →</em></span></a>
           <a class="reader-explore-tile" href="/food-drink/"><span class="reader-explore-visual reader-explore-photo" aria-hidden="true" style="background-image:url('/assets/images/editorial-20261010/SK8-09-food-drink.webp')"></span><span class="reader-explore-copy"><strong>Food &amp; Drink</strong><small>Local spots to eat &amp; drink</small><em>Open →</em></span></a>
           <a class="reader-explore-tile" href="/updates/"><span class="reader-explore-visual reader-explore-photo" aria-hidden="true" style="background-image:url('/assets/images/editorial-20261010/SK8-13-useful-updates.webp')"></span><span class="reader-explore-copy"><strong>Useful Updates</strong><small>Roads, bins, travel &amp; practical changes</small><em>Open →</em></span></a>
           <a class="reader-explore-tile" href="/local-history/"><span class="reader-explore-visual reader-explore-photo" aria-hidden="true" style="background-image:url('/assets/images/editorial-20261010/SK8-12-local-history.webp')"></span><span class="reader-explore-copy"><strong>Local History</strong><small>Stories from around here</small><em>Open →</em></span></a>
@@ -333,7 +385,7 @@
     });
   })();
 </script>
-  <script src="assets/homepage-nue.js"></script>
+  <script src="assets/homepage-nue.js?v=home-art-1"></script>
   <script src="assets/sk8-calendar-core.js"></script>
   <script src="assets/reader-first-home.js"></script>
 </body>
