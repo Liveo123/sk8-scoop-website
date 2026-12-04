@@ -21,34 +21,28 @@
 @media(max-width:600px){.cards{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{width:calc(100% - 24px)}.mast-row{align-items:flex-start}.mast nav{justify-content:flex-end;gap:4px 12px}.mast nav a{font-size:.8rem}.hero{border-radius:20px}.controls,.parent-panel,.offer{margin:15px 0}.field.search{grid-column:1/-1}}
 @media(max-width:350px){.wrap{width:calc(100% - 18px)}.fields{grid-template-columns:1fr}.field.search{grid-column:auto}.hero{padding:21px 17px}}
 
-/* Official SK8 masthead and responsive, editorial-style introduction. */
+/* Official SK8 masthead and high-contrast illustration-led Tutor Finder hero. */
 .mast .brand{flex:0 0 auto;line-height:0}
 .mast .brand img{display:block;width:clamp(137px,19vw,216px);height:auto}
 .mast nav a{min-height:38px;display:inline-flex;align-items:center}
-.hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(250px,.82fr);align-items:center;gap:clamp(20px,5vw,62px);background:radial-gradient(ellipse at 84% 7%,#376887 0,transparent 54%),linear-gradient(125deg,#122843 0%,#174459 61%,#216467 100%);padding:clamp(26px,5vw,58px);border:1px solid #326678;box-shadow:0 12px 32px #1d415525}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(20px,4.5vw,55px);background:radial-gradient(ellipse at 98% -10%,#077671 0%,transparent 56%),linear-gradient(127deg,#102842 0%,#15408d 56%,#1748ce 100%);padding:clamp(24px,4.8vw,57px);border:1px solid #1748ce;box-shadow:0 12px 32px #1d415529}
 .hero:after{display:none}
-.hero h1{font-size:clamp(2.75rem,6.8vw,5.45rem);margin:12px 0}
-.hero p{max-width:52ch;color:#f7fbff}
-.hero-kicker{display:inline-flex;gap:.5em;align-items:center;padding:5px 9px;border-radius:100px;background:#fff0b7;color:#203639!important;letter-spacing:.07em}
-.hero-kicker span{opacity:.7}
-.hero-jump{display:inline-flex;min-height:45px;gap:10px;align-items:center;justify-content:center;margin-top:17px;padding:7px 13px;border-radius:10px;background:#0a484e;color:#fff;border:1px solid #9bd8d2;font-weight:850;text-decoration:none;box-shadow:0 2px 0 #0c2c39}
-.hero-jump:hover{background:#136069;color:#fff;text-decoration:underline}
+.hero-copy{min-width:0}
+.hero h1{font:900 clamp(2.7rem,6.1vw,5.05rem)/.96 "Arial Black","Aptos Display","Trebuchet MS",system-ui,sans-serif;letter-spacing:-.065em;margin:11px 0 14px;text-wrap:balance}
+.hero p{max-width:48ch;color:#fff}
+.hero-kicker{display:inline-flex;gap:.5em;align-items:center;padding:5px 9px;border-radius:100px;background:#ffcf53;color:#102842!important;letter-spacing:.07em}
+.hero-kicker span{opacity:.8}
+.hero-jump{display:inline-flex;min-height:46px;gap:10px;align-items:center;justify-content:center;margin-top:17px;padding:7px 13px;border-radius:10px;background:#1748ce;color:#fff;border:1px solid #e5edff;font-weight:900;text-decoration:none;box-shadow:0 2px 0 #101f56}
+.hero-jump:hover{background:#1037a8;color:#fff;text-decoration:underline}
 .hero-jump:focus-visible{outline-color:#fff;outline-offset:4px}
-.hero .badges{margin-top:15px;gap:6px}
-.hero .badges li{background:#101e355c;border-color:#c7e3f38c;color:white}
-.hero-illustration{position:relative;padding:15px 4px}
-.hero-illustration:before,.hero-illustration:after{position:absolute;content:"";width:89%;height:88%;border-radius:18px;right:6%;top:4%;border:1px solid #f9e9b194;transform:rotate(-7deg)}
-.hero-illustration:after{right:-2%;top:11%;border-color:#b6e7ddb3;transform:rotate(6deg)}
-.hero-study{position:relative;z-index:1;background:#fbfcf8;border:1px solid #fff;border-radius:16px;padding:clamp(12px,2.2vw,22px);color:#20394d;box-shadow:0 9px 23px #081d338a;transform:rotate(-1.7deg)}
-.hero-study-heading{padding:0 0 8px;margin:0 0 8px;border-bottom:1px solid #d4e5e3}
-.hero-study-overline{display:block;color:#33665e;font-weight:850;font-size:.72rem;letter-spacing:.075em;text-transform:uppercase}
-.hero-study-heading strong{font:700 clamp(1.15rem,2.35vw,1.65rem)/1.2 Georgia,serif}
-.hero-study-row{display:flex;align-items:center;gap:9px;padding:5px 0;color:#274252;font-size:.9rem;font-weight:760}
-.hero-study-icon{display:grid;flex:0 0 32px;place-items:center;width:32px;height:32px;border-radius:8px;color:#23394e;font:850 .97rem/1 system-ui,sans-serif}
-.hero-study-icon--mint{background:#c3efdf}.hero-study-icon--gold{background:#ffe2a4}.hero-study-icon--lilac{background:#e2d7f8}
+.hero .badges{margin-top:16px;gap:6px}
+.hero .badges li{background:#102842d6;border-color:#c7e3f398;color:#fff}
+.hero-illustration{position:relative;margin:0;isolation:isolate}
+.hero-illustration:before{position:absolute;content:"";background:#ff735c;inset:9px -7px -7px 9px;border-radius:21px;transform:rotate(2.2deg);z-index:-1}
+.hero-illustration img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 57%;border:3px solid #ffcf53;border-radius:18px;background:#123154;box-shadow:0 8px 20px #0d2a5660}
 #filters{scroll-margin-top:18px}
-@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero-illustration{display:none}}
-@media(max-width:600px){.mast-row{align-items:center;gap:8px;padding-block:9px}.mast nav a{min-height:34px}.mast nav{gap:0 8px}.hero{margin-top:13px;padding:23px 19px}.hero p{font-size:.98rem;line-height:1.44}.hero h1{margin:10px 0}.hero .badges{margin-top:13px}.hero-jump{margin-top:14px}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:15px}.hero-illustration{order:-1}.hero-illustration img{aspect-ratio:2.04;object-position:center 59%}.hero-illustration:before{inset:4px -3px -4px 4px;transform:none}}
+@media(max-width:600px){.mast-row{align-items:center;gap:8px;padding-block:9px}.mast nav a{min-height:34px}.mast nav{gap:0 8px}.hero{margin-top:13px;padding:16px 16px 20px}.hero p{font-size:.98rem;line-height:1.42}.hero h1{font-size:clamp(2.45rem,10.8vw,3.25rem);margin:9px 0 10px}.hero .badges{margin-top:12px}.hero-jump{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -61,16 +55,11 @@
     <h1 id="title">Tutor Finder</h1>
     <p>Find extra help with maths, English or exam preparation. Start with Cheadle, Cheadle Hulme, Gatley and Heald Green, then widen your search to nearby or online tuition.</p>
     <a class="hero-jump" href="#filters">Find a tutor <span aria-hidden="true">↓</span></a>
-    <ul class="badges"><li>Local tutors first</li><li>Published fees where available</li><li>Original source links</li></ul>
+    <ul class="badges"><li>Local first</li><li>Published fees where available</li><li>Links to the original sources</li></ul>
   </div>
-  <div class="hero-illustration" aria-hidden="true">
-    <div class="hero-study">
-      <div class="hero-study-heading"><span class="hero-study-overline">A little extra help</span><strong>What are we learning?</strong></div>
-      <div class="hero-study-row"><span class="hero-study-icon hero-study-icon--mint">Aa</span><span>Reading &amp; writing</span></div>
-      <div class="hero-study-row"><span class="hero-study-icon hero-study-icon--gold">×</span><span>Maths &amp; problem-solving</span></div>
-      <div class="hero-study-row"><span class="hero-study-icon hero-study-icon--lilac">✓</span><span>Exam preparation</span></div>
-    </div>
-  </div>
+  <figure class="hero-illustration">
+    <img src="https://res.cloudinary.com/gocq00bt/image/upload/c_limit,w_960/f_webp,q_80/v1796396412/sk8-scoop/tutor-finder/study-table-editorial-20261204.webp" width="960" height="720" decoding="async" fetchpriority="high" alt="Illustration of two people working together at a brightly coloured study desk.">
+  </figure>
 </section>
 <form class="controls" id="filters" aria-label="Tutor filters">
 <h2>Find a tutor</h2><p>Look for the subject and stage you need, then narrow by location, lesson format or price.</p>
