@@ -519,6 +519,10 @@ try {
   }
   // The six requested homepage cards are the only users of these original assets.
   const categories = ['cheadle','cheadle-hulme','gatley','heald-green','kids-family','outdoors'];
+  const homeScript='/assets/homepage-nue.js';
+  const homeScriptPreview=await fetch(BASE+homeScript+'?v=home-art-1',{cache:'no-store',signal:AbortSignal.timeout(15000)});
+  check('Homepage category hydration uses the exact checked-out script',
+    homeScriptPreview.ok&&(await homeScriptPreview.text())===(await readFile('.'+homeScript,'utf8')));
   const assetPairs=await Promise.all(categories.map(async name=>{
     const path='/assets/images/home-local/'+name+'.webp';
     const [expected,response]=await Promise.all([readFile('.'+path),fetch(BASE+path,{cache:'no-store',signal:AbortSignal.timeout(15000)})]);
