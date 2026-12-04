@@ -99,7 +99,7 @@ try {
   check((await count())===4,'Four football programmes filtered');
   await setFilter('type','');
   await setFilter('day','30');
-  check((await count())===5,'30 December programmes filtered');
+  check((await count())===6,'30 December programmes filtered, including Broadstone Hall');
   await setFilter('day','');
   await setFilter('area','Cheadle Hulme');
   await setFilter('age','3');
