@@ -27,16 +27,18 @@ pass(home.includes('reader-first-other-ideas') && home.includes('/whats-on/?filt
   'Less-used ideas disclosed and original free preset retained');
 pass(home.indexOf('holiday-club-home-section') > home.indexOf('reader-hero reader-hero-photo') &&
   home.indexOf('holiday-club-home-section') < home.indexOf('section reader-worth') &&
-  home.includes('data-track-event="homepage_holiday_club_planner_click"') &&
-  home.includes('class="holiday-club-home-section" aria-label="October half-term holiday club planning" data-expire-after="2026-10-30"'),
-  'Holiday club banner follows newsletter hero and its entire section expires after half-term');
+  home.includes('data-track-event="homepage_christmas_indoor_play_click"') &&
+  home.includes('class="holiday-club-home-section" aria-label="Christmas holiday indoor play" data-expire-after="2027-01-03"') &&
+  home.includes('href="/indoor-play/#finder"') &&
+  !home.includes('October half-term'),
+  'Christmas indoor-play card follows newsletter hero, links to the finder and expires after 3 January');
 pass(whatson.indexOf('whats-on-holiday-quicklink') > whatson.indexOf('whats-on-header-links') &&
   whatson.indexOf('whats-on-holiday-quicklink') < whatson.indexOf('whats-on-listings-section') &&
   whatson.includes('data-track-event="whats_on_holiday_club_planner_click"'),
   'Holiday club planner featured inside compact What’s On header ahead of event filters');
-pass([home,whatson].every(page=>page.includes('data-expire-after="2026-10-30"') &&
-  page.includes('href="/kids-family/holiday-club-finder/"')),
-  'Both seasonal promotions link directly to the planner and expire after 30 October');
+pass(whatson.includes('data-expire-after="2026-10-30"') &&
+  whatson.includes('href="/kids-family/holiday-club-finder/"'),
+  'What’s On half-term promotion retains its own planner URL and expiry');
 pass(whatson.includes("timeZone:'Europe/London'") &&
   whatson.includes('today > node.dataset.expireAfter'),
   'What’s On seasonal promotions are removed based on UK local date');
