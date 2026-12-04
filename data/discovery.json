@@ -1,6 +1,101 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-04",
   "records": [
+    {
+      "id": "issue-24-december-4-2026",
+      "type": "Stories",
+      "category": "Newsletter",
+      "title": "SK8 Scoop Issue 24: Christmas Parade, cosy cafés and Gatley",
+      "summary": "Free Parade, family outings, winter guides, Gatley history and ten quick listings.",
+      "href": "/issues/issue-24/",
+      "area": "All areas",
+      "tags": [
+        "issue 24",
+        "newsletter",
+        "parade",
+        "christmas",
+        "cosy cafés",
+        "winter reading"
+      ],
+      "freshness": "current",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "gatley-st-james-font",
+      "type": "Stories",
+      "category": "Local History",
+      "title": "The Gatley children who paid for a church font",
+      "summary": "Local children collected 3,000 pennies towards the font at St James’s; learn where the brick came from and why oak pews arrived later.",
+      "href": "/local-history/gatley-st-james-font/",
+      "area": "Gatley",
+      "tags": [
+        "gatley",
+        "st james",
+        "church font",
+        "pennies",
+        "local history"
+      ],
+      "freshness": "evergreen",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "winter-reading-spots",
+      "type": "Guides",
+      "category": "Food & Drink",
+      "title": "Six places to read around SK8 this winter",
+      "summary": "Cosy cafés and accessible reading spots around SK8, with a map and practical visit details.",
+      "href": "/guides/winter-reading-spots/",
+      "area": "All areas",
+      "tags": [
+        "reading",
+        "cosy",
+        "cafes",
+        "winter",
+        "coffeefix",
+        "station house",
+        "books"
+      ],
+      "freshness": "evergreen",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "sk8-tutor-finder",
+      "type": "Guides",
+      "category": "Kids & Family",
+      "title": "SK8 Scoop Tutor Finder",
+      "summary": "Browse local and online tutors by subject, age and format, and read what is checked.",
+      "href": "/kids-family/tutor-finder/",
+      "area": "All areas",
+      "tags": [
+        "tutors",
+        "tutoring",
+        "gcse",
+        "maths",
+        "english",
+        "subjects"
+      ],
+      "freshness": "evergreen",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "sk8-christmas-guide-2026-entry",
+      "type": "Guides",
+      "category": "Newsletter",
+      "title": "SK8 Christmas Guide 2026",
+      "summary": "Find 55 Christmas outings and free ideas with prices and official booking links. Reader guide opens without signup.",
+      "href": "/issues/issue-24/#christmas-guide",
+      "area": "All areas",
+      "tags": [
+        "christmas",
+        "lights walks",
+        "pantos",
+        "festive",
+        "christmas guide"
+      ],
+      "freshness": "current",
+      "checked": "2026-12-04",
+      "expires": "2027-01-03"
+    },
     {
       "id": "issue-18-october-23-2026",
       "type": "Stories",

@@ -36,9 +36,9 @@ pass(whatson.indexOf('whats-on-holiday-quicklink') > whatson.indexOf('whats-on-h
   whatson.indexOf('whats-on-holiday-quicklink') < whatson.indexOf('whats-on-listings-section') &&
   whatson.includes('data-track-event="whats_on_holiday_club_planner_click"'),
   'Holiday club planner featured inside compact What’s On header ahead of event filters');
-pass(whatson.includes('data-expire-after="2026-10-30"') &&
-  whatson.includes('href="/kids-family/holiday-club-finder/"'),
-  'What’s On half-term promotion retains its own planner URL and expiry');
+pass(whatson.includes('class="whats-on-holiday-quicklink" href="/kids-family/holiday-club-finder/" data-expire-after="2027-01-03"') &&
+  whatson.includes('Christmas day camps and one-off activities'),
+  'What’s On Christmas promotion retains its own Finder URL and expires after 3 January');
 pass(whatson.includes("timeZone:'Europe/London'") &&
   whatson.includes('today > node.dataset.expireAfter'),
   'What’s On seasonal promotions are removed based on UK local date');

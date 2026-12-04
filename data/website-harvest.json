@@ -1,80 +1,412 @@
 {
-  "issue": 23,
-  "issue_date": "2026-11-27",
+  "issue": 24,
+  "issue_date": "2026-12-04",
   "final_issue_checked": true,
-  "checked_date": "2026-11-27",
-  "source": "Sent original MailerLite Issue 23 full-list content split campaign 205288711100827311; 450 A and 449 B delivered, complete 18:03:49 UK on 27 November.",
-  "scope": "Public companion and confirmed future events from the exact sent bodies. No images from the email reused; no subscriber-only survey, sale or referral links.",
-  "previous_harvest": "data/website-harvest-issue21.json",
+  "checked_date": "2026-12-04",
+  "source": "Final Edition 24 approved MailerLite HTML scheduled for 18:00 UK on Friday 4 December 2026. Public release remains gated on delivery verification.",
+  "scope": "A dated, factual web companion of the final edition with source links. No new calendar verification dates or unlicensed newsletter artwork claimed.",
+  "previous_harvest": "data/website-harvest-issue23.json",
   "items": [
     {
-      "id": "issue23-companion",
-      "title": "Issue 23 website companion",
+      "id": "issue24-companion",
+      "title": "Issue 24 website companion",
       "disposition": "existing_surface",
-      "checked": "2026-11-27",
-      "route": "/issues/issue-23/",
-      "reason": "Latest and archive point to the public companion."
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/",
+      "reason": "Homepage, Latest, Join, Archive and the sitemap point to the public companion."
     },
     {
-      "id": "issue23-market",
-      "title": "Heald Green Christmas Markets",
-      "disposition": "whats_on_expired",
-      "checked": "2026-11-27",
-      "event_id": "heald-green-christmas-market-2026-11-29",
-      "reason": "Existing verified event refreshed; council source does not confirm separate switch-on time. [Expired and removed from live event data on 2026-11-30; preserved as Issue 23 historical editorial handoff.]"
-    },
-    {
-      "id": "issue23-station",
-      "title": "Gatley station history",
+      "id": "issue24-parade",
+      "title": "Manchester Christmas Parade",
       "disposition": "existing_surface",
-      "checked": "2026-11-27",
-      "route": "/issues/issue-23/#gatley",
-      "reason": "A short public companion section uses the photographed station record."
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#parade",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
     },
     {
-      "id": "issue23-indoor",
-      "title": "Indoor play costs",
+      "id": "issue24-magic-place",
+      "title": "Magic Place",
       "disposition": "existing_surface",
-      "checked": "2026-11-27",
-      "route": "/kids-family/what-indoor-play-really-costs/",
-      "reason": "Existing independent price comparison; check actual provider booking prices."
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#magic-place",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
     },
     {
-      "id": "issue23-fayre",
-      "title": "Stockport Town Hall Christmas Fayre",
-      "disposition": "whats_on_expired",
-      "checked": "2026-11-27",
-      "event_id": "stockport-town-hall-christmas-fayre-2026-12-03",
-      "reason": "Previously published event [Expired and removed from live event data on 2026-12-04; preserved as Issue 23 historical editorial handoff.]"
+      "id": "issue24-snowstorm",
+      "title": "Snowstorm ice circus",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-headlines",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
     },
     {
-      "id": "issue23-stockroom",
-      "title": "Stockport Zine & Print Fair",
+      "id": "issue24-storm",
+      "title": "Manchester Storm v Nottingham Panthers",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-headlines",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-travel",
+      "title": "Sunday travel: rail, road and arena entrances",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#sunday-travel",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-makers-market",
+      "title": "Cheadle Makers Market",
       "disposition": "whats_on",
-      "checked": "2026-11-27",
-      "event_id": "stockroom-zine-print-fair-2026-12-06",
-      "reason": "Existing calendar row refreshed, not duplicated."
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-at-a-glance",
+      "reason": "Already exists in the checked calendar; also linked in the companion, no duplicate added.",
+      "event_id": "cheadle-makers-market-2026-12-05"
     },
     {
-      "id": "issue23-play",
-      "title": "The Game’s Afoot",
-      "disposition": "do_not_publish",
-      "checked": "2026-11-27",
-      "reason": "Organiser confirmed sold out; removed from original production issue."
+      "id": "issue24-minifest",
+      "title": "A Very Merry Minifest",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-at-a-glance",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
     },
     {
-      "id": "issue23-holiday-clubs",
+      "id": "issue24-nara-roll",
+      "title": "Christmas karaoke and bingo",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-at-a-glance",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-yippee",
+      "title": "Yippee Ki Yay",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-at-a-glance",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-whitworth",
+      "title": "The Manifold of Memory",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-at-a-glance",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-christmas",
+      "title": "SK8 Christmas Guide",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#christmas-guide",
+      "reason": "Public companion, Home, Latest, What’s On and Guides link to the direct no-signup reader version."
+    },
+    {
+      "id": "issue24-reading",
+      "title": "Six places to read around SK8 this winter",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/guides/winter-reading-spots/",
+      "reason": "Existing independent guide, featured in companion and added to discovery and sitemap."
+    },
+    {
+      "id": "issue24-royal-mail",
+      "title": "Christmas last posting dates",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#local-stories",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-damson-tree",
+      "title": "Cheap Eats: The Damson Tree",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#local-stories",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-holiday-clubs",
       "title": "Holiday Club Finder",
-      "disposition": "no_web_add",
-      "checked": "2026-11-27",
-      "reason": "Keep existing surface intact; no new public promotion until dated availability/rendered fallback are rechecked."
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#holiday-club-finder",
+      "reason": "Companion links to the existing, intentionally noindex finder. Keeps the £20 enquiry option and does not alter checkout."
     },
     {
-      "id": "issue23-paid",
+      "id": "issue24-tutors",
+      "title": "SK8 Scoop Tutor Finder",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/kids-family/tutor-finder/",
+      "reason": "Existing finder with verified provider count, featured in the companion and added to internal discovery."
+    },
+    {
+      "id": "issue24-gatley",
+      "title": "Gatley’s 3,000 pennies",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/local-history/gatley-st-james-font/",
+      "reason": "Existing local-history article added to sitemap and discovery, and linked from Home and companion."
+    },
+    {
+      "id": "issue24-hulme-hall",
+      "title": "Where Is This? Hulme Hall reveal",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#local-stories",
+      "reason": "Links to the archive photograph without rehosting."
+    },
+    {
+      "id": "issue24-arc",
+      "title": "Arc’s Saturday Art Club",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#local-stories",
+      "reason": "Links to the provider; photo not republished and December break made clear."
+    },
+    {
+      "id": "issue24-pinboard",
+      "title": "SK8 Pinboard pricing",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#pinboard",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-community-carols",
+      "title": "Community carols",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#pinboard",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-gift-drive",
+      "title": "Christmas gifts for Stockport Without Abuse",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#pinboard",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-gatley-cafe",
+      "title": "A free Monday café in Gatley",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#pinboard",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-missing-weekend",
+      "title": "The Case of the Missing Weekend",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-challenge",
+      "reason": "Public purchase link only. No automatic or manual referral offer replicated on the site."
+    },
+    {
+      "id": "issue24-birthday",
       "title": "Birthday Time Machine",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#weekend-challenge",
+      "reason": "Public product link only, not a checkout change."
+    },
+    {
+      "id": "issue24-dinos",
+      "title": "Prehistoric Planet at Aviva Studios",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#book-ahead",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-stockroom-youth",
+      "title": "Stockroom Youth Night: felt hearts",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#book-ahead",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-sensory-event",
+      "title": "Baby Sensory Winter Wonderland",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#book-ahead",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-antenatal",
+      "title": "Free antenatal class",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#book-ahead",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-spectrum",
+      "title": "Spectrum 4 exhibition",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#spectrum-4",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-sensory-ad",
+      "title": "January Baby Sensory classes",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#book-ahead",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-vernon-mill",
+      "title": "Vernon Mill Artists’ Open Studios",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-tree-festival",
+      "title": "Christmas Tree Festival",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-little-women",
+      "title": "Little Women",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-unfriend",
+      "title": "The Unfriend",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-grove-street",
+      "title": "Christmas on Grove Street",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-consultation",
+      "title": "Stockport social care charges consultation",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-tollbooth",
+      "title": "The Phantom Tollbooth",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-little-robins",
+      "title": "Little Robin’s Christmas",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-poynton-brass",
+      "title": "Poynton Brass Band Christmas Concert",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-laurence-singers",
+      "title": "Christmas with The Laurence Singers",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#everything-else",
+      "reason": "Public companion summary and the original organiser link; not imported as an independently reverified calendar entry."
+    },
+    {
+      "id": "issue24-poll",
+      "title": "SK8 Scoop reader poll",
+      "disposition": "existing_surface",
+      "checked": "2026-12-04",
+      "route": "/issues/issue-24/#poll",
+      "reason": "Links directly to the published Tally poll; no personal fields embedded in the companion."
+    },
+    {
+      "id": "issue24-opener",
+      "title": "Editor’s intro and sign-off",
+      "disposition": "no_web_add",
+      "checked": "2026-12-04",
+      "reason": "Original whole email remains newsletter-only; web companion uses its own opener."
+    },
+    {
+      "id": "issue24-spectrum-art",
+      "title": "Spectrum 4 artwork gallery",
       "disposition": "do_not_publish",
-      "checked": "2026-11-27",
-      "reason": "Interest-only in email; no verified live product or referral flow."
+      "checked": "2026-12-04",
+      "reason": "No confirmed redistribution licence for the public website; use exhibition text and organiser link."
+    },
+    {
+      "id": "issue24-provided-photos",
+      "title": "Contributed editorial and sponsor images",
+      "disposition": "do_not_publish",
+      "checked": "2026-12-04",
+      "reason": "Do not assume newsletter permissions extend to the public domain. Text links retained."
+    },
+    {
+      "id": "issue24-current-mystery",
+      "title": "This week’s mystery clue",
+      "disposition": "no_web_add",
+      "checked": "2026-12-04",
+      "reason": "Keep the interactive reply-to feature in the newsletter."
+    },
+    {
+      "id": "issue24-pinboard-joke",
+      "title": "SK8 Lost Property Desk: Pinboard joke",
+      "disposition": "no_web_add",
+      "checked": "2026-12-04",
+      "reason": "Not a real public notice or event."
+    },
+    {
+      "id": "issue24-share-kit",
+      "title": "Newsletter forwarding and My SK8 promo",
+      "disposition": "no_web_add",
+      "checked": "2026-12-04",
+      "reason": "Existing public homepage, Join and My SK8 routes remain in site navigation."
+    },
+    {
+      "id": "issue24-referral",
+      "title": "Missing Weekend manual referral offer",
+      "disposition": "no_web_add",
+      "checked": "2026-12-04",
+      "reason": "Existing email-only manual process; the web companion only gives the verified purchase route."
+    },
+    {
+      "id": "issue24-sponsor-leads",
+      "title": "Advertising enquiries and £35 food offer",
+      "disposition": "no_web_add",
+      "checked": "2026-12-04",
+      "reason": "Existing Advertising and Contact pages retained; no changes to pricing or checkout."
     }
   ]
 }
