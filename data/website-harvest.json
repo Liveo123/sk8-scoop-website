@@ -42,9 +42,10 @@
     {
       "id": "issue23-fayre",
       "title": "Stockport Town Hall Christmas Fayre",
-      "disposition": "whats_on",
+      "disposition": "whats_on_expired",
       "checked": "2026-11-27",
-      "event_id": "stockport-town-hall-christmas-fayre-2026-12-03"
+      "event_id": "stockport-town-hall-christmas-fayre-2026-12-03",
+      "reason": "Previously published event [Expired and removed from live event data on 2026-12-04; preserved as Issue 23 historical editorial handoff.]"
     },
     {
       "id": "issue23-stockroom",

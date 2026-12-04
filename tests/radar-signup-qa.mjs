@@ -4,6 +4,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 // Direct file import now resolves the gated referral service module.
 const { handleRadarSignup } = await import(new URL('../radar-signup-api.js', import.meta.url));
+const { default: businessWorker } = await import(new URL('../worker-business-v2.js', import.meta.url));
 
 const RADAR = '202394374779176114';
 const SK8 = '190964754190174086';
@@ -13,7 +14,7 @@ const turnstileOK = { success: true, action: 'newsletter_signup', hostname: 'www
 async function simulate({ host = 'www.sk8scoop.com', origin, fetchSite = 'same-origin', data = {},
                          existing = 'missing', groups = [SK8], turnstile = turnstileOK,
                          env = ENV, lookupError, saveStatus = 200, type = 'application/x-www-form-urlencoded',
-                         length } = {}) {
+                         length, viaWorker = false, extraHeaders = {} } = {}) {
   const body = new URLSearchParams({ email: 'reader@example.com', consent: 'yes',
     started_at: String(Date.now() - 3500), 'cf-turnstile-response': 'token', source: 'sk8_invite', ...data });
   const requests = [];
@@ -24,6 +25,7 @@ async function simulate({ host = 'www.sk8scoop.com', origin, fetchSite = 'same-o
       'sec-fetch-site': fetchSite,
       'content-type': type,
       'CF-Connecting-IP': '192.0.2.20',
+      ...extraHeaders,
       ...(length ? { 'content-length': String(length) } : {})
     }
   });
@@ -56,7 +58,7 @@ async function simulate({ host = 'www.sk8scoop.com', origin, fetchSite = 'same-o
     throw Error('Unexpected network call ' + u);
   };
   let reply;
-  try { reply = await handleRadarSignup(request, env); }
+  try { reply = viaWorker ? await businessWorker.fetch(request, env, {}) : await handleRadarSignup(request, env); }
   finally { globalThis.fetch = realFetch; console.log = log; console.error = error; }
   return { status: reply.status, result: await reply.json(), requests, recordedLogs,
            write: requests.find(req => req.url.endsWith('/subscribers') && req.method === 'POST') };
@@ -129,9 +131,43 @@ await test('honeypot never writes contacts', async () => {
   const r = await simulate({ data: { website: 'spam' } });
   assert.equal(r.status, 200); assert.equal(r.requests.length, 0);
 });
+// Validate the deployed route and its Christmas wrapper, not the spelling of a function call.
+await test('worker POST still requires explicit Radar consent before upstream writes', async () => {
+  for (const data of [{ consent: 'no' }, { consent: '' }]) {
+    const r = await simulate({ viaWorker: true, data });
+    assert.equal(r.status, 400);
+    assert.equal(r.requests.length, 0);
+  }
+  const rejected = await simulate({ viaWorker: true, origin: 'https://other.example' });
+  assert.equal(rejected.status, 403);
+  assert.equal(rejected.requests.length, 0);
+});
+await test('worker POST subscribes consenting readers only to Radar, with SK8 invitation still optional', async () => {
+  const optIn = await simulate({ viaWorker: true, data: { source: 'sk8_invite' } });
+  assert.equal(optIn.status, 200);
+  assert.deepEqual(optIn.write.payload.groups, [RADAR]);
+  assert.equal(optIn.write.payload.resubscribe, false);
+  assert.ok(optIn.write.payload.opted_in_at);
+  const existing = await simulate({ viaWorker: true, existing: 'active', groups: [RADAR] });
+  assert.equal(existing.status, 200);
+  assert.equal(existing.result.already_subscribed, true);
+  assert.equal(existing.write, undefined);
+  const privateRequest = await simulate({ viaWorker: true, extraHeaders: { 'sec-gpc': '1' } });
+  assert.equal(privateRequest.status, 200);
+  assert.deepEqual(privateRequest.write.payload.groups, [RADAR]);
+});
+await test('Christmas wrapper treats unverifiable assignment as no attribution, not signup failure', async () => {
+  const prepares = [];
+  const env = { ...ENV, RADAR_CHRISTMAS_AB_ENABLED: 'true', RADAR_CHRISTMAS_AB_SECRET: 'x'.repeat(32),
+    DB: { prepare(query) { prepares.push(query); throw Error('Invalid assignment attempted an analytics write'); } } };
+  const result = await simulate({ viaWorker: true, env,
+    data: { christmas_variant: 'B', christmas_assignment: 'bad-token' } });
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.write.payload.groups, [RADAR]);
+  assert.deepEqual(prepares, []);
+});
 await test('routes and both-way optional invitations are present', () => {
   const text = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-  assert.match(text('worker-business-v2.js'), /handleRadarSignup\(request, env\)/);
   const form = text('radar/index.html');
   assert.match(form, /name="consent" value="yes" required/);
   assert.match(form, /name="cf-turnstile-response"/);
