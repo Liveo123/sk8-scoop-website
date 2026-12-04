@@ -4,12 +4,12 @@ const $=id=>document.getElementById(id), all=(s,c=document)=>Array.from(c.queryS
 const data=JSON.parse($('guide-data').textContent), fs=['query','date','area','price','experience'].map($);
 const norm=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const cards=(id)=>all('[data-event]',$(id));
-const christmas=cards('results'), newyear=cards('new-year-events'), dialog=$('details'), supported=typeof dialog.showModal==='function';
+const christmas=cards('results'), newyear=cards('new-year-events'), featured=cards('featured'), dialog=$('details'), supported=typeof dialog.showModal==='function';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const quicks=all('[data-quick]'), surprises=all('.surprise'), load=$('load-more'), motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const searchable=new Map(Object.values(data).map(x=>[x.id,norm([x.title,x.category,x.area,x.venue,x.description,x.price].join(' '))]));
 let limit=12, lastFocus, matches=[], yearOnly=false, weekendOnly=false; const seen=new Set();
-const yearcut='2026-12-27';
+const yearcut='2026-12-27', seasonEnd='2027-01-03';
 const isCurrent=(x,day)=>!x.datesUnconfirmed&&(x.schedule?x.schedule.includes(day):x.start<=day&&x.end>=day);
 const priceOk=(x,price)=>!price||price==='under10'&&x.priceBand==='free'||x.priceBand===price;
 const ukDay=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -24,18 +24,20 @@ const dayRange=()=>{
   return [sat,addDays(sat,1)];
 };
 const currentBetween=(x,first,last)=>!x.datesUnconfirmed && (x.schedule ? x.schedule.some(d=>d>=first&&d<=last) : x.start<=last&&x.end>=first);
+const stillListed=(x,today)=>today<=seasonEnd && (x.datesUnconfirmed ? x.end>=today : currentBetween(x,today,seasonEnd));
 function candidates(season){
   const today=isoToday(), date=$('date').value;
   const seasonStart=season==='newyear'||yearOnly?yearcut:today;
   const first=today>seasonStart?today:seasonStart;
   if(date&&date<first)return [];
   if(weekendOnly && dayRange().at(-1)<first)return [];
-  return matches.filter(x=>currentBetween(x,first,'2027-01-03') && (season==='all'||season==='newyear'&&x.late||season==='christmas'&&x.season==='christmas'&&!yearOnly));
+  return matches.filter(x=>currentBetween(x,first,seasonEnd) && (season==='all'||season==='newyear'&&x.late||season==='christmas'&&x.season==='christmas'&&!yearOnly));
 }
 function render(){
   const [q,day,area,price,experience]=fs.map(n=>n.value);
-  const words=norm(q).split(' ').filter(Boolean), weekend=dayRange();
-  matches=Object.values(data).filter(x=>(!yearOnly||x.late)&&(!day||isCurrent(x,day)&&(!yearOnly||day>=yearcut))&&
+  const words=norm(q).split(' ').filter(Boolean), weekend=dayRange(), today=isoToday();
+  if(today<=seasonEnd) $('date').min=today<'2026-12-04'?'2026-12-04':today;
+  matches=Object.values(data).filter(x=>stillListed(x,today)&&(!day||day>=today)&&(!yearOnly||x.late)&&(!day||isCurrent(x,day)&&(!yearOnly||day>=yearcut))&&
     (!weekendOnly || weekend.some(d=>isCurrent(x,d)&&(!yearOnly||d>=yearcut)))&&(!experience||x.category===experience)&&priceOk(x,price)&&
     (!area||(area==='@core'?x.core:area==='@nearby'?x.region==='Nearby':area==='@wider'?x.region==='Further afield':x.area===area))&&
     words.every(w=>searchable.get(x.id).includes(w)));
@@ -44,6 +46,15 @@ function render(){
   const y=newyear.filter(el=>allowed.has(el.dataset.event)&&(!day||day>=yearcut));
   const show=(list,subset)=>{const yes=new Set(subset);list.forEach(el=>el.hidden=!yes.has(el));};
   show(christmas,c.slice(0,limit));show(newyear,y);
+  const f=featured.filter(el=>data[el.dataset.event]&&!data[el.dataset.event].datesUnconfirmed&&stillListed(data[el.dataset.event],today));
+  show(featured,f);
+  if(f.length<featured.length){
+    const nav=all('nav a[href="#picks"]')[0];
+    if(nav)nav.textContent='Featured picks';
+    $('picks-heading').textContent=f.length?'Featured ideas still to come':'No remaining featured picks';
+    const intro=all('.section-intro',$('picks'))[0];
+    if(intro)intro.textContent=f.length?'An edited shortlist of the featured ideas still to come. The archive images and illustration set the scene, not the events themselves.':'Those dates have passed. Use the finder below to check for remaining listings.';
+  }
   $('result-count').textContent=matches.length+' matching '+(matches.length===1?'event':'events')+' · '+Math.min(c.length,limit)+' shown here'+(weekendOnly?' · '+weekend.map(d=>displayDay.format(new Date(d+'T12:00:00Z'))).join(' and '):'');
   $('new-year-count').textContent=y.length+' New Year '+(y.length===1?'listing':'listings');
   $('ny-matches').textContent='See '+y.length+' New Year '+(y.length===1?'listing':'listings')+' ↓';
@@ -103,5 +114,14 @@ const snow=$('snow-toggle');const setMotion=()=>{snow.hidden=motion.matches};
 snow.addEventListener('click',()=>{const p=document.body.classList.toggle('effects-paused');snow.setAttribute('aria-pressed',String(p));snow.textContent=p?'Resume falling stars':'Pause falling stars'});
 motion.addEventListener?.('change',setMotion);setMotion();
 $('finder').hidden=false;
+if(isoToday()>seasonEnd){
+  const banner=all('.private-mark')[0];
+  if(banner){
+    const link=document.createElement('a');
+    link.href='/whats-on/';
+    link.textContent='See current SK8 events';
+    banner.replaceChildren('This seasonal guide has ended. ',link);
+  }
+}
 render();
 })();
