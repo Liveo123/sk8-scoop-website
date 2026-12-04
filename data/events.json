@@ -29,9 +29,9 @@
     ],
     "description": "Deckchair Care's welcoming, dementia-friendly community café offers company, conversation and activities for older residents, carers and anyone who would enjoy some company. The listed sessions run 1pm–3pm. Dates are individually sourced; check with the organiser for any changes.",
     "booking_url": "https://www.eventbrite.com/e/welcome-cafe-deckchair-care-tickets-2002511771615",
-    "source_url": "https://www.eventbrite.com/e/welcome-cafe-deckchair-care-tickets-2002511771615",
+    "source_url": "https://deckchaircare.co.uk/welcome-cafe/",
     "verification": "ORGANISER_PRIMARY_EVENT_PAGE_AND_COUNCIL_LISTINGS",
-    "checked": "2026-10-08"
+    "checked": "2026-12-04"
   },
   {
     "status": "verified",
@@ -154,17 +154,17 @@
       "2026-12-05",
       "2026-12-06"
     ],
-    "time": "19:30",
+    "time": "Mon–Fri 7.30pm; Sat–Sun 1.30pm and 6.30pm",
     "area": "Heald Green",
     "venue": "Heald Green Theatre, Motcombe Grove (off Styal Road), Heald Green SK8 3TW",
-    "cost": "Tickets on sale; check live booking page for current price",
+    "cost": "Paid; check ticket price and availability with the theatre",
     "cost_type": "paid",
     "category": "Theatre / Family",
     "description": "Heald Green Theatre’s annual pantomime runs Monday 30 November to Sunday 6 December. Monday to Friday performances are at 7.30pm; Saturday and Sunday have 1.30pm and 6.30pm shows. Tickets are on sale through the theatre’s booking route.",
     "booking_url": "https://www.hgtheatre.co.uk/",
     "source_url": "https://www.hgtheatre.co.uk/",
     "verification": "VENUE_PRIMARY_CURRENT_PRODUCTION_PAGE",
-    "checked": "2026-11-01",
+    "checked": "2026-12-04",
     "status": "verified"
   },
   {
