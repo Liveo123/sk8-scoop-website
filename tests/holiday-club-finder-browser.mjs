@@ -46,8 +46,8 @@ const goto = async () => {
   await rpc('Page.navigate', {url:BASE + '/kids-family/holiday-club-finder/'});
   check(await ready(seasonExpired?
     "document.getElementById('expired')?.hidden===false":
-    "document.querySelectorAll('#club-list .club-card').length===13"),
-    seasonExpired?'Expired Christmas finder notice loads':'13 programme cards loaded');
+    "document.querySelectorAll('#club-list .club-card').length===26"),
+    seasonExpired?'Expired Christmas finder notice loads':'26 programme cards loaded');
 };
 try {
   await mkdir('visual-qa/holiday-club-finder', {recursive:true});
@@ -83,30 +83,47 @@ try {
   check(await evalJS("document.title.includes('Holiday Clubs')"),'Correct page title');
   check(await evalJS("document.querySelector('meta[name=robots]')?.content==='noindex,follow'"),'Seasonal finder stays non-indexed');
   if (!seasonExpired) {
-  check(await evalJS("document.querySelectorAll('#club-list .club-card a[href^=\"https://\"]').length===13"),'13 provider detail links, HTTPS');
+  check(await evalJS("document.querySelectorAll('#club-list .club-card a[href^=\"https://\"]').length===26"),'26 provider detail links, HTTPS');
   check(await evalJS("Boolean(document.getElementById('finder-join-free')) && document.getElementById('finder-join-free').getAttribute('href')==='/join/'"),'Optional newsletter continuation');
-  check(await evalJS("document.querySelector('.finder-help')?.textContent.includes('HAF')"),'Official HAF guidance visible');
+  check(await evalJS("document.querySelector('.finder-help a')?.href===\"https://www.stockport.gov.uk/information-for-parents-and-carers-haf/about-the-haf-programme\""),'Official HAF guidance URL is canonical');
+  check(await evalJS("!document.getElementById('expired') && !document.body.innerText.includes('These Christmas listings have expired')"),'No visible or attached expired notice while current clubs remain');
+  const sourceHtml=await (await fetch(BASE+'/kids-family/holiday-club-finder/')).text();
+  const noScript=sourceHtml.match(/<noscript>[\s\S]*?<\/noscript>/)?.[0] || '';
+  check(noScript.includes('Turn on JavaScript') && noScript.includes('https://www.stockport.gov.uk/information-for-parents-and-carers-haf/about-the-haf-programme') && !noScript.includes('wearelsc.co.uk'), 'No-JavaScript view provides useful evergreen links without booking stale dates');
   check(await evalJS("document.documentElement.scrollWidth<=innerWidth+1"),'No desktop horizontal overflow');
+  check(await evalJS("document.getElementById('finder-featured-offer').textContent.includes('£20') && document.getElementById('finder-featured-offer').textContent.includes('7 days') && document.getElementById('finder-featured-offer').textContent.includes('no more than three')"),'Paid offer is explicit about price, duration and simultaneous cap');
+  check(await evalJS("document.getElementById('finder-featured-request').href.startsWith('mailto:contact@sk8scoop.com?') && document.getElementById('finder-sponsored').hidden"),'Enquiries open published inbox, no advertised placeholder');
+  await evalJS("document.querySelector('input[name=finder-mode][value=sessions]').click()");
+  check(await count()===12,'All 12 paid one-off workshops are separate');
+  check(await evalJS("Array.from(document.querySelectorAll('#club-list .club-card')).every(card=>{const facts=[...card.querySelectorAll('dt')];return facts.some(t=>t.textContent==='Grown-ups')&&facts.some(t=>t.textContent==='Price'&&t.nextElementSibling.textContent.startsWith('£'));})"),'All 12 cards have positive prices and adult arrangements');
+  await setFilter('day','2026-12-30');
+  check(await count()===2,'Filter reaches two dated New Year one-offs');
+  await evalJS("document.querySelector('input[name=finder-mode][value=clubs]').click()");
+  check(await count()===26,'Returning to clubs restores its calendar');
+  check(await evalJS(`(()=>{const row={title:"QA fixture",description:"Not real",dates:"28 December",age:"8+",venue:"QA",attendancePrice:"£8",bookingUrl:"https://example.com",startsAt:"2026-12-22T00:00:00Z",endsAt:"2026-12-29T00:00:00Z",approved:true,paid:true};const test=Date.parse("2026-12-23T12:00:00Z");return sponsoredActive([row,row,row,row],test).length===3 && sponsoredActive([{...row,paid:false},{...row,approved:false},{...row,bookingUrl:"http://example.com"}],test).length===0 && sponsoredActive([row],Date.parse("2026-12-30")).length===0;})()`),'Non-public fixture tests caps, payment, approval and expiry');
   await screenshot('desktop-all.png');
   check(await setFilter('area','Cheadle Hulme'),'Area filter accepts input');
   check((await count())===1,'Cheadle Hulme programme location filtered');
+  await setFilter('area','Heald Green');
+  check((await count())===1 && await evalJS("document.querySelector('.club-card h2').textContent.includes('Etchells')"),'Heald Green finds the Etchells Christmas programme');
+  check(await evalJS("document.querySelectorAll('#more-in-sk8 li').length===24"),'SK8 directory contains 24 non-Christmas options');
   await setFilter('area','');
   await setFilter('type','Football');
-  check((await count())===4,'Four football programmes filtered');
+  check((await count())===5,'Five football programmes filtered');
   await setFilter('type','');
-  await setFilter('day','30');
-  check((await count())===6,'30 December programmes filtered');
+  await setFilter('day','2026-12-30');
+  check((await count())===6,'30 December programmes filtered, including Broadstone Hall');
   await setFilter('day','');
   await setFilter('area','Cheadle Hulme');
   await setFilter('age','3');
   check((await count())===0,'Impossible selection shows no results');
   check(await evalJS("document.getElementById('empty')?.hidden===false"),'Empty-result help visible');
-  await setFilter('age','');
-  await setFilter('area','');
-  check((await count())===13,'Clearing filters restores all listings');
+  await evalJS("document.getElementById('reset-filters').click()");
+  check((await count())===26,'Clear Filters restores all seasonal listings');
+  check(await evalJS("document.querySelectorAll('#past-clubs details li').length===28 && !document.querySelector('#past-clubs details').open"),'All 28 archived entries are separate from Christmas filters');
   check(await evalJS("Array.from(document.querySelectorAll('.finder-filters label')).every(e=>document.getElementById(e.htmlFor))"),'Every filter has associated label');
   check(await evalJS("document.querySelectorAll('main a[href^=\"https://\"]').length>=10"),'Provider and council links available without signup');
-  check(await evalJS("document.querySelectorAll('#club-list .club-card').length===13"),'All 13 programmes available without email gate');
+  check(await evalJS("document.querySelectorAll('#club-list .club-card').length===26"),'All 26 programmes available without email gate');
   await evalJS("window.__finderSignals=[];window.sk8Track=(n,p)=>window.__finderSignals.push({n,p});true");
   await setFilter('area','Cheadle Hulme');
   check(await evalJS("window.__finderSignals.some(x=>x.n==='holiday_club_filter_used'&&x.p.filter_type==='area'&&!Object.hasOwn(x.p,'age'))"),'Filter tracking does not expose child age');
@@ -143,19 +160,19 @@ try {
   await rpc('Page.removeScriptToEvaluateOnNewDocument',{identifier:clock.identifier});
   const partialClock=await freeze('2026-12-23T12:00:00Z');
   await rpc('Page.navigate',{url:BASE+'/kids-family/holiday-club-finder/'});
-  check(await ready("document.querySelectorAll('#club-list .club-card').length===11"),'Only clubs with dates remaining are shown on 23 December');
-  check(await evalJS("Array.from(document.querySelectorAll('#day option')).filter(x=>['21','22'].includes(x.value)).every(x=>x.disabled&&x.hidden)"),'Elapsed day filter options are hidden and disabled');
-  check(await evalJS("(()=>{const c=[...document.querySelectorAll('.club-card')].find(e=>e.querySelector('h2')?.textContent.includes('Thorn Grove'));return !!c&&c.querySelector('.club-facts dd')?.textContent==='23 and 29–30 Dec';})()"),'Mixed-date club no longer displays elapsed 21–22 December');
-  await setFilter('day','31');
-  check(await count()===1,'31 December only shows the provider that advertises that day');
-  check(await evalJS("document.querySelector('.club-card h2')?.textContent.includes('Fun Fest')"),'Unverified 31 December LSC sessions were removed');
+  check(await ready("document.querySelectorAll('#club-list .club-card').length===23"),'Only clubs with any dates from 23 December remain');
+  check(await evalJS("Array.from(document.getElementById('day').options).every(o=>!['2026-12-21','2026-12-22'].includes(o.value))"),'Elapsed day choices removed');
+  check(await evalJS("document.querySelector('.club-card .club-facts dd')?.textContent==='23 and 29–30 Dec'"),'Cards advertise only dates still ahead');
+  await setFilter('day','2026-12-31');
+  check(await count()===1 && await evalJS("document.querySelector('.club-card h2')?.textContent.includes('Fun Fest')"),'31 December only shows the Fun Fest location');
   await rpc('Page.removeScriptToEvaluateOnNewDocument',{identifier:partialClock.identifier});
-  await freeze('2027-01-01T12:00:00Z'); seasonExpired=true;
+  await freeze('2027-01-01T00:00:00Z'); seasonExpired=true;
   await goto();
   {
     check(await evalJS("document.getElementById('expired')?.hidden===false && document.getElementById('expired')?.textContent.includes('These Christmas listings have expired')"),
       'Expired Christmas guide clearly labelled');
     check(await count()===0,'No expired holiday club booking cards shown');
+    check(await evalJS("document.getElementById('finder-featured-offer').hidden && document.getElementById('finder-sponsored').hidden"),'Expired placements and offer do not persist onsite');
     check(await evalJS("document.querySelector('.finder-filters')?.hidden===true"),
       'Out-of-date date and age filters hidden');
     check(await evalJS("document.getElementById('count')?.textContent.includes('expired')"),
