@@ -1,0 +1,80 @@
+{
+  "issue": 23,
+  "issue_date": "2026-11-27",
+  "final_issue_checked": true,
+  "checked_date": "2026-11-27",
+  "source": "Sent original MailerLite Issue 23 full-list content split campaign 205288711100827311; 450 A and 449 B delivered, complete 18:03:49 UK on 27 November.",
+  "scope": "Public companion and confirmed future events from the exact sent bodies. No images from the email reused; no subscriber-only survey, sale or referral links.",
+  "previous_harvest": "data/website-harvest-issue21.json",
+  "items": [
+    {
+      "id": "issue23-companion",
+      "title": "Issue 23 website companion",
+      "disposition": "existing_surface",
+      "checked": "2026-11-27",
+      "route": "/issues/issue-23/",
+      "reason": "Latest and archive point to the public companion."
+    },
+    {
+      "id": "issue23-market",
+      "title": "Heald Green Christmas Markets",
+      "disposition": "whats_on_expired",
+      "checked": "2026-11-27",
+      "event_id": "heald-green-christmas-market-2026-11-29",
+      "reason": "Existing verified event refreshed; council source does not confirm separate switch-on time. [Expired and removed from live event data on 2026-11-30; preserved as Issue 23 historical editorial handoff.]"
+    },
+    {
+      "id": "issue23-station",
+      "title": "Gatley station history",
+      "disposition": "existing_surface",
+      "checked": "2026-11-27",
+      "route": "/issues/issue-23/#gatley",
+      "reason": "A short public companion section uses the photographed station record."
+    },
+    {
+      "id": "issue23-indoor",
+      "title": "Indoor play costs",
+      "disposition": "existing_surface",
+      "checked": "2026-11-27",
+      "route": "/kids-family/what-indoor-play-really-costs/",
+      "reason": "Existing independent price comparison; check actual provider booking prices."
+    },
+    {
+      "id": "issue23-fayre",
+      "title": "Stockport Town Hall Christmas Fayre",
+      "disposition": "whats_on_expired",
+      "checked": "2026-11-27",
+      "event_id": "stockport-town-hall-christmas-fayre-2026-12-03",
+      "reason": "Previously published event [Expired and removed from live event data on 2026-12-04; preserved as Issue 23 historical editorial handoff.]"
+    },
+    {
+      "id": "issue23-stockroom",
+      "title": "Stockport Zine & Print Fair",
+      "disposition": "whats_on",
+      "checked": "2026-11-27",
+      "event_id": "stockroom-zine-print-fair-2026-12-06",
+      "reason": "Existing calendar row refreshed, not duplicated."
+    },
+    {
+      "id": "issue23-play",
+      "title": "The Game’s Afoot",
+      "disposition": "do_not_publish",
+      "checked": "2026-11-27",
+      "reason": "Organiser confirmed sold out; removed from original production issue."
+    },
+    {
+      "id": "issue23-holiday-clubs",
+      "title": "Holiday Club Finder",
+      "disposition": "no_web_add",
+      "checked": "2026-11-27",
+      "reason": "Keep existing surface intact; no new public promotion until dated availability/rendered fallback are rechecked."
+    },
+    {
+      "id": "issue23-paid",
+      "title": "Birthday Time Machine",
+      "disposition": "do_not_publish",
+      "checked": "2026-11-27",
+      "reason": "Interest-only in email; no verified live product or referral flow."
+    }
+  ]
+}
