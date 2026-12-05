@@ -81,7 +81,7 @@ try {
   await rpc('Emulation.setDeviceMetricsOverride',{width:1280,height:900,screenWidth:1280,screenHeight:900,deviceScaleFactor:1,mobile:false});
   await goto();
   check(await evalJS("document.title.includes('Holiday Clubs')"),'Correct page title');
-  check(await evalJS("document.querySelector('meta[name=robots]')?.content==='noindex,follow'"),'Seasonal finder stays non-indexed');
+  check(await evalJS("[...document.querySelectorAll('meta[name=robots],meta[name=googlebot]')].every(node=>!node.content.toLowerCase().split(/[ ,]+/).includes('noindex')) && document.querySelector('link[rel=canonical]')?.href==='https://www.sk8scoop.com/kids-family/holiday-club-finder/' && document.querySelectorAll('#more-in-sk8 li').length===24"),'Evergreen directory is discoverable and uses its own canonical');
   if (!seasonExpired) {
   check(await evalJS("document.querySelectorAll('#club-list .club-card a[href^=\"https://\"]').length===26"),'26 provider detail links, HTTPS');
   check(await evalJS("Boolean(document.getElementById('finder-join-free')) && document.getElementById('finder-join-free').getAttribute('href')==='/join/'"),'Optional newsletter continuation');
