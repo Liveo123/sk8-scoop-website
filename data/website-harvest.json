@@ -58,10 +58,10 @@
     {
       "id": "issue24-makers-market",
       "title": "Cheadle Makers Market",
-      "disposition": "whats_on",
+      "disposition": "whats_on_expired",
       "checked": "2026-12-04",
       "route": "/issues/issue-24/#weekend-at-a-glance",
-      "reason": "Already exists in the checked calendar; also linked in the companion, no duplicate added.",
+      "reason": "Already exists in the checked calendar; also linked in the companion, no duplicate added. [Expired and removed from live event data on 2026-12-06; preserved as Issue 24 historical editorial handoff.]",
       "event_id": "cheadle-makers-market-2026-12-05"
     },
     {
