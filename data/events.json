@@ -140,34 +140,6 @@
     "verification": "VENUE_PRIMARY_INDIVIDUAL_DATE_CALENDAR_AND_EVENT_PAGE"
   },
   {
-    "id": "heald-green-theatre-jack-beanstalk-2026-11-30",
-    "title": "Jack and the Beanstalk at Heald Green Theatre",
-    "date": "2026-11-30",
-    "end_date": "2026-12-06",
-    "date_mode": "specific_dates",
-    "occurrences": [
-      "2026-11-30",
-      "2026-12-01",
-      "2026-12-02",
-      "2026-12-03",
-      "2026-12-04",
-      "2026-12-05",
-      "2026-12-06"
-    ],
-    "time": "Mon–Fri 7.30pm; Sat–Sun 1.30pm and 6.30pm",
-    "area": "Heald Green",
-    "venue": "Heald Green Theatre, Motcombe Grove (off Styal Road), Heald Green SK8 3TW",
-    "cost": "Paid; check ticket price and availability with the theatre",
-    "cost_type": "paid",
-    "category": "Theatre / Family",
-    "description": "Heald Green Theatre’s annual pantomime runs Monday 30 November to Sunday 6 December. Monday to Friday performances are at 7.30pm; Saturday and Sunday have 1.30pm and 6.30pm shows. Tickets are on sale through the theatre’s booking route.",
-    "booking_url": "https://www.hgtheatre.co.uk/",
-    "source_url": "https://www.hgtheatre.co.uk/",
-    "verification": "VENUE_PRIMARY_CURRENT_PRODUCTION_PAGE",
-    "checked": "2026-12-04",
-    "status": "verified"
-  },
-  {
     "id": "quarry-bank-enchanted-winter-walk-2026-dec",
     "title": "Enchanted Winter Walk at Quarry Bank",
     "status": "verified",
@@ -198,24 +170,6 @@
     "booking_url": "https://www.nationaltrust-tickets.org.uk/event-tickets/34692?branches.branchID=2484&catID=33475&clearInProgress=1",
     "verification": "NATIONAL_TRUST_PRIMARY_DATED_SLOTS_AND_BOOKING_PORTAL_CHECKED_2026_11_20",
     "checked": "2026-11-20"
-  },
-  {
-    "status": "verified",
-    "checked": "2026-11-27",
-    "id": "stockroom-zine-print-fair-2026-12-06",
-    "title": "Stockport Zine & Print Fair",
-    "date": "2026-12-06",
-    "time": "11:00",
-    "date_mode": "single",
-    "area": "Stockport",
-    "venue": "Stockroom, Merseyway Shopping Centre, Stockport SK1 1PR",
-    "cost": "Free entry; purchases optional",
-    "cost_type": "free_optional_extras",
-    "category": "Art / Market",
-    "description": "Free drop-in fair featuring more than 40 zine and print traders, a pop-up zine library and free all-ages zine-making workshops. Sunday 6 December, 11am–4pm in Stockroom Studios.",
-    "source_url": "https://www.stockroomsk.co.uk/events/stockport-zine-and-print-fair-winter-2026?date=2026-12-06",
-    "verification": "ORGANISER_OR_VENUE_PRIMARY_DATE_SPECIFIC_2026_11_27",
-    "end_time": "16:00"
   },
   {
     "status": "verified",
