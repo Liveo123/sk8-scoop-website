@@ -72,7 +72,7 @@
 <div class="finder-filters" role="group" aria-label="Filter clubs" hidden>
 <div><label for="area">Area</label><select id="area"><option value="">Any area</option><option>Cheadle Hulme</option><option>Heald Green</option><option>Handforth</option><option>Bramhall</option><option>Wythenshawe</option><option>Benchill</option><option>Heaton Mersey</option><option>Heaton Chapel</option><option>Didsbury</option><option>Bredbury</option><option>Chorlton</option><option>Hale Barns</option><option>Altrincham</option><option>Timperley</option><option>Sale</option><option>Levenshulme</option></select></div>
 <div><label for="age">Child's age</label><select id="age"><option value="">Any age</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option></select></div>
-<div><label for="day">Day</label><select id="day"><option value="">Any day</option><option value="21">Mon 21 Dec</option><option value="22">Tue 22 Dec</option><option value="23">Wed 23 Dec</option><option value="24">Thu 24 Dec</option><option value="29">Tue 29 Dec</option><option value="30">Wed 30 Dec</option><option value="31">Thu 31 Dec</option></select></div>
+<div><label for="day">Day</label><select id="day"><option value="">Any day</option><option value="18">Fri 18 Dec</option><option value="21">Mon 21 Dec</option><option value="22">Tue 22 Dec</option><option value="23">Wed 23 Dec</option><option value="24">Thu 24 Dec</option><option value="29">Tue 29 Dec</option><option value="30">Wed 30 Dec</option><option value="31">Thu 31 Dec</option></select></div>
 <div><label for="type">Activity</label><select id="type"><option value="">All types</option><option>Football</option><option>Gymnastics</option><option>Multi-activity</option><option>Outdoor activities</option></select></div>
 </div>
 <div class="finder-meta"><strong id="count" aria-live="polite"></strong><span class="finder-note">Provider check dates shown on each card · Places not guaranteed · No paid positions</span><button type="button" id="reset-filters" class="finder-reset" hidden>Clear filters</button></div>
@@ -617,6 +617,7 @@ const clubs=[
       11
     ],
     "days": [
+      18,
       21,
       22,
       23
@@ -627,7 +628,7 @@ const clubs=[
     "detail": "Christmas camp. Check which session length applies for your child’s age.",
     "url": "https://go-active.classforkids.io/camps",
     "source": "Organiser’s published schedule",
-    "checked": "4 December 2026"
+    "checked": "8 December 2026"
   }
 ];
 const sk8Areas=new Set(["Cheadle","Cheadle Hulme","Gatley","Heald Green"]);const area=document.getElementById("area"),age=document.getElementById("age"),day=document.getElementById("day"),type=document.getElementById("type"),list=document.getElementById("club-list");

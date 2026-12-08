@@ -110,6 +110,10 @@ try {
   check(await evalJS("document.getElementById('empty')?.hidden===false"),'Empty-result help visible');
   await evalJS("document.getElementById('reset-filters').click()");
   check((await count())===24,'Clear Filters restores all seasonal listings');
+  await setFilter('day','18');
+  check(await count()===1 && await evalJS("document.querySelector('.club-card h2')?.textContent.includes('Go Active')"),'18 December shows the verified Go Active camp');
+  await evalJS("document.getElementById('reset-filters').click()");
+  check(await count()===24,'Clear Filters restores all listings after choosing 18 December');
   check(await evalJS("document.querySelectorAll('#past-clubs details li').length===28 && !document.querySelector('#past-clubs details').open"),'All 28 archived entries are separate from Christmas filters');
   check(await evalJS("Array.from(document.querySelectorAll('.finder-filters label')).every(e=>document.getElementById(e.htmlFor))"),'Every filter has associated label');
   check(await evalJS("document.querySelectorAll('main a[href^=\"https://\"]').length>=10"),'Provider and council links available without signup');
