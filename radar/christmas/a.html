@@ -83,6 +83,32 @@ a{color:var(--rust);text-underline-offset:.17em}
  .consent{font-size:13px;line-height:1.32}
 }
 @media(forced-colors:active){.cta,.field input{border:2px solid ButtonText}}
+
+/* Scannable guide preview; preserve the signup's place in reading order. */
+.hero h1{font-style:normal;letter-spacing:-.028em;line-height:1.08}
+.hero-subtitle,.signup-description,.extras p,.preview-note,.direct{font-family:system-ui,sans-serif}
+.hero-subtitle{font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.43}
+.signup-description{font-size:.90rem}
+.signup-panel h2,.extras h2,.preview-card h3{font-style:normal}
+.direct{font-size:.94rem;line-height:1.4}
+.extras{background:#fff8eb;color:#302c23}
+.extras h2{font-size:clamp(1.62rem,3.3vw,2.2rem);margin:0 0 .4rem}
+.feature-intro{max-width:63ch;margin:0 0 1rem;font-size:1rem;line-height:1.52}
+.feature-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.feature-grid li{min-width:0;padding:clamp(13px,2vw,21px);background:#fffdf7;border:1px solid #b69c75;border-radius:5px}
+.feature-grid h3,.preview-card h3{color:#51281e;font-weight:700;font-size:1.16rem;margin:0 0 .42rem;line-height:1.23}
+.feature-grid p,.preview-card p:last-child{font-size:1rem;line-height:1.5;margin:0}
+.guide-actions{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin:0 0 1rem}
+.guide-actions a,.sample-cta{min-height:44px;display:inline-flex;align-items:center;padding:.45rem .7rem;border:1px solid #ad8962;border-radius:4px;background:#fffdf7;color:#633223;font:700 .92rem/1.4 system-ui,sans-serif}
+.guide-actions a:hover,.sample-cta:hover{background:#f1e3cb}
+.samples{background:#f5e8d1}
+.samples .preview-card{background:#fffaf0}
+.preview-note{font-size:.91rem;line-height:1.48;margin:1rem 0 .65rem}
+.preview-card .card-when{font-size:.82rem}
+#email{scroll-margin-top:1.25rem}
+@media(max-width:810px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.feature-grid{grid-template-columns:1fr;gap:.6rem}.guide-actions{gap:.4rem}.guide-actions a{font-size:.86rem}.extras{padding:19px 16px}}
+@media(max-width:390px){.hero h1{line-height:1.06}.hero-subtitle{font-size:.90rem}.signup-description{font-size:.84rem}}
 </style>
 </head>
 <body>
@@ -92,7 +118,7 @@ a{color:var(--rust);text-underline-offset:.17em}
     <div class="brand"><img src="assets/radar-logo-festive.webp" width="429" height="180" alt="South Manchester Radar"></div>
     <p class="kicker">Free local guide</p>
     <h1>55 Christmas &amp; New Year ideas around South Manchester</h1>
-    <p class="hero-subtitle">Markets, shows and festive days out near Didsbury, Chorlton, Fallowfield and Burnage.</p>
+    <p class="hero-subtitle">Find events by date, area or price.</p>
     <p class="date-ribbon">1 December 2026 to 3 January 2027</p>
   </header>
   <section class="signup-panel" aria-labelledby="signup-heading">
@@ -120,14 +146,32 @@ a{color:var(--rust);text-underline-offset:.17em}
     <figcaption>Victorian Christmas illustration</figcaption>
   </figure>
 </div>
-<section class="extras" aria-labelledby="inside">
-  <h2 id="inside">Three ideas from the guide</h2>
+<section class="extras" aria-labelledby="features">
+  <h2 id="features">What you can do with the guide</h2>
+  <p class="feature-intro">Pick something for the day, the budget and the people you’re going with. The guide covers 55 Christmas and New Year events.</p>
+  <nav class="guide-actions" aria-label="Jump into the guide">
+    <a href="/radar/christmas/guide/#events">Open the event finder</a>
+    <a href="/radar/christmas/guide/#picks">See the nine picks</a>
+    <a href="/radar/christmas/guide/#new-year">Browse New Year ideas</a>
+  </nav>
+  <ul class="feature-grid">
+    <li><h3>Find something near you</h3><p>Search by venue, neighbourhood or keyword. Narrow the list by date, location or type of outing.</p></li>
+    <li><h3>Stick to a budget</h3><p>Use the <strong>Free</strong> or <strong>£10 or less</strong> buttons. Some free events still need booking.</p></li>
+    <li><h3>Start with nine Radar picks</h3><p>Skip the full list and start with nine handpicked Christmas ideas.</p></li>
+    <li><h3>See the practical details</h3><p>Open an event card for the venue, time, advertised price and organiser link where available.</p></li>
+    <li><h3>Let the guide pick for you</h3><p>Tap <strong>Surprise Me</strong> to get an idea. In the event finder, it chooses from your current results.</p></li>
+    <li><h3>Make a New Year plan</h3><p>Browse nine New Year ideas, including music, heritage visits and a self-guided nature hunt.</p></li>
+  </ul>
+</section>
+<section class="extras samples" aria-labelledby="inside">
+  <h2 id="inside">Three examples from the guide</h2>
   <div class="preview-cards">
     <article class="preview-card"><p class="card-when">12 December · Didsbury</p><h3>A Victorian Christmas Literary Salon</h3><p>Dickens, Elizabeth Gaskell and festive readings at The Woodstock.</p></article>
     <article class="preview-card"><p class="card-when">13 December · Chorlton</p><h3>Stop Motion Animation</h3><p>A hands-on session for making a short stop-motion film.</p></article>
     <article class="preview-card"><p class="card-when">31 December · Didsbury</p><h3>New Year’s Eve at Kennedy’s</h3><p>A local option for seeing in 2027.</p></article>
   </div>
-  <p class="preview-note">The guide is free. Some events charge or need booking; check the organiser’s latest details.</p>
+  <p class="preview-note">The guide is free. Some events charge or need booking. Check the organiser’s latest details before you go.</p>
+  <a class="sample-cta" href="#email">Get the guide by email</a>
 </section>
 <footer class="legal"><p>South Manchester Radar · Free weekly local newsletter · <a href="https://www.sk8scoop.com/radar/privacy/">Privacy notice</a></p></footer>
 </main>
