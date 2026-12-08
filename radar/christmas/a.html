@@ -73,6 +73,15 @@ a{color:var(--rust);text-underline-offset:.17em}
  .hero-art{object-position:50% 46%}
  .preview-cards{grid-template-columns:1fr}
 }
+@media(max-width:390px){
+ .hero-copy{padding-top:2px;padding-bottom:8px}
+ .brand{width:116px}
+ .hero h1{font-size:clamp(1.68rem,7.3vw,1.95rem);max-width:none}
+ .hero-subtitle{font-size:.93rem;line-height:1.28}
+ .signup-panel{padding:10px}
+ .signup-description{font-size:.86rem}
+ .consent{font-size:13px;line-height:1.32}
+}
 @media(forced-colors:active){.cta,.field input{border:2px solid ButtonText}}
 </style>
 </head>
@@ -83,12 +92,12 @@ a{color:var(--rust);text-underline-offset:.17em}
     <div class="brand"><img src="assets/radar-logo-festive.webp" width="429" height="180" alt="South Manchester Radar"></div>
     <p class="kicker">Free local guide</p>
     <h1>55 Christmas &amp; New Year ideas around South Manchester</h1>
-    <p class="hero-subtitle">Festive markets, small shows and New Year outings for readers in Didsbury, Chorlton, Fallowfield and Burnage.</p>
+    <p class="hero-subtitle">Markets, shows and festive days out near Didsbury, Chorlton, Fallowfield and Burnage.</p>
     <p class="date-ribbon">1 December 2026 to 3 January 2027</p>
   </header>
   <section class="signup-panel" aria-labelledby="signup-heading">
     <h2 id="signup-heading">Get the free guide</h2>
-    <p class="signup-description">Join Radar’s free weekly newsletter and open the guide straight away.</p>
+    <p class="signup-description">Join the free Radar newsletter for instant access.</p>
     <form action="/api/radar-signup" id="radar-signup" method="post" novalidate=""><input name="christmas_variant" type="hidden" value="A"/>
 <div class="form-row"><label class="field" for="email">Your email address<input aria-describedby="email-help" autocomplete="email" id="email" inputmode="email" maxlength="254" name="email" placeholder="you@example.com" required type="email"></label></div>
 <label class="consent"><input id="consent" name="consent" required="" type="checkbox" value="yes"/><span>Yes, send me South Manchester Radar’s free weekly newsletter. It is separate from SK8 Scoop and I can unsubscribe at any time.</span></label>
@@ -104,7 +113,7 @@ a{color:var(--rust);text-underline-offset:.17em}
 <p aria-live="polite" class="status" id="form-message" role="status"></p><a class="open-after guide-link" hidden="" href="/radar/christmas/guide/" id="open-after" rel="noopener noreferrer" target="_blank">Open your Christmas Guide →</a>
 <noscript><p>JavaScript is required for the secure human check. You can still open the guide directly.</p></noscript>
 </form>
-    <p class="direct"><a href="guide/index.html" class="guide-link">Read the Christmas guide without subscribing →</a></p>
+    <p class="direct"><a href="guide/index.html" class="guide-link">Read the Christmas guide without subscribing</a></p>
   </section>
   <figure class="hero-visual">
     <img class="hero-art" src="assets/victorian-a.webp" srcset="assets/victorian-a-640.webp 640w, assets/victorian-a.webp 1024w" sizes="(max-width:700px) 96vw, 490px" width="1024" height="1024" alt="Snowy Victorian street with warmly lit houses and a Christmas tree at dusk." decoding="async">
