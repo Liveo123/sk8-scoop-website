@@ -16,6 +16,10 @@ function newReferralCode() {
   return 'R' + Array.from(random, value => REFERRAL_ALPHABET[value & 31]).join('');
 }
 
+function inGroup(subscriber, groupId) {
+  return !!groupId && (subscriber?.groups || []).some(group => String(group.id) === groupId);
+}
+
 function reply(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -81,6 +85,19 @@ export async function handleRadarSignup(request, env) {
   if (body.get('consent') !== 'yes') {
     return reply({ error: 'Please consent to receive South Manchester Radar.' }, 400);
   }
+  // Both guide variants already submit this form field on organic and paid routes.
+  // The optional signed A/B token measures conversions; it must not gate signup.
+  const variants = body.getAll('christmas_variant');
+  if (variants.length > 1 || (variants.length === 1 && !['A', 'B'].includes(variants[0]))) {
+    return reply({ error: 'Invalid guide signup. Refresh the page and try again.' }, 400);
+  }
+  const seasonal = variants.length === 1 && env.RADAR_CHRISTMAS_GROUP_ENABLED === 'true';
+  const christmasGroup = seasonal ? String(env.RADAR_CHRISTMAS_GROUP_ID || '').trim() : '';
+  if (seasonal && (!/^\d{7,22}$/.test(christmasGroup) || christmasGroup === RADAR_GROUP)) {
+    console.error('radar_christmas_group_not_configured');
+    return reply({ error: 'Subscription service temporarily unavailable. You can still open the guide below.' }, 503);
+  }
+
   if (body.getAll('referral_code').length > 1) {
     return reply({ error: 'Only one referral code may be submitted.' }, 400);
   }
@@ -138,24 +155,27 @@ export async function handleRadarSignup(request, env) {
           error: 'This address needs a manual subscription check. Please email contact@sk8scoop.com.'
         }, 409);
       }
-      if ((existing.groups || []).some(group => String(group.id) === RADAR_GROUP)) {
-        return reply({ success: true, already_subscribed: true });
-      }
+    }
+    const alreadyRadar = inGroup(existing, RADAR_GROUP);
+    const alreadyChristmas = inGroup(existing, christmasGroup);
+    if (alreadyRadar && (!seasonal || alreadyChristmas)) {
+      return reply({ success: true, already_subscribed: true });
     }
 
     const priorCode = typeof existing?.fields?.radar_referral_code === 'string'
       ? existing.fields.radar_referral_code.trim().toUpperCase() : '';
-    if (claimedCode && priorCode && claimedCode === priorCode) {
+    if (!alreadyRadar && claimedCode && priorCode && claimedCode === priorCode) {
       return reply({ error: 'You cannot use your own referral code.' }, 400);
     }
     const ownCode = REFERRAL_CODE_PATTERN.test(priorCode) ? priorCode : newReferralCode();
-    const fields = referralEnabled ? { radar_referral_code: ownCode } : null;
+    const fields = referralEnabled && !alreadyRadar ? { radar_referral_code: ownCode } : null;
     // A claimed referral never modifies an existing SK8 membership or generic
     // subscriber fields. Existing attribution is not overwritten.
-    if (claimedCode && !existing?.fields?.radar_referred_by) {
+    if (fields && claimedCode && !existing?.fields?.radar_referred_by) {
       fields.radar_referred_by = claimedCode;
     }
-    const payload = { email, groups: [RADAR_GROUP], ...(fields ? { fields } : {}), resubscribe: false };
+    const firstGroup = seasonal ? christmasGroup : RADAR_GROUP;
+    const payload = { email, groups: [firstGroup], ...(fields ? { fields } : {}), resubscribe: false };
     if (!existing) {
       payload.status = 'active';
       payload.opted_in_at = new Date().toISOString().replace('T', ' ').slice(0, 19);
@@ -163,48 +183,71 @@ export async function handleRadarSignup(request, env) {
     }
     // Preserve any existing SK8 subscriber's original account-level IP metadata.
     if (ip && !existing) payload.ip_address = ip;
-    const added = await mailerLiteRequest(env, '/subscribers', {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
-    if (!added.ok) {
-      console.error('radar_signup_upsert_error', added.status);
-      return reply({ error: 'Subscription could not be saved. Please try again.' }, 502);
+    let subscriberId = alreadyChristmas ? String(existing.id) : '';
+    if (!subscriberId) {
+      const added = await mailerLiteRequest(env, '/subscribers', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      if (!added.ok) {
+        console.error('radar_signup_upsert_error', added.status);
+        return reply({ error: 'Subscription could not be saved. Please try again.' }, 502);
+      }
+      const created = await added.json();
+      if (!created?.data?.id || created.data.status !== 'active') {
+        return reply({ error: 'Subscription could not be verified. Please contact us.' }, 502);
+      }
+      subscriberId = String(created.data.id);
     }
-    const created = await added.json();
-    if (!created || !created.data || String(created.data.status) !== 'active') {
-      return reply({ error: 'Subscription could not be verified. Please contact us.' }, 502);
-    }
-    // A successful upsert is not enough: only claim success after MailerLite
-    // confirms that this active subscriber is actually in the Radar group.
-    const verifiedResponse = await mailerLiteRequest(
-      env, '/subscribers/' + encodeURIComponent(String(created.data.id))
-    );
-    if (!verifiedResponse.ok) {
-      console.error('radar_signup_membership_verification_error', verifiedResponse.status);
-      return reply({ error: 'We could not confirm your Radar signup. Please try again later or email contact@sk8scoop.com.' }, 502);
-    }
-    const verifiedPayload = await verifiedResponse.json();
-    const verifiedSubscriber = verifiedPayload && verifiedPayload.data;
-    const inRadarGroup = (verifiedSubscriber?.groups || [])
-      .some(group => String(group.id) === RADAR_GROUP);
-    if (!verifiedSubscriber || verifiedSubscriber.status !== 'active' || !inRadarGroup) {
+    const verifyMembership = async () => {
+      const result = await mailerLiteRequest(env, '/subscribers/' + encodeURIComponent(subscriberId));
+      if (!result.ok) {
+        console.error('radar_signup_membership_verification_error', result.status);
+        return null;
+      }
+      const resultBody = await result.json();
+      return resultBody?.data?.status === 'active' ? resultBody.data : null;
+    };
+    const membershipError = () => reply({
+      error: 'We could not confirm your Radar signup. Please try again later or email contact@sk8scoop.com.'
+    }, 502);
+    // Confirm the guide group BEFORE adding the newsletter group. The live
+    // newsletter workflow can then skip its generic welcome for guide readers.
+    // On a retry after a partial write, resume without rejoining the first group.
+    let subscriber = alreadyChristmas ? existing : await verifyMembership();
+    if (!inGroup(subscriber, firstGroup)) {
       console.error('radar_signup_membership_not_verified');
-      return reply({ error: 'We could not confirm your Radar signup. Please email contact@sk8scoop.com before trying again.' }, 502);
+      return membershipError();
+    }
+    if (seasonal && !inGroup(subscriber, RADAR_GROUP)) {
+      const joined = await mailerLiteRequest(env,
+        '/subscribers/' + encodeURIComponent(subscriberId) + '/groups/' + RADAR_GROUP,
+        { method: 'POST' }
+      );
+      if (!joined.ok) console.error('radar_christmas_main_group_write_unconfirmed', joined.status);
+      subscriber = await verifyMembership();
+    }
+    if (!inGroup(subscriber, RADAR_GROUP) || (seasonal && !inGroup(subscriber, christmasGroup))) {
+      console.error('radar_signup_final_membership_not_verified');
+      return membershipError();
     }
     // An optional claimed code is NOT a reward. Register the new member's
     // code in D1; only an independently confirmed mailbox can earn credit.
     // Any referral failure must not undo an otherwise valid Radar signup.
-    if (referralEnabled) {
+    // A retry must not overwrite or substitute a prior referral claim.
+    const confirmedCode = alreadyChristmas ? priorCode : ownCode;
+    const confirmedClaim = alreadyChristmas
+      ? String(existing?.fields?.radar_referred_by || '') : claimedCode;
+    if (referralEnabled && !alreadyRadar && REFERRAL_CODE_PATTERN.test(confirmedCode)) {
       try {
         const registered = await registerRadarMember(env, {
-          id: String(created.data.id),
-          fields: { radar_referral_code: ownCode }
+          id: subscriberId,
+          fields: { radar_referral_code: confirmedCode }
         });
-        if (claimedCode && registered.ready) {
+        if (REFERRAL_CODE_PATTERN.test(confirmedClaim) && registered.ready) {
           await recordRadarReferral(env, {
-            referee: { id: String(created.data.id), email },
-            claimedCode, existingRadar: false
+            referee: { id: subscriberId, email },
+            claimedCode: confirmedClaim, existingRadar: false
           });
         }
       } catch {
@@ -214,7 +257,13 @@ export async function handleRadarSignup(request, env) {
     const source = body.get('source') === 'sk8_invite' ? 'sk8_invite' : 'radar_main';
     // Aggregate channel only. Never log email, consent data or IP.
     console.log('radar_signup_success', source);
-    return reply({ success: true, already_subscribed: false });
+    // Preserve the paid experiment's definition: a new newsletter member,
+    // not an existing Radar reader who just requested this year's guide.
+    return reply({
+      success: true,
+      already_subscribed: alreadyRadar,
+      ...(seasonal && !alreadyChristmas ? { christmas_group_added: true } : {})
+    });
   } catch (error) {
     console.error('radar_signup_service_error', String(error && error.message || 'upstream'));
     return reply({ error: 'Subscription service temporarily unavailable.' }, 502);
