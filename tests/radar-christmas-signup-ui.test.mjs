@@ -63,7 +63,7 @@ function harness(options={}){
       assert.equal(opts.method,'POST');
       if(settings.post==='timeout')throw new DOMException('Timed out','TimeoutError');
       if(settings.post==='error')return {ok:false,json:async()=>({error:'Signup error for test.'})};
-      return {ok:true,json:async()=>({success:true,already_subscribed:settings.post==='duplicate'})};
+      return {ok:true,json:async()=>({success:true,already_subscribed:['duplicate','christmas-existing'].includes(settings.post),christmas_group_added:settings.post==='christmas-existing'})};
     },
   };
   runInNewContext(script,ctx,{timeout:1000});
@@ -91,7 +91,8 @@ test('both variants retain Radar-only explicit consent, real guided controls and
     assert.match(html,/<p[^>]+id="verification-message"[^>]+role="status"/);
     assert.match(html,/<button[^>]+id="verification-retry"[^>]+type="button" hidden/);
     assert.match(html,/href="guide\/index\.html"[^>]+>Read the Christmas guide without subscribing/);
-    assert.match(html,/signup\.js\?v=security-recovery-1/);
+    assert.match(html,/signup\.js\?v=christmas-routing-1/);
+    assert.match(html,/name="christmas_variant"[^>]+value="[AB]"/);
   }
 });
 test('staging never initialises verification, sends zero requests and keeps the reader guide usable',async()=>{
@@ -167,4 +168,13 @@ test('network timeout or server refusal does not falsely claim a signup and does
     assert.equal(h.e['verification-retry'].hidden,false);
     assert.match(h.e['form-message'].textContent,post==='timeout'?/couldn’t confirm/:/Signup error/);
   }
+});
+
+test('an existing Radar reader can join the guide without misleading duplicate messaging', async () => {
+  const h = harness({post:'christmas-existing'});
+  await advanceMicrotasks();
+  h.fill();h.widgets[0].callback('fixture-token');await h.tick(1300);
+  await h.submit();
+  assert.match(h.e['form-message'].textContent,/send you a copy by email/);
+  assert.equal(h.e['open-after'].hidden,false);
 });

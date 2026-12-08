@@ -131,7 +131,7 @@
         headers:{'content-type':'application/x-www-form-urlencoded'},body},18000);
       if(!ok||result.success!==true)throw Error(result.error||'The sign-up did not complete. Please try again.');
       complete=true;clearCheck();guideCheck('');email.value='';consent.checked=false;
-      message(result.already_subscribed===true?'You are already on the Radar list. No changes were made. Your guide is ready.':'Your Radar subscription is confirmed. Your guide is ready.');
+      message(result.christmas_group_added===true?'Your guide is ready. We’ll send you a copy by email.':result.already_subscribed===true?'You are already on the Radar list. No changes were made. Your guide is ready.':'Your Radar subscription is confirmed. Your guide is ready.');
       openAfter.hidden=false;openAfter.focus();
     }catch(error){
       message(error?.name==='TimeoutError'?'We couldn’t confirm the sign-up. You can retry or read the guide below.':
