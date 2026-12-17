@@ -78,14 +78,19 @@ try{
  check(await evaluate("document.querySelectorAll('.reader-first-chips > a').length===4"),'Four immediate task shortcuts');
  check(await evaluate("Boolean(document.querySelector('input[aria-describedby=\"reader-first-search-help\"]'))"),'Search scope accessible');
  await checkPaleDateContrast('desktop');
-  check(await evaluate("fetch('/kids-family/holiday-club-finder/',{cache:'no-store'}).then(r=>r.ok&&r.text().then(t=>t.includes('Holiday clubs, without the 14 open tabs.')))"),'Planner page is available from the deployed preview, not just a valid-looking link');
- check(await evaluate("(() => {const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const current=p.year+'-'+p.month+'-'+p.day;const active=current<='2026-10-30';const feature=document.querySelector('.holiday-club-spotlight-home');return active?Boolean(feature&&document.querySelector('.holiday-club-spotlight-home a')?.pathname==='/kids-family/holiday-club-finder/'&&feature.getBoundingClientRect().height>=70):!feature})()"),'Holiday club shortcut appears before expiry and disappears once the October sessions are over');
+ check(await evaluate("(()=>{const panel=document.querySelector('.home-family-finders');const links=[...panel.querySelectorAll('a')];const expected=[\"/kids-family/holiday-club-finder/\",\"/kids-family/tutor-finder/\"];const positions=links.map(a=>a.getBoundingClientRect());const spot=document.querySelector('.holiday-club-home-section');return (spot?spot.nextElementSibling?.contains(panel):document.querySelector('.reader-hero').nextElementSibling?.contains(panel))&&links.length===2&&links.every((a,i)=>a.origin===location.origin&&a.pathname===expected[i]&&positions[i].height>=44)&&Math.abs(positions[0].top-positions[1].top)<3;})()"),"Two distinct Family Finder links appear below the seasonal spotlight beside one another on desktop");
+ check(await evaluate("(async()=>{const p='/kids-family/holiday-club-finder/';const r=await fetch(p,{cache:'no-store'});if(!r.ok||new URL(r.url).pathname!==p)return false;const d=new DOMParser().parseFromString(await r.text(),'text/html');return d.querySelector('link[rel=canonical]')?.href==='https://www.sk8scoop.com'+p && ['clubs','sessions'].every(mode=>!!d.querySelector('input[name=\"finder-mode\"][value=\"'+mode+'\"]')) && !!d.querySelector('h1');})()"),"Linked Holiday Club Finder is a real canonical page with day-and-multi-day clubs and paid one-off sessions");
+ check(await evaluate("(async()=>{const p='/kids-family/tutor-finder/';const r=await fetch(p,{cache:'no-store'});if(!r.ok||new URL(r.url).pathname!==p)return false;const d=new DOMParser().parseFromString(await r.text(),'text/html');try{return d.querySelector('link[rel=canonical]')?.href==='https://www.sk8scoop.com'+p && d.querySelector('h1')?.textContent.trim()==='Tutor Finder'&&!!d.querySelector('#subject')&&JSON.parse(d.querySelector('#tutor-data').textContent).length>=30}catch{return false}})()"),"Linked Tutor Finder is a real canonical page with a subject filter and 30 or more listings");
+ await evaluate("document.querySelector('.home-family-finders').scrollIntoView({block:'center',behavior:'instant'});true");
+ await sleep(80);await shot('homepage-family-finders-desktop.png');
+ check(await evaluate("(() => {const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const current=p.year+'-'+p.month+'-'+p.day;const active=current<='2027-01-03';const feature=document.querySelector('.holiday-club-spotlight-home');const link=feature?.querySelector('a');return active?Boolean(feature&&link?.pathname==='/indoor-play/'&&link?.hash==='#finder'&&feature.getBoundingClientRect().height>=70):!feature})()"),'Christmas indoor-play card appears before expiry and disappears after 3 January');
  if(await evaluate("Boolean(document.querySelector('.holiday-club-spotlight-home'))")){
-   check(await evaluate("(() => {const hero=document.querySelector('.reader-hero');const section=hero?.nextElementSibling;return !!(section?.classList.contains('holiday-club-home-section')&&section.querySelector('.holiday-club-spotlight-home')&&section.dataset.expireAfter==='2026-10-30');})()"),'Holiday club banner sits immediately beneath the newsletter hero');
+   check(await evaluate("(() => {const hero=document.querySelector('.reader-hero');const section=hero?.nextElementSibling;return !!(section?.classList.contains('holiday-club-home-section')&&section.querySelector('.holiday-club-spotlight-home')&&section.dataset.expireAfter==='2027-01-03');})()"),'Christmas indoor-play card sits immediately beneath the newsletter hero');
    await evaluate("document.querySelector('.holiday-club-spotlight-home').scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-160,behavior:'instant'});true");
     check(await evaluate("(() => {const r=document.querySelector('.holiday-club-spotlight-home').getBoundingClientRect();return r.top>=75&&r.bottom<innerHeight;})()"),'Planner card fits fully below the sticky header in review screenshot');
-   await sleep(80);await shot('holiday-club-home-desktop.png');
-   check(await evaluate("getComputedStyle(document.querySelector('.holiday-club-spotlight-cta')).color==='rgb(255, 255, 255)'"),'Holiday club CTA retains white button text');
+   check(await evaluate("fetch('/indoor-play/',{cache:'no-store'}).then(async r=>r.ok&&Boolean(new DOMParser().parseFromString(await r.text(),'text/html').getElementById('finder')))"),'Christmas CTA opens a live indoor-play page with its finder anchor');
+   await sleep(80);await shot('christmas-indoor-play-home-desktop.png');
+   check(await evaluate("getComputedStyle(document.querySelector('.holiday-club-spotlight-cta')).color==='rgb(255, 255, 255)'"),'Christmas indoor-play CTA retains white button text');
  }
 
  await shot('homepage-desktop.png');
@@ -110,7 +115,7 @@ try{
   await click('[data-consent-none]');await sleep(180);
  }
  check(await evaluate('window.SK8_EVENT_DATA.length>0'),'Checked event feed loads');
- check(await evaluate("(() => {const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const current=p.year+'-'+p.month+'-'+p.day;const feature=document.querySelector('.whats-on-holiday-quicklink');return current<='2026-10-30'?Boolean(feature&&feature.pathname==='/kids-family/holiday-club-finder/'&&feature.getBoundingClientRect().height>=44):!feature})()"),'What’s On displays the holiday club planner above event filters during the relevant half-term only');
+ check(await evaluate("(() => {const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const current=p.year+'-'+p.month+'-'+p.day;const feature=document.querySelector('.whats-on-holiday-quicklink');return current<='2027-01-03'?Boolean(feature&&feature.dataset.expireAfter==='2027-01-03'&&feature.pathname==='/kids-family/holiday-club-finder/'&&feature.getBoundingClientRect().height>=44):!feature})()"),'What’s On displays the holiday club planner above event filters during the Christmas holidays only');
  if(await evaluate("Boolean(document.querySelector('.whats-on-holiday-quicklink'))")){
    await evaluate("document.querySelector('.whats-on-holiday-quicklink').scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-160,behavior:'instant'});true");
     check(await evaluate("(() => {const r=document.querySelector('.whats-on-holiday-quicklink').getBoundingClientRect();return r.top>=75&&r.bottom<innerHeight;})()"),'Planner card fits fully below the sticky header in review screenshot');
@@ -138,12 +143,15 @@ try{
  await navigate('/');
  await waitFor('Boolean(document.querySelector(".site-header .nav-more"))');
  check(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+3'),'Homepage has no mobile horizontal overflow');
+ check(await evaluate("(()=>{const a=[...document.querySelectorAll('.home-family-finders a')].map(x=>x.getBoundingClientRect());return a.length===2&&a[0].bottom<=a[1].top&&a.every(x=>x.height>=44&&x.left>=0&&x.right<=innerWidth+2);})()"),'Family Finder links stack on a phone with 44px targets and no overflow');
+ await evaluate("document.querySelector('.home-family-finders').scrollIntoView({block:'center',behavior:'instant'});true");
+ await sleep(80);await shot('homepage-family-finders-mobile.png');
  await checkPaleDateContrast('mobile');
  if(await evaluate("Boolean(document.querySelector('.holiday-club-spotlight-home'))")){
-   check(await evaluate("(() => {const f=document.querySelector('.holiday-club-spotlight-home'),c=f.querySelector('.holiday-club-spotlight-cta');return f.getBoundingClientRect().right<=innerWidth+2&&c.getBoundingClientRect().height>=44&&c.getBoundingClientRect().width>=180})()"),'Holiday club planner fits narrow mobile width with an accessible full-size action');
+   check(await evaluate("(() => {const f=document.querySelector('.holiday-club-spotlight-home'),c=f.querySelector('.holiday-club-spotlight-cta');return f.getBoundingClientRect().right<=innerWidth+2&&c.getBoundingClientRect().height>=44&&c.getBoundingClientRect().width>=180})()"),'Christmas indoor-play card fits narrow mobile width with an accessible full-size action');
    await evaluate("document.querySelector('.holiday-club-spotlight-home').scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-160,behavior:'instant'});true");
     check(await evaluate("(() => {const r=document.querySelector('.holiday-club-spotlight-home').getBoundingClientRect();return r.top>=75&&r.bottom<innerHeight;})()"),'Planner card fits fully below the sticky header in review screenshot');
-   await sleep(80);await shot('holiday-club-home-mobile.png');
+   await sleep(80);await shot('christmas-indoor-play-home-mobile.png');
  }
 
  check(await click('.site-header .menu-btn'),'Mobile menu opens');

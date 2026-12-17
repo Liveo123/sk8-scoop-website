@@ -20,10 +20,12 @@ const rejectText = (source, text, label) => {
 requireText(home, 'data-page="home"', 'homepage identity');
 requireText(home, 'Good local ideas, every Friday', 'newsletter benefit heading');
 requireText(home, '<h1 id="reader-first-heading">Find something to do around SK8</h1>', 'task-first homepage heading');
-const countMatch = config.match(/subscriberCount:\s*"(\d+)\+"/);
-const proofMatch = config.match(/subscriberProof:\s*"(\d+)\+"/);
-if (!countMatch || !proofMatch || countMatch[1] !== proofMatch[1] || Number(countMatch[1]) < 600) {
-  failures.push('public subscriber proof: requires matching, rounded and checked figures of at least 600+');
+const subscriberFigure = key => config.match(new RegExp(`${key}:\\s*"([^"]+)"`))?.[1];
+const count = subscriberFigure('subscriberCount');
+const proof = subscriberFigure('subscriberProof');
+const rounded = count?.match(/^(?:about (\d+)|(\d+)\+)$/);
+if (!rounded || count !== proof || Number(rounded[1] || rounded[2]) < 600) {
+  failures.push('public subscriber proof: requires matching, rounded and checked figures of at least 600');
 }
 requireText(config, 'currentIssue: {', 'current issue config');
 requireText(home, 'assets/homepage-v4.css', 'homepage V4 stylesheet');
@@ -69,7 +71,9 @@ requireText(v5, '.reader-proof{margin-top:0!important', 'tight proof spacing');
 
 // 3. Weekly picks have a proper editorial introduction.
 requireText(home, 'Know · Do · Discover', 'weekly-picks editorial framing');
-requireText(home, 'Indoor play prices, current weekend ideas and a closer look at Gatley station.', 'current-picks explanation');
+const homepageData = JSON.parse(read('data/homepage.json'));
+const currentPicksIntro = home.match(/<p class="home-section-intro">([^<]+)<\/p>/)?.[1];
+if (!currentPicksIntro || currentPicksIntro.trim().length < 35 || currentPicksIntro !== homepageData.introduction) failures.push('current-picks explanation: requires a useful editorial introduction');
 requireText(v4, '.home-worth-head', 'weekly-picks heading layout');
 
 // 4. Story cards are visually consistent and CTA-aligned.

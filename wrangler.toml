@@ -4,6 +4,7 @@ compatibility_date = "2026-07-24"
 keep_vars = true
 
 [vars]
+# Christmas routing defaults off until production-only Worker settings are verified.
 RADAR_CHRISTMAS_AB_ENABLED = "true"
 RADAR_SIGNUP_ENABLED = "true"
 RADAR_REFERRAL_ENABLED = "true"
@@ -14,6 +15,7 @@ RADAR_GUIDE_PDF_URL = "https://www.sk8scoop.com/radar/adventure-atlas/download.p
 # Worker Previews do not inherit production secrets or D1. Keep signups safely off.
 # Explicit nested block prevents a stray 'previews' production var in TOML.
 [previews.vars]
+RADAR_CHRISTMAS_GROUP_ENABLED = "false"
 RADAR_CHRISTMAS_AB_ENABLED = "false"
 RADAR_SIGNUP_ENABLED = "false"
 RADAR_REFERRAL_ENABLED = "false"

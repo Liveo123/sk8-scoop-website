@@ -60,38 +60,23 @@ jobs:
             exit 1
           fi
 
-      - name: Resolve exact Cloudflare preview URL
+      - name: Resolve exact Cloudflare preview with SHA and served-file parity
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PREVIEW_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
         run: |
-          set -eu
-          auth=(-H "authorization: Bearer ${GH_TOKEN}" -H "accept: application/vnd.github+json")
-          short_sha="$(printf '%s' "$PREVIEW_SHA" | cut -c1-7)"
-          base=""
-          for attempt in $(seq 1 30); do
-            comments_api="https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments"
-            comments="$(curl -fsSL --max-time 20 "${auth[@]}" "$comments_api" || true)"
-            body="$(printf '%s' "$comments" | jq -r '[.[]? | select(.user.login=="cloudflare-workers-and-pages[bot]")][-1].body // empty' 2>/dev/null || true)"
-            line="$(printf '%s\n' "$body" | grep -F '### Preview URL:' | head -n 1 || true)"
-            url="$(printf '%s\n' "$line" | grep -Eo 'https://[^ )]+' | head -n 1 || true)"
-            sha="$(printf '%s\n' "$line" | grep -Eo 'commit [0-9a-f]{7,40}' | awk '{print $2}' | head -n 1 || true)"
-            immutable="$(printf '%s\n' "$body" | grep -Eo 'https://[0-9a-f]{8}\.previews\.sk8scoop\.com' | head -n 1 || true)"
-            if [ -n "$url" ] && [ "$sha" = "$short_sha" ]; then
-              base="${immutable:-$url}"
-              break
-            fi
-            echo "Waiting for exact Cloudflare preview (attempt $attempt/30; found $url at $sha; expected $short_sha)"
-            sleep 10
+          set -euo pipefail
+          bash -n scripts/resolve-cloudflare-preview.sh
+          preview_url="$(bash scripts/resolve-cloudflare-preview.sh)"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          for path in my-sk8/index.html my-sk8/action/index.html assets/my-sk8.js assets/subscriber-access.js assets/signup-protection.js; do
+            curl -fsSL --max-time 20 "$preview_url/$path" -o "$tmp/served"
+            cmp "$path" "$tmp/served"
           done
-          if [ -z "$base" ]; then
-            echo "No exact preview URL found"
-            exit 1
-          fi
-          echo "PREVIEW_URL=$base" >> "$GITHUB_ENV"
-          echo "Using $base"
+          echo "PREVIEW_URL=$preview_url" >> "$GITHUB_ENV"
 
       - name: Wait for My SK8 preview files
         shell: bash

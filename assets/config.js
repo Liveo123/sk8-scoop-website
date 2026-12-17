@@ -36,25 +36,25 @@ window.SK8_CONFIG = {
   metaPixelId: "4649116095416763",
   formsparkContactEndpoint: "https://submit-form.com/X3MWnWHXI",
   publicStats: {
-    subscriberCount: "890+",
-    subscriberProof: "890+",
-    issuesPublished: 23,
-    checkedDate: "27 November 2026",
+    subscriberCount: "about 900",
+    subscriberProof: "about 900",
+    issuesPublished: 24,
+    checkedDate: "4 December 2026",
     latestMainSendRecipients: null,
     latestMainOpenRate: null,
     latestClickRate: null,
     latestCTOR: null,
-    latestIssueDate: "27 November 2026",
+    latestIssueDate: "4 December 2026",
     latestMetricsCheckedDate: null
   },
   currentIssue: {
-    number: 23,
-    dateIso: "2026-11-27",
-    dateDisplay: "Friday 27 November 2026",
-    title: "Issue 23 · Friday 27 November 2026",
-    headline: "Heald Green Christmas markets, Gatley’s railway history and indoor play",
-    summary: "A free Heald Green market, a closer look at Gatley station and a guide to what indoor play really costs.",
-    url: "/issues/issue-23/"
+    number: 24,
+    dateIso: "2026-12-04",
+    dateDisplay: "Friday 4 December 2026",
+    title: "Issue 24 · Friday 4 December 2026",
+    headline: "Manchester’s free Christmas Parade, cosy cafés and Gatley’s 3,000 pennies",
+    summary: "A free Christmas parade, an artwork that follows your footsteps, cosy local cafés and Christmas ideas for every budget.",
+    url: "/issues/issue-24/"
   },
   stripeLinks: {
     local_spotlight: "",
@@ -90,7 +90,7 @@ window.SK8_CONFIG = {
       if (cover) cover.textContent = `ISSUE ${issue.number}`;
       if (heading) heading.textContent = `Issue ${issue.number}`;
       if (text) text.textContent = issue.summary;
-      if (button) button.textContent = `Read Issue ${issue.number} →`;
+      if (button) { button.href = issue.url; button.textContent = `Browse Issue ${issue.number} stories →`; }
     }
   }
 
