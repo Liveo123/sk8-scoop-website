@@ -54,33 +54,6 @@
     "verification": "VENUE_PRIMARY_INDIVIDUAL_DATE_CALENDAR_AND_EVENT_PAGE"
   },
   {
-    "status": "verified",
-    "checked": "2026-11-13",
-    "id": "stockroom-youth-night-nov-dec2026",
-    "title": "Youth Night at Stockroom",
-    "date": "2026-11-19",
-    "end_date": "2026-12-17",
-    "date_mode": "specific_dates",
-    "occurrences": [
-      "2026-11-19",
-      "2026-11-26",
-      "2026-12-03",
-      "2026-12-10",
-      "2026-12-17"
-    ],
-    "time": "17:00",
-    "end_time": "19:00",
-    "area": "Stockport",
-    "venue": "Stockroom, Merseyway Shopping Centre, Stockport, SK1 1PR",
-    "cost": "Free",
-    "cost_type": "free",
-    "category": "Youth / Community",
-    "description": "A free Thursday evening group aimed at ages 14–25, with informal board games, creative activities and shared projects. Stockroom lists 5–7pm and separately dates the next five Thursdays; the precise activity changes, so consult the venue for each week. Useful nearby social option for older teens and young adults.",
-    "source_url": "https://www.stockroomsk.co.uk/events?free=true&page=1&pageSize=60",
-    "booking_url": "https://www.stockroomsk.co.uk/events/youth-night-2026?date=2026-11-19",
-    "verification": "VENUE_PRIMARY_INDIVIDUAL_DATE_CALENDAR_AND_EVENT_PAGE"
-  },
-  {
     "id": "quarry-bank-enchanted-winter-walk-2026-dec",
     "title": "Enchanted Winter Walk at Quarry Bank",
     "status": "verified",
@@ -111,24 +84,6 @@
     "booking_url": "https://www.nationaltrust-tickets.org.uk/event-tickets/34692?branches.branchID=2484&catID=33475&clearInProgress=1",
     "verification": "NATIONAL_TRUST_PRIMARY_DATED_SLOTS_AND_BOOKING_PORTAL_CHECKED_2026_11_20",
     "checked": "2026-11-20"
-  },
-  {
-    "status": "verified",
-    "id": "cheadle-library-christmas-storytime-2026-12-17",
-    "title": "Special Christmas storytime at Cheadle Library",
-    "date": "2026-12-17",
-    "time": "14:00",
-    "end_time": "14:30",
-    "date_mode": "single",
-    "area": "Cheadle",
-    "venue": "Cheadle Library, 23 Ashfield Road, Cheadle, Stockport SK8 1BB",
-    "cost": "Free",
-    "cost_type": "free",
-    "category": "Family / Library",
-    "description": "Free festive stories and songs with Stockport Libraries on Thursday 17 December from 2pm to 2:30pm. The council's individually dated listing confirms this particular Cheadle Library session. No advance ticket price is listed; check council information before travelling.",
-    "source_url": "https://www.stockport.gov.uk/events/special-christmas-storytime-cheadle?date=2026-12-17",
-    "verification": "STOCKPORT_LIBRARIES_PRIMARY_DATE_SPECIFIC_EVENT_REEXAMINED",
-    "checked": "2026-11-17"
   },
   {
     "status": "verified",
