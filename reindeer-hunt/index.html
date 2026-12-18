@@ -1,0 +1,22 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The Missing Reindeer | SK8 Scoop</title><style>body{margin:0;padding:8px;background:#173c35}header,footer{max-width:620px;margin:18px auto;color:white;text-align:center;font:700 14px system-ui}footer a{color:white}.r-shell{position:relative;box-sizing:border-box;width:min(100%,620px);margin:24px auto;padding:clamp(19px,5vw,41px);border-top:8px solid #b17845;border-radius:12px;background:#fff6e6;color:#183a35;font:16px/1.55 system-ui,sans-serif;text-align:left}.r-shell *{box-sizing:border-box}.r-shell h1{position:relative;margin:13px 0;font:750 clamp(39px,8vw,70px)/.94 Georgia,serif;letter-spacing:-.044em;color:#593046}.r-kicker{position:relative;font-weight:750;letter-spacing:.10em;font-size:.73rem}.r-flake{color:#ac6144;position:absolute;right:clamp(17px,6vw,52px);top:48px;font-size:clamp(40px,12vw,100px);line-height:1;opacity:.32}.r-shell details{padding:10px 13px;margin:14px 0;border-radius:7px;background:#eadbc1}.r-shell summary{cursor:pointer;font-weight:650}.r-shell fieldset{width:100%;min-width:0;padding:0;margin:18px 0 12px;border:0}.r-shell legend{padding:0;margin:0 0 6px;font-size:1.12rem;font-weight:750}.r-shell label{display:flex;align-items:center;gap:10px;min-height:47px;padding:8px 11px;margin:6px 0;background:#fffdf8;border:1px solid #bea990;border-radius:7px;cursor:pointer}.r-shell input{accent-color:#26544a;width:19px;height:19px;flex:none}.r-shell button{min-height:48px;padding:9px 17px;background:#1d4940;color:#fff;border:0;border-radius:7px;font:inherit;font-weight:750;cursor:pointer}.r-shell :focus-visible{outline:3px solid #9b3858;outline-offset:3px}.r-shell #r-result:not(:empty){border-left:4px solid #724458;background:#f6e4e1;padding:8px 12px;margin:12px 0}.r-foot{font-size:.82rem;margin:16px 0 0;color:#47594f}
+</style></head><body><header>SK8 SCOOP</header><main><section class="r-shell" id="play-reindeer" aria-labelledby="r-title">
+<p class="r-kicker">SK8 SCOOP · CHRISTMAS MINI MYSTERY</p><span class="r-flake" aria-hidden="true">❄</span>
+<h1 id="r-title">The Missing<br>Reindeer</h1>
+<p>Three hoofprints, one hiding place. Where did Santa’s reindeer go?</p>
+<details><summary>Catch up on the three clues</summary><ol><li>The hiding place is in Heald Green.</li><li>You can hear stories read aloud there.</li><li>You can take a book home without buying it.</li></ol></details>
+<form id="r-guess"><fieldset><legend>Where is the reindeer hiding?</legend><label><input type="radio" name="hide" value="hall"> Heald Green Village Hall</label><label><input type="radio" name="hide" value="library"> Heald Green Library</label><label><input type="radio" name="hide" value="plaza"> Stockport Plaza</label></fieldset><button type="submit">Check my guess</button></form>
+<p id="r-result" role="status" aria-live="polite"></p>
+<details id="r-reveal"><summary>Reveal the answer</summary><p><strong>Heald Green Library.</strong> The stories and the books you can borrow give it away. Our fictional reindeer found a quiet spot until Santa came back.</p></details>
+<p class="r-foot">Just for fun. No outing, sign-up or personal details needed. Your guess stays on this page.</p>
+</section>
+</main><footer><a href="https://www.sk8scoop.com/">Back to SK8 Scoop</a></footer><script>const form=document.getElementById('r-guess');
+const result=document.getElementById('r-result');
+const reveal=document.getElementById('r-reveal');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const ans=new FormData(form).get('hide');
+ const won=ans==='library';
+ if(won)reveal.open=true;
+ result.textContent=won ? 'You found the reindeer! It was hiding at Heald Green Library.' : !ans ? 'Choose a place first.' : ans==='hall' ? 'Right area! Think about the clue about taking books home.' : 'Not quite. Start with the clue that puts the hiding place in Heald Green.';
+});
+</script></body></html>
