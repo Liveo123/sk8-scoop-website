@@ -24,6 +24,29 @@
     "checked": "4 December 2026"
   },
   {
+    "name": "School of Play · Oak Tree Primary",
+    "area": "Cheadle Hulme",
+    "type": "Multi-activity",
+    "ages": [
+      3.5,
+      11
+    ],
+    "ageLabel": "3½–11; multi-sports group 5–11",
+    "days": [
+      21,
+      22,
+      23
+    ],
+    "date": "21–23 Dec",
+    "venue": "Oak Tree Primary School, Queens Road, SK8 5HH",
+    "price": "Check the Christmas rate when booking",
+    "hours": "9am–5pm; optional care from 8am to 6pm",
+    "detail": "Festive crafts and sports. Choose one, two or all three days; check the activity group and current places with the organiser.",
+    "url": "https://www.schoolofplay.org.uk/christmas-camp/",
+    "source": "Organiser’s Christmas programme and Oak Tree venue details",
+    "checked": "17 December 2026"
+  },
+  {
     "name": "SportsCool Cheshire · Etchells Primary",
     "area": "Heald Green",
     "type": "Multi-activity",
@@ -496,6 +519,7 @@
       11
     ],
     "days": [
+      18,
       21,
       22,
       23
@@ -506,7 +530,7 @@
     "detail": "Christmas camp. Check which session length applies for your child’s age.",
     "url": "https://go-active.classforkids.io/camps",
     "source": "Organiser’s published schedule",
-    "checked": "4 December 2026"
+    "checked": "8 December 2026"
   },
   {
     "name": "Progressive Sports · 1:1 SEND Christmas camp",
