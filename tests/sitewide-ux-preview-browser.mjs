@@ -437,6 +437,13 @@ try {
     (compact.links.includes('../submit-event/')||compact.links.includes('/submit-event/')) &&
     compact.links.every(href=>['/my-sk8/','../submit-event/','/submit-event/','/kids-family/holiday-club-finder/'].includes(href)) &&
     compact.links.length>=2 && compact.links.length<=3);
+  const newsletter = await evaluate(`(() => {
+    const panel=document.querySelector('#whats-on-newsletter');
+    const link=panel?.querySelector('a[href="/join/"]');
+    return {visible:!!link?.getClientRects().length,label:link?.textContent.trim() || ''};
+  })()`);
+  check('What’s On has a visible newsletter invitation to the existing signup page',
+    newsletter.visible && newsletter.label === 'Get the free Friday email');
   await screenshot('mobile-whatson-compact.png');
   await waitFor("document.querySelector('[data-whats-on-clear-filters]') && !document.querySelector('[data-whats-on-clear-filters]').hidden",
     'active calendar filters');
