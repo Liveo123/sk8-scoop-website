@@ -35,8 +35,16 @@ for(const s of registry.sources) assert.ok(!/cheadlemasjid\.org|cheadle-masjid/i
 assert.match(exclusionReason({source_url:'https://cheadlemasjid.org/events'}),/Excluded organiser/);
 assert.match(exclusionReason({venue:'Cheadle Masjid'}),/Excluded organiser/);
 assert.equal(exclusionReason({venue:'Cheadle Village Hall',source_url:'https://cheadlevillagehall.co.uk/'}),'');
-const gatley = events.find(event => event.id === 'gatley-deckchair-care-welcome-cafe-2026-autumn');
-assert.ok(gatley, 'verified Gatley activity included');
+// Fixed historical example: the public feed legitimately removes expired events.
+const gatley = {
+  id: 'fixture-gatley-welcome-cafe',
+  date: '2026-10-12',
+  end_date: '2026-11-02',
+  date_mode: 'specific_dates',
+  occurrences: ['2026-10-12', '2026-10-19', '2026-11-02'],
+  cost: 'Free entry; optional donations welcome',
+  cost_type: 'free_optional_extras'
+};
 assert.equal(gatley.date_mode, 'specific_dates');
 assert.equal(core.onDate(gatley, '2026-10-12'), true, 'confirmed Gatley date appears');
 assert.equal(core.onDate(gatley, '2026-10-26'), false, 'unconfirmed school-holiday Monday is omitted');
