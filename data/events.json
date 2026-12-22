@@ -2,33 +2,6 @@
   {
     "status": "verified",
     "checked": "2026-12-19",
-    "id": "stockroom-brews-boardgames-nov-dec2026",
-    "title": "Brews & Boardgames at Stockroom",
-    "date": "2026-11-16",
-    "end_date": "2026-12-21",
-    "date_mode": "specific_dates",
-    "occurrences": [
-      "2026-11-16",
-      "2026-11-23",
-      "2026-11-30",
-      "2026-12-07",
-      "2026-12-14",
-      "2026-12-21"
-    ],
-    "time": "10:00",
-    "area": "Stockport",
-    "venue": "Stockroom, Merseyway Shopping Centre, Stockport, SK1 1PR",
-    "cost": "Free participation; refreshments not included in cost claim",
-    "cost_type": "free",
-    "category": "Games / Community",
-    "description": "Free daytime games get-together as part of Stockport's Warm + Well programme, with chess, jigsaws, Uno, Catan and more. Venue calendar separately lists the six Monday dates, starting 10am. Refreshments should not be assumed free. A useful nearby social option for SK8 readers.",
-    "source_url": "https://www.stockroomsk.co.uk/events/brews-and-boardgames-%20bank-hol?date=2026-12-21",
-    "booking_url": "https://www.stockroomsk.co.uk/events/brews-and-boardgames-%20bank-hol?date=2026-12-21",
-    "verification": "VENUE_PRIMARY_INDIVIDUAL_DATE_CALENDAR_AND_EVENT_PAGE"
-  },
-  {
-    "status": "verified",
-    "checked": "2026-12-19",
     "id": "stockroom-knit-natter-nov-dec2026",
     "title": "Knit & Natter at Stockroom",
     "date": "2026-11-17",
