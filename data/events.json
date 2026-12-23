@@ -1,32 +1,5 @@
 [
   {
-    "status": "verified",
-    "checked": "2026-12-19",
-    "id": "stockroom-knit-natter-nov-dec2026",
-    "title": "Knit & Natter at Stockroom",
-    "date": "2026-11-17",
-    "end_date": "2026-12-22",
-    "date_mode": "specific_dates",
-    "occurrences": [
-      "2026-11-17",
-      "2026-11-24",
-      "2026-12-01",
-      "2026-12-08",
-      "2026-12-15",
-      "2026-12-22"
-    ],
-    "time": "11:00",
-    "area": "Stockport",
-    "venue": "Stockroom, Merseyway Shopping Centre, Stockport, SK1 1PR",
-    "cost": "Free",
-    "cost_type": "free",
-    "category": "Crafts / Community",
-    "description": "A free, friendly knitting and crochet gathering where beginners and people who just want a chat are welcome. Bring a project if you wish. Drop in, no booking required. Only the six individually listed future Tuesday dates on Stockroom's event calendar are included.",
-    "source_url": "https://www.stockroomsk.co.uk/events/knit-natter?date=2026-12-22",
-    "booking_url": "https://www.stockroomsk.co.uk/events/knit-natter?date=2026-12-22",
-    "verification": "VENUE_PRIMARY_INDIVIDUAL_DATE_CALENDAR_AND_EVENT_PAGE"
-  },
-  {
     "id": "quarry-bank-enchanted-winter-walk-2026-dec",
     "title": "Enchanted Winter Walk at Quarry Bank",
     "status": "verified",
