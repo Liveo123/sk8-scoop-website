@@ -208,18 +208,20 @@
     "days": [
       21,
       22,
-      23,
-      29,
-      30
+      23
     ],
-    "date": "21–23 and 29–30 Dec",
+    "date": "21–23 Dec (historical; 29–30 Dec no longer advertised)",
     "venue": "St Winifred’s RC Primary, SK4 3JH",
     "price": "General LSC rates from £29/£34; confirm",
     "hours": "Standard 8:00–18:00; confirm short day",
-    "detail": "Reception to Year 6; pack lunch; check price and spaces.",
+    "detail": "Earlier programme advertised 29–30 December, but these dates are no longer shown on the operator’s page, which now lists February only. No cancellation confirmed; Christmas dates need reconfirmation.",
     "url": "https://wearelsc.co.uk/holiday-clubs/st-winifreds-primary-school/",
-    "source": "Operator programme and booking information",
-    "checked": "4 December 2026"
+    "source": "Operator venue page; earlier December dates retained as unconfirmed in data",
+    "checked": "27 December 2026",
+    "unconfirmedDays": [
+      29,
+      30
+    ]
   },
   {
     "name": "Junior Sport Stars · Christmas gymnastics",
@@ -466,6 +468,28 @@
     "url": "https://eequ.org/book/hope-christmas-camp-with-aim-4-hope-cic-37169",
     "source": "Organiser’s Christmas programme or booking page",
     "checked": "4 December 2026"
+  },
+  {
+    "name": "Fun Fest · Sale – St Paul’s",
+    "area": "Sale",
+    "type": "Multi-activity",
+    "ages": [
+      3,
+      12
+    ],
+    "days": [
+      29,
+      30,
+      31
+    ],
+    "date": "29–31 Dec (confirm day at booking)",
+    "venue": "St Paul’s Church of England Church, 15 Springfield Road, Sale M33 7YA",
+    "price": "£40 full / £24 half; sibling full day £36",
+    "hours": "7:30–18:00; 31 Dec finishes 15:00",
+    "detail": "Child-led activities; the venue advertises the winter holiday period through 31 December. Check exact day and places with the organiser before travelling; 28 December is not assumed.",
+    "url": "https://fun-fest.co.uk/sale-manchester/",
+    "source": "Operator venue timetable, rates and opening times",
+    "checked": "27 December 2026"
   },
   {
     "name": "Rocket Holiday Camps · Sale Grammar",
