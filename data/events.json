@@ -1,37 +1,5 @@
 [
   {
-    "id": "quarry-bank-enchanted-winter-walk-2026-dec",
-    "title": "Enchanted Winter Walk at Quarry Bank",
-    "status": "verified",
-    "date": "2026-12-04",
-    "end_date": "2026-12-28",
-    "date_mode": "specific_dates",
-    "occurrences": [
-      "2026-12-04",
-      "2026-12-05",
-      "2026-12-11",
-      "2026-12-12",
-      "2026-12-18",
-      "2026-12-19",
-      "2026-12-20",
-      "2026-12-21",
-      "2026-12-22",
-      "2026-12-23",
-      "2026-12-28"
-    ],
-    "time": "17:00",
-    "area": "Styal",
-    "venue": "Quarry Bank, Styal, Wilmslow, Cheshire SK9 4HP",
-    "cost": "£9.95 per adult or child; under-12-month babies free; eligible carers free with a paid ticket",
-    "cost_type": "paid",
-    "category": "Family / Outdoors",
-    "description": "A roughly 30-minute illuminated walk in the Upper Garden, with a hot drink included; children also receive reindeer food (or a New Year treat from 28 December). Eleven December dates are each shown on the National Trust's 2026 timetable, with timed arrival slots beginning at 5pm and continuing into the evening. Booking essential; remaining places vary by date and slot. Tickets are non-refundable and non-transferable unless the organiser cancels; some flashing lights. A genuinely distinctive short trip from SK8.",
-    "source_url": "https://www.nationaltrust.org.uk/visit/cheshire-greater-manchester/quarry-bank/events/7c778026-50ab-489f-8103-6ef82f0c39ce",
-    "booking_url": "https://www.nationaltrust-tickets.org.uk/event-tickets/34692?branches.branchID=2484&catID=33475&clearInProgress=1",
-    "verification": "NATIONAL_TRUST_PRIMARY_DATED_SLOTS_AND_BOOKING_PORTAL_CHECKED_2026_11_20",
-    "checked": "2026-12-19"
-  },
-  {
     "id": "bramall-hall-musical-christmas-2027-01-02",
     "title": "Christmas decorations at Bramall Hall",
     "status": "verified",
