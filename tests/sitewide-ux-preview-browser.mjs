@@ -209,6 +209,40 @@ try {
     if(width===390 || width===1366) await fullScreenshot('homepage-full-' + width + '.png');
     console.log('METRICS '+width+' '+JSON.stringify(v));
   }
+  // Noticeboard's reader-first card layout must render across real mobile breakpoints.
+  // The exact hosted response must match this revision; no production browsing or analytics.
+  const noticeboardResponse=await fetch(BASE+'/noticeboard/',{cache:'no-store'});
+  check('Exact Noticeboard HTML matches the checked revision',
+    noticeboardResponse.ok && Buffer.from(await noticeboardResponse.arrayBuffer()).equals(await readFile('noticeboard/index.html')));
+  for(const [width,height,mobile] of [[320,780,true],[375,812,true],[768,1024,true],[1366,900,false]]){
+    await viewport(width,height,mobile);
+    await navigate('/noticeboard/');
+    const board=await evaluate(`(() => {
+      const main=document.querySelector('main'),hero=document.querySelector('.board-hero');
+      const first=main?.querySelector('.notice-card'),offer=main?.querySelector('.board-offer');
+      const link=first?.querySelector('a'),h=hero?.querySelector('h1');
+      const cards=[...main.querySelectorAll('.notice-card')];
+      return {scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,
+        heading:h?.textContent,heroHeight:hero.getBoundingClientRect().height,
+        firstTop:first.getBoundingClientRect().top,offerTop:offer.getBoundingClientRect().top,
+        titleSize:parseFloat(getComputedStyle(h).fontSize),cardFont:parseFloat(getComputedStyle(first).fontSize),
+        cardTitle:parseFloat(getComputedStyle(first.querySelector('h3')).fontSize),
+        minLinkHeight:Math.min(...cards.map(c=>c.querySelector('a').getBoundingClientRect().height)),
+        columns:getComputedStyle(main.querySelector('.board-grid')).gridTemplateColumns.split(' ').length,
+        ids:cards.map(c=>c.dataset.noticeId),track:cards.map(c=>c.querySelector('a').dataset.linkLocation),
+        labels:cards.every(c=>c.querySelector('.notice-meta')&&c.querySelector('.example-label')),
+        pricing:offer.textContent.includes('£3')&&offer.textContent.includes('£10'),
+        submitCount:main.querySelectorAll('a[data-track-event="noticeboard_submit_click"]').length};
+    })()`);
+    check('Noticeboard '+width+'px: nine distinct notices, prices, tracking and two submission links preserved',
+      board.ids.length===9&&new Set(board.ids).size===9&&new Set(board.track).size===9&&board.labels&&board.pricing&&board.submitCount===2,JSON.stringify(board.ids));
+    check('Noticeboard '+width+'px: compact newsletter-style heading, notices first, no overflow',
+      board.heading==='The SK8 Pinboard'&&board.heroHeight<=180&&board.firstTop<height&&board.offerTop>board.firstTop&&board.scroll<=board.client+2,
+      JSON.stringify(board));
+    check('Noticeboard '+width+'px: readable card type and link targets',
+      board.cardFont>=15&&board.cardTitle>=19&&board.minLinkHeight>=44&&board.columns===(width<=600?1:2)&&board.titleSize<=(width<=600?28:36),JSON.stringify(board));
+    await screenshot('noticeboard-'+width+'.png');
+  }
   await viewport(390,844,true);
   await navigate('/');
   await waitFor("document.querySelectorAll('[data-explore-grid] .reader-explore-tile').length === 6",
