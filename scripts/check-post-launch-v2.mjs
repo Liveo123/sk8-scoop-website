@@ -115,9 +115,9 @@ contains('assets/advertise-rework-oct8.css','.ad-premium-grid');
 
 // Current advertiser offer and backend contract, approved 8 October 2026.
 contains('advertise.html','Show local readers <em>what you offer</em>');
-contains('advertise.html','899 members in the SK8 newsletter group');
-contains('advertise.html','group checked 20 November 2026');
-contains('advertise.html','List size, not a promise of advert views, clicks or sales.');
+contains('advertise.html','882 active SK8 email subscribers');
+contains('advertise.html','group, checked 30 December 2026');
+contains('advertise.html','List size, not a guarantee of advert views, clicks or sales.');
 contains('advertise.html','assets/advertise-clarity-oct9.css');
 contains('advertise.html','ad-hero-quick-grid');
 contains('advertise.html','ad-sk8-map-backdrop');
