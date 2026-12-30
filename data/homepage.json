@@ -1,16 +1,16 @@
 {
   "updated": "2026-12-04",
-  "introduction": "Sunday travel changes, current events and a local history story from Gatley.",
+  "introduction": "Useful local updates, current events and a local history story from Gatley.",
   "visualStandard": "DICM_BOS_DOUBLE_PASS_NO_CROP_LOSS",
   "stories": [
     {
       "mode": "KNOW",
       "label": "KNOW THIS",
-      "title": "Sunday travel: airport trains and parade road closures",
-      "meta": "Sun 6 Dec · Gatley · Heald Green · Manchester",
-      "summary": "See which airport trains are replaced by buses and where Manchester’s parade affects roads and parking.",
-      "href": "/issues/issue-24/#sunday-travel",
-      "linkLabel": "Check Sunday travel changes →",
+      "title": "Roads, parking and travel around SK8",
+      "meta": "Useful Updates · SK8 & nearby",
+      "summary": "Find local updates on roads, parking and travel. Check the linked official notices before making plans.",
+      "href": "/updates/",
+      "linkLabel": "Browse Useful Updates →",
       "visualType": "dicm",
       "fit": "cover",
       "position": "center",
