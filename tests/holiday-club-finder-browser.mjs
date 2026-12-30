@@ -180,6 +180,7 @@ try {
   check(await evalJS("Array.from(document.querySelectorAll('#club-list .club-card')).some(x=>x.textContent.includes('Sale – St Paul')&&x.querySelector('a').href==='https://fun-fest.co.uk/sale-manchester/')"),'Sale advertises remaining dates with official direct link');
   check(await evalJS("document.querySelector('#club-list .club-card h2').textContent.includes('Thorn Grove')"),'Core SK8 remains first');
   check(await evalJS("document.querySelector('#more-in-sk8').textContent.includes('15–19 February 2027')&&document.querySelector('#more-in-sk8').textContent.includes('bookings open 4 January')"),'Next season is separate from Christmas results');
+  check(await evalJS("[...document.querySelectorAll('#more-in-sk8 li')].some(li=>li.textContent.includes('School of Play · Oak Tree Primary')&&li.textContent.includes('15–19 February 2027')&&li.textContent.includes('£33.39')&&li.textContent.includes('£39.95')&&li.textContent.includes('Booking opens in early January')&&li.querySelector('a')?.href==='https://www.schoolofplay.org.uk/holiday-camps/camp-venues/oak-tree-primary/')"),'Verified Oak Tree February dates, prices and booking status stay in future directory');
   await rpc('Page.removeScriptToEvaluateOnNewDocument',{identifier:currentClock.identifier});
   await freeze('2027-01-01T00:00:00Z'); seasonExpired=true;
   await goto();
