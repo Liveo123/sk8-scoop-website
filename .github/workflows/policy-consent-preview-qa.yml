@@ -21,12 +21,15 @@ permissions:
   contents: read
   issues: read
   pull-requests: read
+  checks: read
 
 jobs:
   policy-browser:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -45,31 +48,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PREVIEW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PREVIEW_REF: ${{ github.event.pull_request.head.ref || github.ref_name }}
         run: |
           set -euo pipefail
           [ -n "${PR_NUMBER}" ] || { echo "Manual run needs PR number"; exit 1; }
-          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments?per_page=100"
-          short_sha="${HEAD_SHA:0:7}"
-          for n in $(seq 1 30); do
-            payload="$(curl -fsSL --max-time 20 -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "$api" || true)"
-            body="$(printf '%s' "$payload" | jq -r '[.[]? | select(.user.login=="cloudflare-workers-and-pages[bot]")][-1].body // ""' 2>/dev/null || true)"
-            line="$(printf '%s\n' "$body" | grep -F '### Preview URL:' | head -n 1 || true)"
-            url="$(printf '%s\n' "$line" | grep -Eo 'https://[^ )]+' | head -n 1 || true)"
-            reported="$(printf '%s\n' "$line" | grep -Eo 'commit [0-9a-f]{7,40}' | awk '{print $2}' | head -n 1 || true)"
-            if [ "$reported" = "$short_sha" ] && [ -n "$url" ]; then
-              code="$(curl -sSL --max-time 20 -o /tmp/sk8-policy-preview.html -w '%{http_code}' "${url}/privacy.html" || true)"
-              if [ "$code" = 200 ] && grep -Fq 'Paul Livesey' /tmp/sk8-policy-preview.html; then
-                echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
-                echo "Verified current policy preview commit ${short_sha}"
-                exit 0
-              fi
-            fi
-            echo "Waiting for exact policy preview $short_sha ($n/30)"
-            sleep 10
+          # Both automatic and manual verification must target the exact PR head.
+          pr="$(curl -fsSL --max-time 20 -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}")"
+          [ "$(printf '%s' "$pr" | jq -r .head.sha)" = "$PREVIEW_SHA" ] || { echo "PR head changed; rerun the exact revision"; exit 1; }
+          [ "$(printf '%s' "$pr" | jq -r .head.ref)" = "$PREVIEW_REF" ] || { echo "PR branch mismatch"; exit 1; }
+          bash -n scripts/resolve-cloudflare-preview.sh
+          url="$(bash scripts/resolve-cloudflare-preview.sh)"
+          # The common resolver asserts exact successful deployment and shared
+          # file parity. Policy tests additionally need all policy pages current.
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          for path in privacy.html terms.html editorial-policy.html advertising-terms.html advertise.html; do
+            curl -fsSL --max-time 20 "$url/$path" -o "$tmp/served"
+            cmp -s "$path" "$tmp/served" || { echo "Exact policy preview parity failed: $path"; exit 1; }
           done
-          echo "No exact policy preview; historical URL is deliberately rejected" >&2
-          exit 1
+          echo "PREVIEW_URL=$url" >> "$GITHUB_ENV"
+          echo "Verified exact successful policy preview with five policy page parity checks"
       - name: Check script syntax
         run: node --check tests/policy-consent-preview-browser.mjs
       - name: Browser consent, operator and policy QA
