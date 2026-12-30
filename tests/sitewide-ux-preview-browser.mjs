@@ -9,6 +9,47 @@ const CHROME = process.env.CHROME || 'google-chrome';
 const PORT = 9254;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const results = [];
+// The feed is authoritative, not a quota. Calculate eligibility independently
+// from the stored source records, then assert the exact capped count.
+const asDate = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const t = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(t.getTime()) && t.toISOString().slice(0, 10) === value;
+};
+const londonToday = new Intl.DateTimeFormat('en-CA', {
+  timeZone:'Europe/London', year:'numeric', month:'2-digit', day:'2-digit'
+}).formatToParts(new Date()).reduce((p,x)=>(p[x.type]=x.value,p),{});
+const qaToday = londonToday.year+'-'+londonToday.month+'-'+londonToday.day;
+const limitDate = new Date(qaToday+'T00:00:00Z');
+limitDate.setUTCFullYear(limitDate.getUTCFullYear()+1);
+const qaHorizon=limitDate.toISOString().slice(0,10);
+const eligibleSource = feed => feed.flatMap(event => {
+  if(!event || event.status!=='verified' || !asDate(event.date))return [];
+  let session=event.date;
+  if(event.date_mode==='specific_dates') {
+    const future=(Array.isArray(event.occurrences)?event.occurrences:[])
+      .flatMap(x=>typeof x==='string'?[x]:(x&&x.status!=='cancelled'&&x.status!=='unverified'?[x.date]:[]))
+      .filter(x=>asDate(x)&&x>=qaToday).sort();
+    session=future[0]||'';
+  }else if(event.date_mode==='daily'&&asDate(event.end_date)&&event.end_date>=qaToday){
+    session=event.date>qaToday?event.date:qaToday;
+  }
+  if(!asDate(session)||session<qaToday||session>=qaHorizon)return [];
+  const slug=String(event.seo?.slug||'');
+  return [{href:/^[a-z0-9-]+$/.test(slug)?'/whats-on/events/'+slug+'/':'/whats-on/?event='+encodeURIComponent(event.id),session}];
+});
+const feedResponse=await fetch(BASE+'/data/events.json',{cache:'no-store'});
+assert.ok(feedResponse.ok,'Preview event feed is reachable');
+const liveSource=await feedResponse.json();
+assert.ok(Array.isArray(liveSource),'Preview feed is an array');
+const eligibleLive=eligibleSource(liveSource);
+const expectedCount=(coverage,width)=>Math.min(coverage,width<=720?2:4);
+for(const n of [0,1,2,4,5]) {
+  assert.equal(expectedCount(n,390),[0,1,2,2,2][[0,1,2,4,5].indexOf(n)]);
+  assert.equal(expectedCount(n,768),[0,1,2,4,4][[0,1,2,4,5].indexOf(n)]);
+}
+
+
 const check = (name, success, detail = '') => {
   results.push({ name, success: Boolean(success), detail });
   console.log((success ? 'PASS: ' : 'FAIL: ') + name + (detail ? ' (' + detail + ')' : ''));
@@ -150,11 +191,13 @@ try {
     check(width + 'px: checked feed has working direct event links or explicit fallback',
       (v.cards>0 && v.primaryLinks.length===v.cards && v.primaryLinks.every(x=>/^\/whats-on\/(?:\?event=[^&?#]+|events\/[a-z0-9-]+\/)$/.test(x))) ||
       (v.cards===0 && v.fallback), 'cards='+v.cards);
-    if (!v.fallback) {
-      const expected = width <= 720 ? 2 : 4;
-      check(width + 'px: appropriate number of immediately useful highlights',
-        v.cards===expected, 'expected '+expected+', found '+v.cards);
-    }
+    const expected = expectedCount(eligibleLive.length,width);
+    check(width + 'px: appropriate number of immediately useful highlights from current verified inventory',
+      v.cards===expected && v.fallback===(expected===0),
+      'eligible '+eligibleLive.length+', expected '+expected+', found '+v.cards);
+    check(width + 'px: rendered highlight links belong to verified inventory',
+      v.primaryLinks.every(href=>eligibleLive.some(item=>item.href===href)),
+      'rendered '+v.primaryLinks.length);
     if(width===390 && v.consentHeight) {
       check('Mobile consent does not cover most of the first screen',
         v.consentHeight<300 && v.consentRejectPresent && v.consentAllowPresent,
@@ -213,6 +256,7 @@ try {
     await evaluate("['/free-cheap-guide/guide/','/52-adventures/guide/'].every(h => [...document.querySelectorAll('.home-resource-guide a[href]')].some(a => a.getAttribute('href') === h))"));
   await evaluate("localStorage.removeItem('sk8_subscriber_recognition_v1');true");
   await navigate('/');
+  if (eligibleLive.length>0) {
   await waitFor("Boolean(document.querySelector('.reader-first-event h3 a'))",'first verified homepage event');
   const detailHref=await evaluate("document.querySelector('.reader-first-event h3 a')?.getAttribute('href')");
   const detailTitle=await evaluate("document.querySelector('.reader-first-event h3 a')?.textContent?.trim()");
@@ -234,6 +278,9 @@ try {
     const detailMatches="Boolean([...document.querySelectorAll('[data-event-id]')].find(x=>x.dataset.eventId==="+JSON.stringify(detailId)+"||x.dataset.seriesId==="+JSON.stringify(detailId)+"))";
     await waitFor(detailMatches,'homepage event has an actual calendar detail card');
     check('NUE event continuation reaches the corresponding full event detail',await evaluate(detailMatches));
+  }
+  } else {
+    check('Empty verified inventory: honest fallback retains guide and calendar navigation',await evaluate(`Boolean(document.querySelector('.reader-first-fallback') && document.querySelector('.reader-first-fallback a[href="/free-cheap-guide/guide/"]') && document.querySelector('.reader-first-fallback a[href="/whats-on/"]'))`));
   }
   await navigate('/whats-on/?filter=weekend');
   await waitFor(
