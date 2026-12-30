@@ -21,11 +21,11 @@ const has = (text, literal, label) => check(text.includes(literal), label);
 const lacks = (text, literal, label) => check(!text.includes(literal), label);
 
 has(page,'Show local readers <em>what you offer</em>','01. Outcome-led local hero title');
-has(page,'Promote a class, event, service or special offer','02. Specific local business offer in hero');
+has(page,'Bring in local bookings, enquiries or visits.','02. Specific local business outcome in hero');
 has(page,'ad-hero-quick-grid','03. Three compact hero choices');
-has(page,'899 members in the SK8 newsletter group','Dated, verified email-list evidence');
-has(page,'group checked 20 November 2026','Current audience evidence check date');
-has(page,'List size, not a promise of advert views','Honest disclosure about reach uncertainty');
+has(page,'882 active SK8 email subscribers','Dated, verified email-list evidence');
+has(page,'group, checked 30 December 2026','Current audience evidence check date');
+has(page,'List size, not a guarantee of advert views, clicks or sales.','Honest disclosure about reach uncertainty');
 has(page,'ad-artwork-details','Optional creative options can be expanded');
 has(page,'ad-sk8-map-backdrop','SK8 map backdrop replaces newsletter artwork');
 has(read('assets/advertise-concrete-offer.css'), 'data:image/webp;base64,', 'Locality map served as self-contained WebP');
@@ -54,8 +54,9 @@ for (const [key,price,label] of [
 }
 has(page,'ad-premium-grid','07. Both sponsor prices always visible');
 lacks(page,'ad-simple-extras','08. Premium offer not hidden inside disclosure');
-has(page,'ad-help-grid','09. Campaign Finder and Christmas routes visibly highlighted');
-has(page,'/advertise/christmas-eating-out/','10. Festive campaign link remains');
+has(page,'ad-help-grid','09. Campaign Finder and relevant provider routes visibly highlighted');
+has(page,'Run a holiday club or tuition business?','10. Relevant January provider enquiry visible');
+has(page,'Paid directory positions are not offered here. Standard listings stay editorial.','10b. No paid directory ranking offered');
 has(page,'/advertise/finder/','11. Finder link remains');
 has(page,'data-guide-choice-wrap','12. Guide selection present in enquiry');
 has(page,'name="guide_choice"','13. Guide value included in form');
@@ -66,7 +67,7 @@ has(js,'guideSelect.disabled = !includesGuide','15. Guide choice applies only to
 has(js,'guidePackages','16. Generic all-Guide selection controls');
 lacks(js,"preferredMonthField.value = '2026-10'",'17. No Halloween date forced on other Guides');
 has(page,'30 days','18. Ongoing Guide duration is explicit');
-has(page,'send a simple report','19. Reporting made clear in process');
+has(page,'After the agreed placement, we report available link clicks. Tell us if they resulted in bookings, sales or enquiries.','19. Reporting distinguishes measured clicks from customer outcomes');
 lacks(page,'id="reporting"','20. Duplicate metrics section removed');
 lacks(page,'Who it is for','21. Unneeded audience section removed');
 has(page,'ad-example-only','22. Only the fictional example remains in the example section');
@@ -83,7 +84,7 @@ has(page,'What do £96 and £125 sponsorships include?','32. FAQ explains premiu
 has(page,'Will I receive a results report?','33. FAQ explains end-of-period results');
 has(page,'How long will my Guide advert stay live?','34. FAQ explains durations');
 has(page,'When and how do I pay?','35. FAQ explains approval-gated payment');
-has(page,'Payment follows approval of the draft and dates','36. No direct checkout before approval');
+has(page,'You approve the proof, dates and price before payment.','36. No direct checkout before approval');
 has(page,'FICTIONAL EXAMPLE','37. Sample is disclosed as fictional');
 has(page,'SPONSORED','38. Commercial labels remain visible');
 has(css,'.ad-hero-quick-item:focus-visible','39. Quick prices have keyboard focus');
