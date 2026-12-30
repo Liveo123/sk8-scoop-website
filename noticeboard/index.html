@@ -38,9 +38,10 @@
     .board-footer{max-width:920px;margin:0 auto;padding:22px;border-top:1px solid var(--sk8-edge);font-size:.92rem}
     .board-footer a{color:var(--sk8-teal)}
     @media(max-width:480px){.board-shell{padding:18px 15px 35px}.board-hero{padding:20px}.board-actions{display:block}.board-action{display:block;margin-top:9px}.notice-card{padding:16px}}
-  </style>
+  .board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.board-grid .notice-card{min-width:0;max-width:none;padding:18px;overflow-wrap:anywhere}.board-grid .notice-card h3{font-size:1.15rem}.board-grid .notice-card a{display:inline-block;padding:8px 0;min-height:44px}.board-intro{max-width:75ch;margin-bottom:17px}.board-offer{background:#f7f5e9;border:1px solid var(--sk8-edge);box-shadow:none}.board-offer h2{font-size:1.5rem;max-width:none}.board-section{scroll-margin-top:85px}@media(max-width:600px){.board-grid{grid-template-columns:1fr}.board-grid .notice-card{padding:16px}}
+</style>
 </head>
-<body>
+<body data-page="noticeboard">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header reader-header">
     <div class="wrap header-row">
@@ -60,36 +61,29 @@
       <h1>Community Noticeboard</h1>
       <p>Local clubs, classes, events, volunteering and useful neighbour-to-neighbour notices across Cheadle, Cheadle Hulme, Gatley and Heald Green.</p>
       <p>Every submitted notice is checked before appearing here. Submitting something does not guarantee publication, and private contact details stay private.</p>
-      <section class="board-offer" aria-labelledby="noticeboard-free-heading">
-        <p class="board-offer-kicker">Community notices · Submit for review</p>
-        <h2 id="noticeboard-free-heading">Send a notice for review</h2>
-        <p><strong>Got a club, class, event or local service to share?</strong> Tell us about it using the form. All notices are subject to editorial review. Have a webpage link? Include it in the form and we can help write the short notice for you.</p>
-        <p class="board-offer-terms"><strong>The free introductory period ended on 6 December.</strong> Continuing a listing is £10 per month, only if you choose to go ahead. You will not be charged automatically.</p>
-      </section>
+      <section class="board-offer" aria-labelledby="noticeboard-free-heading"><p class="board-offer-kicker">Submit for editorial review</p><h2 id="noticeboard-free-heading">Something neighbours should know?</h2><p>Non-commercial community and charity notices are free to submit. Inclusion is discretionary. Paid commercial notices are separate: £3 for an agreed weekly email Pinboard listing or £10 for an agreed month on this website. No automatic charges or renewals. Agree placement and dates first.</p></section>
       <div class="board-actions">
-        <a class="board-action" href="https://tally.so/r/J1dLD7?utm_source=sk8website&amp;utm_medium=referral&amp;utm_campaign=community_noticeboard">Submit a notice</a>
+        <a class="board-action" data-track-event="noticeboard_submit_click" data-link-location="noticeboard-top" href="https://tally.so/r/J1dLD7?utm_source=sk8website&amp;utm_medium=referral&amp;utm_campaign=community_noticeboard">Submit a notice</a>
         <a class="board-action secondary" href="/submit/">Other ways to contribute</a>
       </div>
     </section>
-    <section class="board-section" aria-labelledby="notice-heading">
-      <h2 id="notice-heading">On the board</h2>
-      <article class="notice-card">
-        <div class="example-label">Example notice · Provided by SK8 Scoop</div>
-        <h3>Birth Prep &amp; Hypnobirthing Course</h3>
-        <div class="notice-meta">Yoga Sangha, Cheadle Village · 28 November and 6 December 2026 · £115</div>
-        <p>A two-session course for expectant parents covering birth preparation, breathing, relaxation and hypnobirthing. Check current availability with the organiser before booking.</p>
-        <p><a href="https://www.birthbabyyou.co.uk/services/p/birth-prep-hypnobirthing-group-course" rel="noopener" target="_blank">Check the course details →</a></p>
-      </article>
-    </section>
-    <section class="board-section" aria-labelledby="further-heading">
-      <h2 id="further-heading">More notices</h2>
-      <div class="board-empty">
-        <p>There aren't any further approved community notices on this page yet.</p>
-        <p>Have a club, class, useful local service or something neighbours should know about? <a href="https://tally.so/r/J1dLD7?utm_source=sk8website&amp;utm_medium=referral&amp;utm_campaign=community_noticeboard">Send a notice for review</a>. You can paste an event page and we'll help write a short listing.</p>
-      </div>
-    </section>
-  <section style="max-width:880px;margin:20px auto;padding:18px;background:#fff;border-radius:12px" aria-labelledby="issue22-pinboard"><p class="board-eyebrow">Issue 22 · Organiser-sourced notices, checked 20 November</p><h2 id="issue22-pinboard">Local notices and useful drop-ins</h2><ul><li><a href="/updates/cheadle-coderdojo-final-session-2026/">Cheadle CoderDojo's last meeting</a>, 21 November, 11am–2pm, free with advance booking.</li><li><a href="/whats-on/?event=upper-room-cafe-drop-in-2026-11-23">The Upper Room café and support drop-in</a>, Cheadle, 23 November from 11am; check costs with the venue.</li><li><a href="/whats-on/?event=gatley-deckchair-care-welcome-cafe-2026-autumn">Gatley Welcome Café</a>, 23 November, 1pm, free community event at Gatley United Reformed Church.</li></ul><p>These are independently sourced community notices, not claimed reader submissions. <a href="/submit/">Suggest another local notice</a>.</p></section>
+    <section class="board-section" aria-labelledby="notice-heading"><h2 id="notice-heading">Community notices</h2><p class="board-intro">Clubs, drop-ins and practical local ideas. Checked against public sources 30 December 2026. Listings are editorial selections, not reader submissions or confirmed bookings. Please check times and costs with organisers before travelling.</p><div class="board-grid">
+      <article class="notice-card" data-notice-id="knit-2027-01-04" data-notice-expiry="2027-01-04"><div class="example-label">Community · Independently sourced</div><h3>Knit, crochet, natter</h3><div class="notice-meta">Heald Green Library · Mon 4 Jan, 1–2pm · Free</div><p>Bring your own knitting, crochet or craft and meet other makers. Beginners welcome; check holiday opening before setting off.</p><p><a href="https://www.onestockport.co.uk/townofcultureevents/category/makes/2027-01/" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-knit-2027-01-04">View event and details →</a></p></article>
+      <article class="notice-card" data-notice-id="boardgames-2027-01-04" data-notice-expiry="2027-01-04"><div class="example-label">Community · Independently sourced</div><h3>Brews and boardgames</h3><div class="notice-meta">Stockroom, Stockport · Mon 4 Jan, 10am–noon · Free</div><p>A relaxed winter get-together with a collection of games. Check the council listing before going.</p><p><a href="https://www.stockport.gov.uk/events/brews-and-boardgames?date=2027-01-04" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-boardgames-2027-01-04">View event and details →</a></p></article>
+      <article class="notice-card" data-notice-id="fridayhub-2027-01-08" data-notice-expiry="2027-01-08"><div class="example-label">Community · Independently sourced</div><h3>Heald Green Friday Hub</h3><div class="notice-meta">Heald Green Village Hall · Fri 8 Jan, 12.30–2.30pm · £1 entry; £1 food/drink items</div><p>Volunteer-run social gathering. It is a term-time event, so confirm the January date before visiting.</p><p><a href="https://www.stockport.gov.uk/events/heald-green-friday-hub?date=2027-01-08" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-fridayhub-2027-01-08">View event and details →</a></p></article>
+      <article class="notice-card" data-notice-id="friendly-fridays-2027-01-08" data-notice-expiry="2027-01-08"><div class="example-label">Community · Independently sourced</div><h3>Friendly Fridays</h3><div class="notice-meta">Rose Walker Community Centre, Cheadle Heath · Fri 8 Jan, 10am–2pm · Free entry</div><p>Drop in for company, crafts, games and advice. Children and vulnerable adults must bring an appropriate supervising adult.</p><p><a href="https://www.stockport.gov.uk/events/friendly-fridays?date=2027-01-08" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-friendly-fridays-2027-01-08">View event and details →</a></p></article>
+      <article class="notice-card" data-notice-id="wimborne-2027-01-20" data-notice-expiry="2027-01-20"><div class="example-label">Community · Independently sourced</div><h3>Wimborne warm space</h3><div class="notice-meta">Cheadle Hulme · Wed 20 Jan, 10am–noon · Free</div><p>Stockport Homes lists a warm space with refreshments and a chance to meet neighbours.</p><p><a href="https://www.stockport.gov.uk/events/wimborne-warm-space?date=2027-01-20" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-wimborne-2027-01-20">View event and details →</a></p></article>
+</div></section>
+<section class="board-section" aria-labelledby="business-heading"><h2 id="business-heading">Useful January classes and offers</h2><p class="board-intro">Independently researched examples from local businesses. No business has paid for these listings; no sponsorship, endorsement or remaining availability is implied. Pay organisers directly if you choose to book.</p><div class="board-grid">
+      <article class="notice-card" data-notice-id="dance-2027-01-04" data-notice-expiry="2027-01-04"><div class="example-label">Unpaid editorial business listing</div><h3>Beginner ballroom and Latin</h3><div class="notice-meta">Stockport Dance Centre, Parkside Social Club, Bramhall · Mon 4 Jan, 7pm · £10 a class</div><p>The dance school advertises new January beginner classes. Advance booking by email recommended; check remaining spaces.</p><p><a href="https://www.stockportdancecentre.co.uk/page/classes" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-dance-2027-01-04">Check availability and booking →</a></p></article>
+      <article class="notice-card" data-notice-id="kate-2027-01-05" data-notice-expiry="2027-01-05"><div class="example-label">Unpaid editorial business listing</div><h3>Move, breathe, be</h3><div class="notice-meta">Kate Oates Elevate, Luna Wholebeing, Cheadle Hulme · Tue 5 Jan, 9.30–10.15am · £16 in person, £12 Zoom</div><p>The advertised six-week Tuesday programme begins on 5 January; individual classes or £84 term option. Check bookings with the organiser.</p><p><a href="https://kateoateselevate.com/yoga/" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-kate-2027-01-05">Check availability and booking →</a></p></article>
+      <article class="notice-card" data-notice-id="boho-2027-01-11" data-notice-expiry="2027-01-11"><div class="example-label">Unpaid editorial business listing</div><h3>DIY and home maintenance workshop</h3><div class="notice-meta">The Boho Shed, Cheadle Village Hall · Mon 11 Jan, 10am–3pm · £170</div><p>A one-day practical workshop covering common home maintenance skills. The organiser lists the date and price; check space and conditions.</p><p><a href="https://thebohoshed.co.uk/product/110127/" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-boho-2027-01-11">Check availability and booking →</a></p></article>
+      <article class="notice-card" data-notice-id="reformer-2027-01" data-notice-expiry="2027-01-31"><div class="example-label">Unpaid editorial business listing</div><h3>January reformer Pilates offer</h3><div class="notice-meta">Reformer Haus, Cheadle Hulme · 1–31 Jan · £200 for January</div><p>The studio advertises the month at £39 less than its usual monthly unlimited plan and originally released ten places. Remaining spaces are not verified; check current terms before paying.</p><p><a href="https://www.reformerhaus.co.uk/memberships.html" rel="noopener" target="_blank" data-track-event="noticeboard_listing_click" data-link-location="noticeboard-reformer-2027-01">Check availability and booking →</a></p></article>
+</div></section>
+<section class="board-section"><h2>Put something on the board</h2><div class="board-empty"><p>Share a useful local service, club or event. Include a date, price and public organiser link for review.</p><a class="board-action" href="https://tally.so/r/J1dLD7?utm_source=sk8website&amp;utm_medium=referral&amp;utm_campaign=community_noticeboard" data-track-event="noticeboard_submit_click" data-link-location="noticeboard-bottom">Submit a notice</a></div></section>
 </main>
   <footer class="board-footer">SK8 Scoop · <a href="/privacy">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/">Home</a></footer>
+<script src="../assets/config.js?v=issue24"></script>
+<script src="../assets/site.js?v=20261007-navfix4"></script>
 </body>
 </html>
