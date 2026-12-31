@@ -1,0 +1,24 @@
+/* Header-only repair for older pages. No article or form styling. */
+.site-header{z-index:50}
+.site-header .nav-more{position:relative}
+.site-header .nav-more>summary{cursor:pointer;padding:10px;white-space:nowrap;list-style:none;font-weight:750}
+.site-header .nav-more>summary::after{content:" ▾"}
+.site-header .nav-more-menu{position:absolute;right:0;top:100%;background:#fff;border:1px solid #dbe4e0;border-radius:8px;padding:8px;min-width:160px;box-shadow:0 6px 20px rgba(19,45,49,.12)}
+.site-header .nav-more-menu a{display:block;white-space:nowrap;padding:10px}
+.standalone-nav-repair{position:sticky;top:0;background:#fffdf8;border-bottom:1px solid #dce5e1;box-shadow:0 5px 20px rgba(17,48,53,.07);width:100%;overflow:visible}
+.standalone-nav-repair .header-row{width:min(1120px,calc(100% - 24px));min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:auto}
+.standalone-nav-repair .brand{display:block;line-height:0;width:clamp(132px,19vw,216px);flex:0 0 auto}
+.standalone-nav-repair .brand img{display:block;width:100%;height:auto;max-width:none}
+.standalone-nav-repair .nav{display:flex;gap:8px;align-items:center;font:750 .89rem/1.3 Arial,sans-serif;margin-left:auto}
+.standalone-nav-repair .nav a{padding:9px;color:#0f6470;text-decoration:none;white-space:nowrap}
+.standalone-nav-repair .nav a:hover{text-decoration:underline}
+.standalone-nav-repair .nav .nav-join{display:inline-block;background:#0f6470;color:#fff;border-radius:8px;padding:11px 14px;font-weight:800;box-shadow:none}
+.standalone-nav-repair .menu-btn{display:none;border:0;border-radius:8px;background:#0f6470;color:white;padding:12px 15px;min-height:44px;font:800 .95rem Arial,sans-serif;cursor:pointer}
+.standalone-nav-repair .menu-icon{display:none}
+@media(max-width:1050px){
+ .standalone-nav-repair .menu-btn{display:block;margin-left:auto}
+ .standalone-nav-repair .nav{display:none;position:absolute;top:100%;left:8px;right:8px;margin:0;padding:10px;background:white;border:1px solid #dbe4e0;border-radius:10px;box-shadow:0 10px 25px rgba(19,45,49,.12);max-height:calc(100dvh - 84px);overflow-y:auto;flex-direction:column;align-items:stretch}
+ .standalone-nav-repair .nav.open{display:flex}
+ .standalone-nav-repair .nav a{display:block;min-height:44px;padding:12px}
+ .site-header .nav-more-menu{position:static;box-shadow:none;border:0;padding-left:12px}
+}

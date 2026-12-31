@@ -44,10 +44,16 @@
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:15px}.hero-illustration{order:-1}.hero-illustration img{aspect-ratio:2.04;object-position:center 59%}.hero-illustration:before{inset:4px -3px -4px 4px;transform:none}}
 @media(max-width:600px){.mast-row{align-items:center;gap:8px;padding-block:9px}.mast nav a{min-height:34px}.mast nav{gap:0 8px}.hero{margin-top:13px;padding:16px 16px 20px}.hero p{font-size:.98rem;line-height:1.42}.hero h1{font-size:clamp(2.45rem,10.8vw,3.25rem);margin:9px 0 10px}.hero .badges{margin-top:12px}.hero-jump{margin-top:12px}}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/nav-only.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="wrap mast-row"><a class="brand" href="/" aria-label="SK8 Scoop home"><img src="/assets/sk8-scoop-logo.webp" alt="SK8 Scoop" width="1280" height="390" decoding="async" fetchpriority="high"></a><nav aria-label="Site navigation"><a href="/kids-family/">Kids &amp; Family</a><a href="/guides/">Guides</a><a href="/latest">Newsletter</a></nav></div></header>
+<header class="site-header reader-header standalone-nav-repair">
+  <div class="wrap header-row">
+    <a class="brand" href="/" aria-label="SK8 Scoop home"><img src="/assets/sk8-scoop-logo.webp" alt="SK8 Scoop — the useful, the local and the mildly nosy"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button><nav class="nav" id="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/whats-on/">What’s On</a><a href="/my-sk8/">My SK8</a><a href="/guides/">Guides</a><a href="/around-sk8/">Explore SK8</a><details class="nav-more"><summary aria-label="More SK8 Scoop pages">More</summary><div class="nav-more-menu"><a href="/start/">Where to start</a><a href="/submit/">Submit</a><a href="/contact/">Contact</a><a href="/advertise.html">Advertise</a></div></details><a class="button nav-join reader-nav-join" href="/join/">Join free</a></nav>
+  </div>
+</header>
+
 <main class="wrap" id="main">
 <section class="hero" aria-labelledby="title">
   <div class="hero-copy">
@@ -197,5 +203,5 @@ byId('clear-empty').addEventListener('click',()=>{byId('filters').reset();byId('
 render();
 byId('tutor-text-list').hidden=true;
 </script>
-</body>
+<script src="/assets/nav-only.js" defer></script></body>
 </html>
