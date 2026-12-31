@@ -3,7 +3,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 
 const BASE_URL = (process.env.HEADER_QA_BASE_URL || 'https://www.sk8scoop.com').replace(/\/$/, '');
 const CHROME = process.env.CHROME || 'google-chrome';
-const widths = [1199, 1200, 1279, 1280, 1359, 1360, 1366, 1440];
+const widths = [390, 820, 821, 1024, 1199, 1200, 1279, 1280, 1359, 1360, 1366, 1440];
+const routes = ['/', '/advertise.html', '/about.html'];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 await mkdir('visual-qa/header-layout', { recursive: true });
@@ -124,15 +125,20 @@ try {
     expiresAt: Date.now() + 365 * 24 * 60 * 60 * 1000
   })); true`);
 
-  for (const width of widths) {
+  for (const path of routes) for (const width of widths) {
     await setViewport(width);
-    await navigate('/advertise.html?header-qa=' + width);
+    await navigate(path + '?header-qa=' + width);
 
     if (!await waitFor("document.querySelector('.reader-nav-join') && document.querySelector('.reader-nav-latest')")) {
       fail(width + 'px: subscriber header actions did not render');
     }
 
-    if (width < 1360) {
+    const editorial = await evaluate("document.body.classList.contains('sk8-approved-editorial') || document.body.classList.contains('sk8-landing-editorial')");
+    const desktop = width >= (editorial ? 821 : 1360);
+    if (!desktop) {
+      if (!await evaluate("getComputedStyle(document.querySelector('.site-header .nav')).display==='none' && !document.querySelector('.site-header .nav').classList.contains('open') && document.querySelector('.site-header .menu-btn').getAttribute('aria-expanded')==='false'")) {
+        fail(path + ' ' + width + 'px: compact menu must start closed');
+      }
       await evaluate("document.querySelector('.menu-btn')?.click(); true");
       if (!await waitFor("document.querySelector('.nav')?.classList.contains('open')")) {
         fail(width + 'px: compact menu did not open');
@@ -149,6 +155,11 @@ try {
       const rect = el => el ? el.getBoundingClientRect().toJSON() : null;
       return {
         width: innerWidth,
+        mastheadJoin: rect(document.querySelector('.edition-header-join')),
+        mastheadJoinHref: document.querySelector('.edition-header-join')?.getAttribute('href') || '',
+        navOpen: nav.classList.contains('open'),
+        menuExpanded: menu.getAttribute('aria-expanded'),
+        visibleRowTops: [...nav.children].filter(el=>getComputedStyle(el).display!=='none'&&el.getBoundingClientRect().width>1).map(el=>Math.round(el.getBoundingClientRect().top)),
         documentWidth: document.documentElement.scrollWidth,
         navDisplay: getComputedStyle(nav).display,
         navDirection: getComputedStyle(nav).flexDirection,
@@ -169,22 +180,27 @@ try {
     if (state.latestCount !== 1) fail(width + 'px: expected exactly one See what’s new CTA');
     if (state.documentWidth > width + 1) fail(width + 'px: page has horizontal overflow (' + state.documentWidth + ' > ' + width + ')');
 
-    for (const [label, box] of [['Join free', state.joinRect], ['See what’s new', state.latestRect]]) {
-      if (!box) fail(width + 'px: missing ' + label + ' bounds');
+    const publicJoin = editorial ? state.mastheadJoin : state.joinRect;
+    if (editorial && state.mastheadJoinHref !== '/join/') fail(path + ' ' + width + 'px: masthead signup must route to /join/');
+    for (const [label, box] of [['Join free', publicJoin], ['See what’s new', state.latestRect]]) {
+      if (!box || box.width < 1 || box.height < 1) fail(width + 'px: missing visible ' + label + ' bounds');
       if (box.left < -1 || box.right > width + 1) {
         fail(width + 'px: ' + label + ' is clipped outside viewport (' + box.left + '..' + box.right + ')');
       }
     }
 
-    if (width >= 1360) {
+    if (desktop) {
       if (state.navDisplay === 'none') fail(width + 'px: desktop navigation is hidden');
       if (state.navDirection === 'column') fail(width + 'px: desktop navigation collapsed vertically');
       if (state.menuDisplay !== 'none') fail(width + 'px: desktop menu button should be hidden');
+      if (editorial && (state.navRect.height > 150 || new Set(state.visibleRowTops).size > 3 || state.navOpen || state.menuExpanded !== 'false')) fail(path + ' ' + width + 'px: editorial desktop nav geometry/state is invalid');
     } else {
-      if (state.navDirection !== 'column') fail(width + 'px: compact navigation should be vertical when opened');
+      if (state.navDirection !== 'column' || !state.navOpen || state.menuExpanded !== 'true') fail(width + 'px: compact navigation should be vertical and expanded when opened');
+      await evaluate("document.querySelector('.menu-btn')?.click(); true");
+      if (!await waitFor("getComputedStyle(document.querySelector('.nav')).display==='none' && document.querySelector('.menu-btn').getAttribute('aria-expanded')==='false'")) fail(path + ' ' + width + 'px: compact menu did not close');
     }
 
-    await screenshot('advertise-' + width + '.png');
+    await screenshot((path === '/' ? 'home' : path.replace(/[^a-z]/g,'')) + '-' + width + '.png');
     console.log('PASS header layout at ' + width + 'px');
   }
 
