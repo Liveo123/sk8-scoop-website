@@ -121,7 +121,18 @@
     `<a class="button${index ? ' secondary' : ''}" href="${href}" data-nue-link data-nue-type="${type}">${label}</a>`
   ).join('');
 
-  const journey = journeys[page];
+  // Editorial refresh opt-in: show one context-specific next action, not a second promotion menu.
+  const compact = document.body.classList.contains('sk8-category-refresh') || document.body.dataset.editorialRefresh === 'true';
+  const compactJourneys = {
+    'whats-on': {title:'Nothing quite right?', text:'Try free and lower-cost ideas that are not tied to a date.', links:[['/free-cheap-guide/','Open Free & Cheap','guide']]},
+    'food-drink': {title:'Find something to do after lunch', text:'Browse checked local event dates.', links:[['/whats-on/','See What’s On','events']]},
+    'kids-family': {title:'More low-cost family ideas', text:'Explore free and inexpensive activities nearby.', links:[['/free-cheap-guide/','Find free & cheap ideas','guide']]},
+    outdoors: {title:'More free days out', text:'Find nearby ideas without an admission charge.', links:[['/free-cheap-guide/','Find free & cheap ideas','guide']]},
+    'local-history': {title:'Bring the history to life', text:'Try the photo challenge and compare old and new views.', links:[['/time-capsule/','Explore Time Capsule','category']]},
+    planning: {title:'Practical local changes', text:'Check roads, parking and travel updates.', links:[['/updates/','See Useful Updates','category']]},
+    updates: {title:'What is being proposed?', text:'See local planning records and current official consultation sources.', links:[['/planning/','See planning & consultations','category']]}
+  };
+  const journey = compact && compactJourneys[page] ? {eyebrow:'Next useful experience',...compactJourneys[page]} : journeys[page];
   if (journey) {
     const html = `<div class="eyebrow">${journey.eyebrow}</div><h2>${journey.title}</h2><p>${journey.text}</p><div class="button-row">${makeLinks(journey.links)}</div>`;
     const existingEyebrow = [...main.querySelectorAll('.reader-panel .eyebrow')]
@@ -166,13 +177,14 @@
   }
 
   const photo = photoPanels[page];
-  if (photo && !main.querySelector('[data-local-photo-panel]')) {
+  if (!compact && photo && !main.querySelector('[data-local-photo-panel]')) {
     const section = document.createElement('section');
     section.className = 'section white nue-local-photo-section';
     section.dataset.localPhotoPanel = 'true';
     section.innerHTML = `<div class="wrap"><figure class="nue-local-photo"><img src="${photo.image}" alt="${photo.alt}" loading="lazy" decoding="async"><figcaption><div class="eyebrow">${photo.eyebrow}</div><h2>${photo.title}</h2><p>${photo.text}</p><small>${photo.credit}</small></figcaption></figure></div>`;
     const next = main.querySelector('[data-nue-generated]');
-    if (next) main.insertBefore(section, next);
+    if (next && next.parentNode === main) main.insertBefore(section, next);
+    else if (next) { let ancestor=next; while(ancestor.parentNode && ancestor.parentNode!==main) ancestor=ancestor.parentNode; if(ancestor.parentNode===main)main.insertBefore(section,ancestor);else main.appendChild(section); }
     else main.appendChild(section);
   }
 })();
