@@ -103,7 +103,13 @@ requireText(v4, '.home-resource-grid', 'resource grid styling');
 requireText(v5, '.home-resource-visual.is-contain img', 'resource artwork breathing room');
 
 // 7. Take-part area avoids duplicating the primary signup CTA.
-requireText(home, 'Useful ways to get involved', 'take-part heading');
+const takePart = home.match(/<section class="section reader-take-part">([\s\S]*?)<\/section>/)?.[1] || '';
+requireText(takePart, '<h2>Tell us what’s happening</h2>', 'approved take-part heading');
+for (const [route,label] of [['submit-event/','Submit an event'],['submit/','Share a local tip'],['contact/','Questions or corrections?']]) {
+  requireText(takePart, `href="${route}"`, `take-part ${label} route`);
+  requireText(takePart, `<h3>${label}</h3>`, `take-part ${label} heading`);
+}
+if ((takePart.match(/<a\b/g)||[]).length !== 3) failures.push('take-part must have exactly three useful contribution actions');
 rejectText(home, '<h3>Join</h3><p>Get the useful local bits', 'duplicate lower-page Join card');
 requireText(v4, '.reader-actions-strip{grid-template-columns:repeat(3', 'three-column take-part layout');
 requireText(v5, '.reader-action{display:grid!important', 'take-part card alignment');

@@ -56,7 +56,14 @@ contains('index.html','data-experiment="homepage-utility-promise-v1"');
 // email acquisition hero, while the weekly flagship remains available.
 contains('index.html','<h1 id="reader-first-heading">Your weekend, sorted.</h1>');
 contains('index.html','<h2>Good local ideas. Every Friday.</h2>');
-contains('index.html','A free Friday email with local events, useful updates');
+const homeSignupSection = read('index.html').match(/<section class="reader-hero reader-hero-photo"[^>]*>([\s\S]*?)<\/section>/)?.[1] || '';
+expect(homeSignupSection.includes('Local events, free ideas and useful news') && homeSignupSection.includes('Free, every Friday.'), 'Newsletter promise must be clear within its own signup section');
+const heroSignupForm = homeSignupSection.match(/<form class="reader-signup"[^>]*>[\s\S]*?<\/form>/)?.[0] || '';
+expect(heroSignupForm.includes('action="https://assets.mailerlite.com/jsonp/2462354/forms/193724501149615325/subscribe"') && heroSignupForm.includes('method="post"') && heroSignupForm.includes('data-signup-form') && heroSignupForm.includes('data-form-position="hero"'), 'Exact protected homepage signup form contract');
+expect(/<input\b[^>]*type="email"[^>]*name="fields\[email\]"[^>]*required[^>]*>/.test(heroSignupForm) && heroSignupForm.includes('type="submit">Get it free</button>'), 'Required email and clear submit action must remain');
+contains('assets/config.js',"/assets/signup-protection.js");
+contains('assets/signup-protection.js','cf-turnstile-response');
+contains('assets/homepage-nue.js','No spam. Unsubscribe any time.');
 contains('index.html','Get it free');
 expect(read('index.html').indexOf('class="section reader-first-discovery"') <
   read('index.html').indexOf('class="reader-hero reader-hero-photo"'),
@@ -84,6 +91,11 @@ expect(embeddedArchiveSrc.reduce((sum, src) => sum + src.length, 0) <= 588886, '
 for (const [,src,credit] of creditedArchivePhotos) {
   expect(credit.includes('(archive photograph)') && credit.includes('Resized for web') && /href="https:\/\/commons\.wikimedia\.org\/wiki\/File:[^"]+"/.test(credit) && /href="https:\/\/creativecommons\.org\/licenses\/by-sa\/(?:2\.0|4\.0)\/"/.test(credit), 'Every inline archive photo needs its archive label, adaptation note, source and licence');
 }
+// The newly approved real venue photo is local and must remain independently credited.
+const exterior = homepagePhotoHtml.match(/<img\b[^>]+src="\/assets\/images\/bramall-hall-2021-gary-bealr\.webp"[^>]+>\s*<figcaption>([^]*?)<\/figcaption>/);
+expect(exterior && exterior[1].includes('Gary Bealr') && exterior[1].includes('November 2021') && exterior[1].includes('(archive photograph)') && exterior[1].includes('Resized for web') && exterior[1].includes('creativecommons.org/licenses/by-sa/4.0/') && exterior[1].includes('commons.wikimedia.org/wiki/File:Bramhall_-_Bramall_Hall_-_20211121111258.jpg'), 'Homepage venue photo must be credited, dated archive photography');
+expect(fs.existsSync(path.join(root,'assets/images/bramall-hall-2021-gary-bealr.webp')), 'Bramall venue photograph missing');
+excludes('whats-on/index.html','id="edition-bramall-photo"');
 contains('52-adventures/index.html','id="a52-legibility-v1"');
 contains('52-adventures/guide/index.html','id="a52-legibility-v1"');
 // SEO hygiene contracts.
