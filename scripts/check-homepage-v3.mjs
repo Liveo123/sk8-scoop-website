@@ -18,8 +18,10 @@ const rejectText = (source, text, label) => {
 
 // Baseline: homepage and current issue remain intact.
 requireText(home, 'data-page="home"', 'homepage identity');
-requireText(home, 'Good local ideas, every Friday', 'newsletter benefit heading');
-requireText(home, '<h1 id="reader-first-heading">Find something to do around SK8</h1>', 'task-first homepage heading');
+requireText(home, '<h2>Good local ideas. Every Friday.</h2>', 'newsletter benefit heading');
+requireText(home, '<h1 id="reader-first-heading">Your weekend, sorted.</h1>', 'task-first homepage heading');
+requireText(home, 'aria-labelledby="reader-first-heading"', 'task-first labelled section');
+requireText(home, 'id="reader-first-search-input"', 'task-first search control');
 const subscriberFigure = key => config.match(new RegExp(`${key}:\\s*"([^"]+)"`))?.[1];
 const count = subscriberFigure('subscriberCount');
 const proof = subscriberFigure('subscriberProof');

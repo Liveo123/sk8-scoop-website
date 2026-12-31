@@ -54,8 +54,8 @@ contains('assets/whats-on.js','event_detail_click');
 contains('index.html','data-experiment="homepage-utility-promise-v1"');
 // Reader-first successor: utility and source-checked events precede the
 // email acquisition hero, while the weekly flagship remains available.
-contains('index.html','Find something to do around SK8');
-contains('index.html','Good local ideas, every Friday');
+contains('index.html','<h1 id="reader-first-heading">Your weekend, sorted.</h1>');
+contains('index.html','<h2>Good local ideas. Every Friday.</h2>');
 contains('index.html','A free Friday email with local events, useful updates');
 contains('index.html','Get it free');
 expect(read('index.html').indexOf('class="section reader-first-discovery"') <
@@ -69,7 +69,20 @@ expect(fs.existsSync(path.join(root,'assets/images/52-adventures-guide-logo.webp
 const adventureLogo = 'https://res.cloudinary.com/gocq00bt/image/upload/f_auto,q_auto,w_900/v1791279264/sk8-scoop/52-adventures/52-adventures-guide-logo-official.png';
 for (const file of ['index.html','guides/index.html','52-adventures/index.html','52-adventures/guide/index.html','52-adventures/success/index.html']) {
   contains(file,adventureLogo);
-  excludes(file,'data:image/webp;base64');
+  if (file === 'index.html') {
+    const adventureImage = Array.from(read(file).matchAll(/<img\b[^>]+>/g), m => m[0]).filter(tag => tag.includes('52 Adventures collage showing local outings'));
+    expect(adventureImage.length === 1 && adventureImage[0].includes('src=\"' + adventureLogo + '\"') && !adventureImage[0].includes('data:image/webp;base64'), 'Homepage 52 Adventures logo must use the exact Cloudinary image, not inline data');
+  } else excludes(file,'data:image/webp;base64');
+}
+// Approved homepage archive photos are a separate editorial use, with provenance
+// and an explicit current payload ceiling; the 52 Adventures logo remains external.
+const homepagePhotoHtml = read('index.html');
+const embeddedArchiveSrc = [...homepagePhotoHtml.matchAll(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g)].map(m => m[0]);
+const creditedArchivePhotos = [...homepagePhotoHtml.matchAll(/<img\b[^>]+src="(data:image\/webp;base64,[A-Za-z0-9+/=]+)"[^>]+>\s*<figcaption>([^]*?)<\/figcaption>/g)];
+expect(embeddedArchiveSrc.length === creditedArchivePhotos.length, 'Every inline homepage WebP must be an immediately credited archive photo');
+expect(embeddedArchiveSrc.reduce((sum, src) => sum + src.length, 0) <= 588886, 'Homepage inline archive image payload exceeds approved 588886-character ceiling');
+for (const [,src,credit] of creditedArchivePhotos) {
+  expect(credit.includes('(archive photograph)') && credit.includes('Resized for web') && /href="https:\/\/commons\.wikimedia\.org\/wiki\/File:[^"]+"/.test(credit) && /href="https:\/\/creativecommons\.org\/licenses\/by-sa\/(?:2\.0|4\.0)\/"/.test(credit), 'Every inline archive photo needs its archive label, adaptation note, source and licence');
 }
 contains('52-adventures/index.html','id="a52-legibility-v1"');
 contains('52-adventures/guide/index.html','id="a52-legibility-v1"');
