@@ -5,6 +5,21 @@
   if(!body.classList.contains('sk8-approved-editorial')&&!body.classList.contains('sk8-landing-editorial'))return;
   const nav=document.querySelector('header #main-nav');
   if(nav){
+    // Editorial header has its own 820px breakpoint. Reset an open mobile menu
+    // on a breakpoint change or restored page; never carry it into a cold view.
+    const narrow=window.matchMedia('(max-width:820px)');
+    const button=document.querySelector('header .menu-btn');
+    const closeMenu=()=>{
+      nav.classList.remove('open');
+      if(button){
+        button.setAttribute('aria-expanded','false');
+        const label=button.querySelector('span:last-child');
+        if(label)label.textContent='Menu';else button.textContent='Menu';
+      }
+    };
+    closeMenu();
+    narrow.addEventListener('change',closeMenu);
+    window.addEventListener('pageshow',e=>{if(e.persisted)closeMenu();});
     const more=nav.querySelector('.nav-more'), path=location.pathname.replace(/\/$/,'')||'/';
     [['Local life','/updates/'],['Noticeboard','/noticeboard/']].forEach(([label,href])=>{
       if(nav.querySelector('a[href="'+href+'"]'))return;
