@@ -35,21 +35,28 @@ jobs:
         run: |
           set -euo pipefail
           base="https://www.sk8scoop.com"
+          # Require current, nonempty verified data including a core SK8 event.
+          node scripts/check-events-data.mjs
           for attempt in $(seq 1 35); do
-            page="$(curl -fsSL --max-time 20 "${base}/whats-on/?qa_release=${GITHUB_SHA}" || true)"
-            data="$(curl -fsSL --max-time 20 "${base}/data/events.json?qa_release=${GITHUB_SHA}" || true)"
-            calendar="$(curl -fsSL --max-time 20 "${base}/assets/whats-on-calendar.js?qa_release=${GITHUB_SHA}" || true)"
+            # File-based greps avoid pipefail/SIGPIPE on large editorial HTML.
+            rm -f /tmp/sk8-live-calendar.html /tmp/sk8-live-calendar.js
+            curl -fsSL --max-time 20 "${base}/whats-on/?qa_release=${GITHUB_SHA}" -o /tmp/sk8-live-calendar.html || true
+            # Keep raw bytes (including the final newline) for exact parity.
+            rm -f /tmp/sk8-live-events.json
+            curl -fsSL --max-time 20 "${base}/data/events.json?qa_release=${GITHUB_SHA}" -o /tmp/sk8-live-events.json || true
+            curl -fsSL --max-time 20 "${base}/assets/whats-on-calendar.js?qa_release=${GITHUB_SHA}" -o /tmp/sk8-live-calendar.js || true
             # Compare every live event field with the exact GitHub main revision, not just a marker.
             # A stale Cloudflare build or cached event JSON must fail production parity.
-            printf '%s' "$data" > /tmp/sk8-live-events.json
-            if printf '%s' "$page" | grep -Fq 'data-calendar-controls' &&
-              printf '%s' "$page" | grep -Fq 'data-calendar-month-grid' &&
-              printf '%s' "$page" | grep -Fq 'data-event-area="Gatley"' &&
-              printf '%s' "$calendar" | grep -Fq 'sk8:events-loaded' &&
-              printf '%s' "$data" | grep -Fq 'gatley-deckchair-care-welcome-cafe-2026-autumn' &&
-              ! printf '%s' "$data" | grep -Eqi 'cheadlemasjid[.]org|Cheadle Masjid' &&
+            if grep -Fq 'data-calendar-controls' /tmp/sk8-live-calendar.html &&
+              grep -Fq 'data-calendar-month-grid' /tmp/sk8-live-calendar.html &&
+              grep -Fq 'data-event-area="Gatley"' /tmp/sk8-live-calendar.html &&
+              grep -Fq 'sk8:events-loaded' /tmp/sk8-live-calendar.js &&
+              test -s /tmp/sk8-live-events.json &&
+              ! grep -Eqi 'cheadlemasjid[.]org|Cheadle Masjid' /tmp/sk8-live-events.json &&
+              cmp -s data/events.json /tmp/sk8-live-events.json &&
               node -e 'const fs=require("node:fs");const expected=JSON.parse(fs.readFileSync("data/events.json","utf8"));const actual=JSON.parse(fs.readFileSync("/tmp/sk8-live-events.json","utf8"));if(JSON.stringify(expected)!==JSON.stringify(actual)){console.error("Production events.json does not match checked-out main commit");process.exit(1)}'; then
-              echo "PASS: live calendar controls, Gatley listing, exclusion safeguards and EXACT events.json parity with GitHub main"
+              sha256sum data/events.json /tmp/sk8-live-events.json
+              echo "PASS: live calendar controls, current verified event dataset, exclusion safeguards and exact byte + JSON parity with GitHub main"
               exit 0
             fi
             echo "Waiting for published calendar: attempt $attempt/35"
