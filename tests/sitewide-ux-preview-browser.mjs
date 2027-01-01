@@ -405,12 +405,30 @@ try {
     equalConsent:!!document.querySelector('.privacy-choices [data-consent-all]') && !!document.querySelector('.privacy-choices [data-consent-none]'),
     futureClosed:!!document.querySelector('.sitewide-developing:not([open])'),
     available:document.querySelectorAll('.guide-grid > article.guide-card').length,
+    currentIds:[...document.querySelectorAll('.guide-grid > article.guide-card')].map(el=>el.id),
+    futureIds:[...document.querySelectorAll('.sitewide-developing .guide-card')].map(el=>el.id),
+    futureHidden:[...document.querySelectorAll('.sitewide-developing .guide-card')].every(el=>!el.checkVisibility({contentVisibilityAuto:true,checkOpacity:true,checkVisibilityCSS:true})),
+    launched:!!document.querySelector('.secrets-guide-card'),
+    secretsVisible:!!document.querySelector('.guide-grid > #secrets .guide-status')?.getClientRects().length,
+    secretsStatus:document.querySelector('.guide-grid > #secrets')?.innerText||'',
+    samplerLinks:[...document.querySelectorAll('.guide-grid > #secrets .secrets-promo-button')].map(a=>({href:a.href,visible:!!a.getClientRects().length})),
     status:document.querySelector('main')?.textContent.includes('Updated 17 October 2026'),
     countRemoved:!document.querySelector('main')?.textContent.includes('40 activities ·')
   }))()`);
-  check('Guides prioritises four usable resources before optional future items',
-    guide.subscriberHelp && guide.futureClosed && guide.available===4 &&
+  const currentGuideIds=guide.launched?['secrets','free-cheap','52-adventures','halloween','summer']:['free-cheap','52-adventures','halloween','summer'];
+  const futureGuideIds=guide.launched?['getting-around']:['secrets','getting-around'];
+  check('Guides prioritises the exact available shelf before optional future items',
+    guide.subscriberHelp && guide.futureClosed && guide.futureHidden && guide.available===currentGuideIds.length &&
+    JSON.stringify(guide.currentIds)===JSON.stringify(currentGuideIds) &&
+    JSON.stringify(guide.futureIds)===JSON.stringify(futureGuideIds) &&
     guide.status && guide.countRemoved,JSON.stringify(guide));
+  if(guide.launched){
+    const canonical='https://secrets-of-sk8.sk8scoop-3277.chatgpt.site/?utm_source=sk8scoop&utm_medium=owned&utm_campaign=secrets_sk8_launch_2027&utm_content=website_guides_card';
+    check('Launched Secrets is a visibly available sampler with one exact CTA',
+      guide.secretsVisible && guide.secretsStatus.includes('Read four free') && guide.secretsStatus.includes('20 illustrated stories') &&
+      !/Coming soon|In development|50 Secrets/i.test(guide.secretsStatus) &&
+      guide.samplerLinks.length===1 && guide.samplerLinks[0].visible && guide.samplerLinks[0].href===canonical,JSON.stringify(guide));
+  }
   check('Guide finder links to live family ideas rather than unfinished content',
     guide.guideTitle==='Find a useful local guide.' && guide.familyRoute);
   if (guide.consentHeight) {
@@ -420,7 +438,7 @@ try {
   }
   await evaluate("document.querySelector('.sitewide-developing summary').click(); true");
   check('Planned guides can still be found without false live promises',
-    await evaluate("document.querySelector('.sitewide-developing').open && document.querySelectorAll('.sitewide-developing .guide-card').length===2"));
+    await evaluate("document.querySelector('.sitewide-developing').open && document.querySelectorAll('.sitewide-developing .guide-card').length==="+futureGuideIds.length+" && [...document.querySelectorAll('.sitewide-developing .guide-card')].every(el=>el.checkVisibility({contentVisibilityAuto:true,checkOpacity:true,checkVisibilityCSS:true}))"));
 
   await navigate('/search/?q=Gatley');
   await waitFor("document.querySelector('[data-search-status]') && !document.querySelector('[data-search-status]').textContent.includes('Loading')",

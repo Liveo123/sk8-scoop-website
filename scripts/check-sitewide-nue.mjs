@@ -95,8 +95,30 @@ assert.ok(!files.guide.includes('Evergreen guide · Updated 30 September 2026'),
   'Stale guide update date must not return');
 assert.ok(!files.guide.includes('Forty family activities around SK8'),
   'Guide count unverified across versions');
-assert.ok(files.guide.indexOf('id="halloween"') < files.guide.indexOf('id="secrets"'),
-  'Available seasonal guides appear before future concepts');
+// Distinct prelaunch and launched guide shelves: don't mistake a published sampler for a future concept.
+const guideShelf=files.guide.slice(files.guide.indexOf('<div class="guide-grid">'));
+const developmentStart=guideShelf.indexOf('<details class="sitewide-developing"');
+assert.ok(developmentStart>0,'Future disclosure remains separate');
+const currentCards=guideShelf.slice(0,developmentStart);
+const futureCards=guideShelf.slice(developmentStart,guideShelf.indexOf('</details>',developmentStart));
+const cardIds=section=>[...section.matchAll(/<article class="guide-card[^"]*" id="([^"]+)"/g)].map(x=>x[1]);
+const launched=files.guide.includes('secrets-guide-card');
+if(launched){
+  assert.deepEqual(cardIds(currentCards),['secrets','free-cheap','52-adventures','halloween','summer'],'Five exact available/archived cards in approved order');
+  assert.deepEqual(cardIds(futureCards),['getting-around'],'Only Getting Around remains future');
+  const secrets=currentCards.match(/<article class="guide-card secrets-guide-card" id="secrets">[\s\S]*?<\/article>/)?.[0]||'';
+  assert.ok(secrets.includes('Read four free') && secrets.includes('20 illustrated stories') && !/Coming soon|In development|50 Secrets/i.test(secrets),'Secrets active four-story sampler and exact book length');
+  const hrefs=[...secrets.matchAll(/<a class="secrets-promo-button" href="([^"]+)"/g)].map(x=>x[1].replaceAll('&amp;','&'));
+  assert.equal(hrefs.length,1,'Exactly one guide sampler CTA');
+  const u=new URL(hrefs[0]);
+  assert.equal(u.origin+u.pathname,'https://secrets-of-sk8.sk8scoop-3277.chatgpt.site/','Canonical anonymous sampler only');
+  assert.deepEqual([...u.searchParams.entries()],[['utm_source','sk8scoop'],['utm_medium','owned'],['utm_campaign','secrets_sk8_launch_2027'],['utm_content','website_guides_card']],'Exact permitted acquisition tags, no bearer');
+  assert.ok(!guideShelf.includes('50 Secrets of SK8'),'Retired future label cannot leak');
+}else{
+  assert.deepEqual(cardIds(currentCards),['free-cheap','52-adventures','halloween','summer'],'Prelaunch four exact guide cards');
+  assert.deepEqual(cardIds(futureCards),['secrets','getting-around'],'Prelaunch two exact future concepts');
+  assert.ok(files.guide.indexOf('id="halloween"') < files.guide.indexOf('id="secrets"'),'Available seasonal guides appear before future concepts');
+}
 assert.ok(files.guide.indexOf('id="52-adventures"') < files.guide.indexOf('class="sitewide-developing"'),
   'Available flagship guides come first');
 assert.ok(files.guide.includes('data-subscriber-guide="/52-adventures/guide/"'),
