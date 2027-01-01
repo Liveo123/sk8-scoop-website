@@ -248,10 +248,14 @@ try {
         ids:cards.map(c=>c.dataset.noticeId),track:cards.map(c=>c.querySelector('a').dataset.linkLocation),
         labels:cards.every(c=>c.querySelector('.notice-meta')&&c.querySelector('.example-label')),
         pricing:offer.textContent.includes('£3')&&offer.textContent.includes('£10'),
-        submitCount:main.querySelectorAll('a[data-track-event="noticeboard_submit_click"]').length};
+        submitLinks:[...main.querySelectorAll('a[data-track-event="noticeboard_submit_click"]')].map(a=>({url:a.href,location:a.dataset.linkLocation,label:a.textContent.trim()})),
+        paidLink:[...main.querySelectorAll('a[href="https://tally.so/r/VpVXMM"]')].map(a=>({location:a.dataset.linkLocation,label:a.textContent.trim(),rect:a.getBoundingClientRect().height}))};
     })()`);
     check('Noticeboard '+width+'px: nine distinct notices, prices, tracking and two submission links preserved',
-      board.ids.length===9&&new Set(board.ids).size===9&&new Set(board.track).size===9&&board.labels&&board.pricing&&board.submitCount===2,JSON.stringify(board.ids));
+      board.ids.length===9&&new Set(board.ids).size===9&&new Set(board.track).size===9&&board.labels&&board.pricing&&
+      board.submitLinks.filter(x=>x.url.startsWith('https://tally.so/r/J1dLD7?')).length===2&&
+      board.submitLinks.length===3&&board.paidLink.length===1&&board.paidLink[0].location==='noticeboard-paid-request'&&
+      board.paidLink[0].label==='Request or repeat a paid Pinboard notice'&&board.paidLink[0].rect>=44,JSON.stringify(board.ids));
     check('Noticeboard '+width+'px: compact newsletter-style heading, notices first, no overflow',
       board.heading==='The SK8 Pinboard'&&board.heroHeight<=180&&board.firstTop<height&&board.offerTop>board.firstTop&&board.scroll<=board.client+2,
       JSON.stringify(board));
