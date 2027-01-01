@@ -134,7 +134,8 @@ try {
     }
 
     const editorial = await evaluate("document.body.classList.contains('sk8-approved-editorial') || document.body.classList.contains('sk8-landing-editorial')");
-    const desktop = width >= (editorial ? 821 : 1360);
+    const unified = await evaluate("document.body.classList.contains('sk8-unified-ux')");
+    const desktop = unified ? width > 1020 : width >= (editorial ? 821 : 1360);
     if (!desktop) {
       if (!await evaluate("getComputedStyle(document.querySelector('.site-header .nav')).display==='none' && !document.querySelector('.site-header .nav').classList.contains('open') && document.querySelector('.site-header .menu-btn').getAttribute('aria-expanded')==='false'")) {
         fail(path + ' ' + width + 'px: compact menu must start closed');
@@ -177,12 +178,12 @@ try {
 
     if (state.plainJoinCount !== 0) fail(width + 'px: duplicate plain Join link is visible in nav source');
     if (state.joinCount !== 1) fail(width + 'px: expected exactly one Join free CTA');
-    if (state.latestCount !== 1) fail(width + 'px: expected exactly one See what’s new CTA');
+    if (state.latestCount !== 1) fail(width + 'px: expected exactly one direct latest issue CTA');
     if (state.documentWidth > width + 1) fail(width + 'px: page has horizontal overflow (' + state.documentWidth + ' > ' + width + ')');
 
-    const publicJoin = editorial ? state.mastheadJoin : state.joinRect;
-    if (editorial && state.mastheadJoinHref !== '/join/') fail(path + ' ' + width + 'px: masthead signup must route to /join/');
-    for (const [label, box] of [['Join free', publicJoin], ['See what’s new', state.latestRect]]) {
+    const publicJoin = editorial || unified ? state.mastheadJoin : state.joinRect;
+    if ((editorial || unified) && state.mastheadJoinHref !== '/join/') fail(path + ' ' + width + 'px: masthead signup must route to /join/');
+    for (const [label, box] of [['Join free', publicJoin], ['Latest issue', state.latestRect]]) {
       if (!box || box.width < 1 || box.height < 1) fail(width + 'px: missing visible ' + label + ' bounds');
       if (box.left < -1 || box.right > width + 1) {
         fail(width + 'px: ' + label + ' is clipped outside viewport (' + box.left + '..' + box.right + ')');
@@ -193,7 +194,7 @@ try {
       if (state.navDisplay === 'none') fail(width + 'px: desktop navigation is hidden');
       if (state.navDirection === 'column') fail(width + 'px: desktop navigation collapsed vertically');
       if (state.menuDisplay !== 'none') fail(width + 'px: desktop menu button should be hidden');
-      if (editorial && (state.navRect.height > 150 || new Set(state.visibleRowTops).size > 3 || state.navOpen || state.menuExpanded !== 'false')) fail(path + ' ' + width + 'px: editorial desktop nav geometry/state is invalid');
+      if ((editorial || unified) && (state.navRect.height > 150 || new Set(state.visibleRowTops).size > 3 || state.navOpen || state.menuExpanded !== 'false')) fail(path + ' ' + width + 'px: editorial desktop nav geometry/state is invalid');
     } else {
       if (state.navDirection !== 'column' || !state.navOpen || state.menuExpanded !== 'true') fail(width + 'px: compact navigation should be vertical and expanded when opened');
       await evaluate("document.querySelector('.menu-btn')?.click(); true");

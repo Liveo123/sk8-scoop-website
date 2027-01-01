@@ -116,8 +116,11 @@
     item.append(date, body);
     return item;
   };
-  fetch('/data/events.json', { cache: 'no-cache' })
+  const controller=new AbortController();
+  const deadline=setTimeout(()=>controller.abort(),8000);
+  fetch('/data/events.json', { cache: 'no-cache', signal:controller.signal })
     .then(response => {
+      clearTimeout(deadline);
       if (!response.ok) throw new Error('Event feed not available');
       return response.json();
     })
@@ -147,10 +150,10 @@
         list.replaceChildren(grid);
         if (status) status.textContent = 'Showing ' + picks.length +
           ' checked upcoming ' + (picks.length === 1 ? 'listing' : 'listings') +
-          '. Times, costs and availability can change.';
+          '. Check final details with organisers.';
       };
       renderPicks();
       if (typeof mobile.addEventListener === 'function') mobile.addEventListener('change', renderPicks);
     })
-    .catch(() => fallback('We cannot load the checked events list at the moment.'));
+    .catch(() => {clearTimeout(deadline);fallback('The latest event highlights could not load.');});
 })();

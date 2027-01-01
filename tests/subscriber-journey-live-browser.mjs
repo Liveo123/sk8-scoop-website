@@ -134,11 +134,11 @@ try {
     "expiresAt:Date.now()+30*86400000})); true"
   );
   await navigate('/my-sk8/?subscriber-test=recognised');
-  check('Recognised reader gets See what’s new', await evalJS(
-    "document.querySelector('.reader-nav-latest')?.textContent.trim()==='See what’s new'"
+  check('Recognised reader gets direct latest issue shortcut', await evalJS(
+    "document.querySelector('.reader-nav-latest')?.textContent.trim()==='Latest issue' && new URL(document.querySelector('.reader-nav-latest').href).pathname==='/latest'"
   ));
-  check('Join free is retained beside latest link', await evalJS(
-    "document.querySelector('.reader-nav-join')?.textContent.trim()==='Join free'"
+  check('Join free is retained and public masthead points directly to Join', await evalJS(
+    "document.querySelector('.reader-nav-join')?.textContent.trim()==='Join free' && document.querySelector('.edition-header-join')?.getAttribute('href')==='/join/'"
   ));
   const recognised = await accessStatus();
   check('Local recognition alone does not become server authentication',
