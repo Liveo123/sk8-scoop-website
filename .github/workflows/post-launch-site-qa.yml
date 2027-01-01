@@ -331,10 +331,22 @@ jobs:
 
           # Compare the live HTML with the issue checked out at this exact commit.
           # A successful HTTP 200 on an older Cloudflare version is not a release.
-          current_issue="$(node -e 'const fs=require("fs"); const s=fs.readFileSync("assets/config.js","utf8"); const m=s.match(/currentIssue:\s*\{\s*number:\s*(\d+)/); if(!m)process.exit(2); process.stdout.write(m[1]);')"
-          check_page 'https://www.sk8scoop.com/' "data-current-issue-number>${current_issue}</strong>"
-          check_page "https://www.sk8scoop.com/issues/issue-${current_issue}/" "SK8 Scoop Issue ${current_issue}"
-          check_page 'https://www.sk8scoop.com/assets/config.js' "number: ${current_issue},"
+          current_issue="$(node -e 'const fs=require("fs"); const s=fs.readFileSync("assets/config.js","utf8"); const m=s.match(/currentIssue:\s*\{\s*number:\s*(\d+|null)/); if(!m)process.exit(2); process.stdout.write(m[1]);')"
+          if [ "$current_issue" = "null" ]; then
+            edition_key="$(node -p 'require("./data/newsletter-edition-receipt.json").latest_key')"
+            edition_route="$(node -p 'const r=require("./data/newsletter-edition-receipt.json"); r.records.find(x=>x.key===r.latest_key).route')"
+            edition_headline="$(node -p 'const r=require("./data/newsletter-edition-receipt.json"); r.records.find(x=>x.key===r.latest_key).headline')"
+            edition_badge="$(node -e 'const s=require("fs").readFileSync("assets/config.js","utf8"); const m=s.match(/badge:\s*"([^"]+)"/); if(!m)process.exit(2); process.stdout.write(m[1]);')"
+            check_page 'https://www.sk8scoop.com/' "data-current-issue-number>${edition_badge}</strong>"
+            check_page 'https://www.sk8scoop.com/latest/' "$edition_route"
+            check_page 'https://www.sk8scoop.com/archive.html' "data-issue=\"${edition_key}\""
+            check_page "https://www.sk8scoop.com${edition_route}" "$edition_headline"
+            check_page 'https://www.sk8scoop.com/assets/config.js' "key: \"${edition_key}\""
+          else
+            check_page 'https://www.sk8scoop.com/' "data-current-issue-number>${current_issue}</strong>"
+            check_page "https://www.sk8scoop.com/issues/issue-${current_issue}/" "SK8 Scoop Issue ${current_issue}"
+            check_page 'https://www.sk8scoop.com/assets/config.js' "number: ${current_issue},"
+          fi
           check_page 'https://www.sk8scoop.com/whats-on/' 'data-event-area="Cheadle"'
           check_page 'https://www.sk8scoop.com/guides/' 'data-page="guides"'
           check_page 'https://www.sk8scoop.com/guides/' 'Halloween &amp; Half-Term Family Guide 2026'

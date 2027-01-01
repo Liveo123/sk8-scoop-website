@@ -159,7 +159,10 @@ try {
       const title=document.querySelector('h1');
       const search=document.querySelector('#reader-first-search-input');
       const a=finder.getBoundingClientRect(),b=hero.getBoundingClientRect(),s=search.getBoundingClientRect();
+      const approvedEditorial=document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='home';
+      const join=document.querySelector('.edition-header-join'),j=join?.getBoundingClientRect();
       return {
+        approvedEditorial, mastheadJoin:join?.getAttribute('href'), mastheadJoinTop:j?.top, mastheadJoinBottom:j?.bottom,mastheadJoinHeight:j?.height,mastheadJoinWidth:j?.width,
         width:innerWidth, viewport:innerHeight, contentWidth:document.documentElement.scrollWidth,
         clientWidth:document.documentElement.clientWidth,
         finderTop:a.top,finderBottom:a.bottom,heroTop:b.top,heroHeight:b.height,
@@ -170,6 +173,7 @@ try {
         fallback:!!document.querySelector('.reader-first-fallback'),
         doubleSearch:document.querySelectorAll('#reader-first-search-input').length,
         primaryLinks:[...document.querySelectorAll('.reader-first-event h3 a')].map(x=>x.getAttribute('href')),
+        primaryDates:[...document.querySelectorAll('.reader-first-event time')].map(x=>x.getAttribute('datetime')),
         newsletterPresent:!!document.querySelector('.reader-hero form.reader-signup'),
         consentHeight:document.querySelector('.privacy-choices:not([hidden])')?.getBoundingClientRect().height || 0,
         consentRejectPresent:!!document.querySelector('.privacy-choices [data-consent-none]'),
@@ -180,30 +184,42 @@ try {
       v.finderTop >= -3 && v.finderTop < height*.35 && v.finderBottom<=v.heroTop+3,
       JSON.stringify({finderTop:v.finderTop,heroTop:v.heroTop,screen:height}));
     check(width + 'px: helpful H1 and search precede signup',
-      v.h1InsideFinder && v.h1Count===1 && v.searchHeight>=44 && v.searchTop<height,
+      v.h1InsideFinder && v.h1Count===1 && v.searchHeight>=44 && v.searchTop<height &&
+      (v.approvedEditorial?v.topTitle==='Your weekend, sorted.':v.topTitle==='Find something to do around SK8'),
       JSON.stringify({h1:v.topTitle,searchTop:v.searchTop}));
     check(width + 'px: no horizontal overflow',
       v.contentWidth <= v.clientWidth + 2,
       JSON.stringify({scrollWidth:v.contentWidth,clientWidth:v.clientWidth}));
-    check(width + 'px: newsletter is a compact second-stage invitation',
-      v.newsletterPresent && v.heroHeight>100 && v.heroHeight<(mobile ? 560 : 420),
-      'height='+v.heroHeight);
+    check(width + 'px: compact complete newsletter invitation',
+      v.newsletterPresent && v.heroHeight>100 && v.heroHeight<(mobile?560:v.approvedEditorial?height/2:420),
+      'height='+v.heroHeight+', inline distance='+v.heroTop);
+    if(v.approvedEditorial){
+      check(width+'px: direct newsletter link is in the first screen, ahead of the inline form',
+        v.mastheadJoin==='/join/' && v.mastheadJoinTop>=0 && v.mastheadJoinBottom<=height && v.mastheadJoinHeight>=24 && v.mastheadJoinWidth>=44 && v.mastheadJoinTop<v.finderTop,
+        'masthead y='+v.mastheadJoinTop+', target height='+v.mastheadJoinHeight+', inline form y='+v.heroTop);
+      await evaluate("document.querySelector('.edition-header-join').click(); true");
+      await waitFor("location.pathname.replace(/\\/$/,'')==='/join'",'one-click newsletter page');
+      check(width+'px: masthead CTA opens the real signup page without inline-form dependency',await evaluate("Boolean(document.querySelector('main form[data-signup-form] input[type=email]'))"));
+      await navigate('/?reader-first-return='+width);
+    }
     check(width + 'px: checked feed has working direct event links or explicit fallback',
       (v.cards>0 && v.primaryLinks.length===v.cards && v.primaryLinks.every(x=>/^\/whats-on\/(?:\?event=[^&?#]+|events\/[a-z0-9-]+\/)$/.test(x))) ||
       (v.cards===0 && v.fallback), 'cards='+v.cards);
-    const expected = expectedCount(eligibleLive.length,width);
-    check(width + 'px: appropriate number of immediately useful highlights from current verified inventory',
-      v.cards===expected && v.fallback===(expected===0),
-      'eligible '+eligibleLive.length+', expected '+expected+', found '+v.cards);
-    check(width + 'px: rendered highlight links belong to verified inventory',
-      v.primaryLinks.every(href=>eligibleLive.some(item=>item.href===href)),
-      'rendered '+v.primaryLinks.length);
+    const expected=expectedCount(eligibleLive.length,width);
+    check(width + 'px: exact capped count from verified source inventory',
+      v.cards===expected && v.fallback===(expected===0), 'eligible '+eligibleLive.length+', expected '+expected+', found '+v.cards);
+    check(width + 'px: every visible card belongs to independently checked source',
+      v.primaryLinks.length===v.cards && v.primaryDates.length===v.cards &&
+      v.primaryLinks.every((href,i)=>eligibleLive.some(item=>item.href===href&&item.session===v.primaryDates[i])) &&
+      new Set(v.primaryLinks).size===v.cards, 'checked '+v.cards+' destinations');
     if(width===390 && v.consentHeight) {
       check('Mobile consent does not cover most of the first screen',
         v.consentHeight<300 && v.consentRejectPresent && v.consentAllowPresent,
         'height='+v.consentHeight);
-      check('Newsletter is not buried below four full mobile cards',
-        v.heroTop<1700, 'heroTop='+v.heroTop);
+      if(v.approvedEditorial){
+        // Owner approved later inline form; retain measurable first-screen direct path.
+        check('Mobile newsletter is available before all editorial cards',v.mastheadJoinTop<height && v.mastheadJoin==='/join/','masthead y='+v.mastheadJoinTop+', inline y='+v.heroTop);
+      }else check('Newsletter is not buried below four full mobile cards',v.heroTop<1700,'heroTop='+v.heroTop);
     }
     await screenshot('homepage-' + width + '.png');
     if(width===390 || width===1366) await fullScreenshot('homepage-full-' + width + '.png');
@@ -254,12 +270,23 @@ try {
     const frame=card?.querySelector('.dicm-visual');
     const art=frame?.querySelector('.dicm-art');
     const visual=getComputedStyle(document.querySelector('.reader-hero-photo'),'::before');
+    const approvedEditorial=document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='home';
+    const heroFigure=document.querySelector('.reader-first-discovery figure.edition-photo');
+    const heroPhoto=heroFigure?.querySelector('img');
+    const thirdFigure=card?.querySelector('figure.edition-story-photo');
+    const thirdPhoto=thirdFigure?.querySelector('img');
     return {
+      approvedEditorial,
+      heroArchivePhoto:!!(heroPhoto?.naturalWidth && heroFigure?.querySelector('figcaption a[href*="creativecommons.org"]') && heroFigure?.querySelector('figcaption a[href*="wikimedia.org"]')),
+      thirdArchivePhoto:!!(thirdPhoto?.naturalWidth && thirdFigure?.querySelector('figcaption a[href*="creativecommons.org"]') && thirdFigure?.querySelector('figcaption a[href*="wikimedia.org"]')),
+      thirdArchiveFit:thirdPhoto&&getComputedStyle(thirdPhoto).objectFit,
+      thirdPhotoWidth:thirdPhoto?.getBoundingClientRect().width,
+      thirdFigureWidth:thirdFigure?.getBoundingClientRect().width,
       categoryNames:[...document.querySelectorAll('[data-explore-grid] .reader-explore-copy strong')]
         .map(x=>x.textContent.trim()),
       headline:document.querySelector('.reader-hero h2')?.textContent.trim(),
       newsletterButton:document.querySelector('.reader-signup button')?.textContent.trim(),
-      usefulLine:document.querySelector('.home-newsletter-usefulness')?.textContent.trim(),
+      usefulLine:document.querySelector(approvedEditorial?'.reader-hero-lead':'.home-newsletter-usefulness')?.textContent.trim(),
       featuredHref:document.querySelector('.reader-worth .reader-story:nth-child(2) .reader-link')?.getAttribute('href'),
       imageGrade:visual.filter,illustrationSource:visual.backgroundImage,
       thirdArtWidth:art?.getBoundingClientRect().width,
@@ -272,18 +299,25 @@ try {
     homeState.categoryNames.join('|')==='Kids & Family|Outdoors|Food & Drink|Useful Updates|Local History|Planning & Development',
     JSON.stringify(homeState.categoryNames));
   check('Newsletter has a distinct concrete weekly offer',
-    homeState.headline==='Good local ideas, every Friday' &&
+    (homeState.approvedEditorial?homeState.headline==='Good local ideas. Every Friday.':homeState.headline==='Good local ideas, every Friday') &&
     homeState.newsletterButton==='Get it free' &&
-    homeState.usefulLine.includes('Free things to do'));
-  check('Dynamic featured story directs readers to the current weekend finder',
+    (homeState.approvedEditorial?['Local events','free ideas','Cheadle','Gatley','Free, every Friday.'].every(x=>homeState.usefulLine?.includes(x)):homeState.usefulLine?.includes('Free things to do')));
+  check('Dynamic featured story routes into the current weekend finder',
     homeState.featuredHref==='/whats-on/?filter=weekend');
-  check('Hero uses the current source artwork with non-destructive vivid contrast',
-    homeState.imageGrade.includes('saturate(1.2)') &&
-    homeState.illustrationSource.includes('sk8-miniature-hero-hires-v3.png'));
-  check('Editorial art fills its intended media frame without generic SVG fallback',
-    homeState.thirdArtFit==='cover' &&
-    homeState.thirdArtWidth >= homeState.thirdFrameWidth-2 &&
-    homeState.articleSvgCount===0);
+  if(homeState.approvedEditorial){
+    check('Approved hero is an actual loaded archive photograph with source and licence',homeState.heroArchivePhoto);
+    check('Approved editorial photo fills its intended media frame with source and licence; no generic SVG',
+      homeState.thirdArchivePhoto && homeState.thirdArchiveFit==='cover' &&
+      homeState.thirdPhotoWidth>=homeState.thirdFigureWidth-2 && homeState.articleSvgCount===0);
+  }else{
+    check('Hero uses the current source artwork with non-destructive vivid contrast',
+      homeState.imageGrade.includes('saturate(1.2)') &&
+      homeState.illustrationSource.includes('sk8-miniature-hero-hires-v3.png'));
+    check('Editorial art fills its intended media frame without generic SVG fallback',
+      homeState.thirdArtFit==='cover' &&
+      homeState.thirdArtWidth>=homeState.thirdFrameWidth-2 &&
+      homeState.articleSvgCount===0);
+  }
   await evaluate("localStorage.setItem('sk8_subscriber_recognition_v1',JSON.stringify({version:1,recognised:true,savedAt:new Date().toISOString(),expiresAt:Date.now()+86400000}));true");
   await navigate('/?reader-full-preview=recognised');
   check('Recognised readers open useful guide content directly',

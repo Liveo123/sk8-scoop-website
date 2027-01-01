@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SK8 Scoop//Local events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:SK8 Scoop local events
+X-WR-TIMEZONE:Europe/London
+BEGIN:VEVENT
+UID:mileshyclub-cheadle-c25k-first-session-2027-01-06@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270106T183000Z
+SUMMARY:Cheadle Couch to 5K: first session
+LOCATION:Outside Life Leisure Cheadle\, Shiers Drive\, SK8 1JR
+DESCRIPTION:The organiser confirms the 6 January restart and 18:30 start. N
+ ine-week programme\; complete medical form first. Usual session duration 6
+ 0–75 minutes.  Price: £2 per session. Source: https://www.mileshyclub.c
+ om/couch-to-5k
+URL:https://www.mileshyclub.com/couch-to-5k
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:spunch-gatley-2027-01-09@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270109T103000Z
+SUMMARY:SPUNCH Gatley
+LOCATION:Coffeefix\, 80 Church Road\, SK8 4NQ
+DESCRIPTION:Navigation challenge with 60\, 90 or 120-minute course choices.
+  Accompanied under-18s free with paying guardian aged 21+. Start window 10
+ :30–12:30\; last 120-minute start 11:30. Calendar marks earliest start\,
+  not finish. Price: £10 until 4 Jan\; £12 until 8 Jan\; £15 on the day.
+  Source: https://www.sientries.co.uk/event/spunch-gatley-2027?elid=Y
+URL:https://www.sientries.co.uk/event/spunch-gatley-2027?elid=Y
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

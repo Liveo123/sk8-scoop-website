@@ -35,22 +35,23 @@ const checkPaleDateContrast=async viewportName=>{
  const result=await evaluate(`(() => {
    const host=document.querySelector('.reader-first-discovery');
    if(!host)return {found:false};
+   const approved=document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='home';
    const probe=document.createElement('time');
-   probe.className='reader-first-date';
-   probe.textContent='Sat 24 Oct';
-   probe.style.position='absolute';
-   probe.style.left='-10000px';
-   host.append(probe);
-   const style=getComputedStyle(probe);
-   const colour=style.color, background=style.backgroundColor;
-   const actual=[...document.querySelectorAll('.reader-first-event .reader-first-date')]
-     .every(x=>getComputedStyle(x).color===colour&&getComputedStyle(x).backgroundColor===background);
-   probe.remove();
-   return {found:true,colour,background,actual};
+   probe.className='reader-first-date';probe.textContent='Sat 24 Oct';
+   probe.style.position='absolute';probe.style.left='-10000px';host.append(probe);
+   const style=getComputedStyle(probe),colour=style.color,background=style.backgroundColor;
+   const dates=[...document.querySelectorAll('.reader-first-event .reader-first-date')];
+   const actual=dates.every(x=>getComputedStyle(x).color===colour&&getComputedStyle(x).backgroundColor===background);
+   const parse=c=>c.match(/[0-9.]+/g)?.map(Number);
+   const bg=x=>{for(let n=x;n;n=n.parentElement){const c=parse(getComputedStyle(n).backgroundColor);if(c?.length===3||c?.length===4&&c[3]===1)return c}return [255,255,255]};
+   const L=c=>c.slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+   const contrast=x=>{const a=L(parse(getComputedStyle(x).color)),b=L(bg(x));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+   const ratios=[probe,...dates,...dates.flatMap(d=>[...d.querySelectorAll('span,strong')])].map(contrast);
+   probe.remove();return {found:true,approved,colour,background,actual,minContrast:Math.min(...ratios)};
  })()`);
- check(result?.found&&result.colour==='rgb(16, 72, 80)'&&
-   result.background==='rgb(230, 240, 237)'&&result.actual,
-   'Pale homepage date tiles have dark teal text and AA contrast at '+viewportName);
+ check(result?.found&&result.actual&&result.minContrast>=4.5&&
+   (result.approved||result.colour==='rgb(16, 72, 80)'&&result.background==='rgb(230, 240, 237)'),
+   'Date labels retain WCAG AA measured text contrast at '+viewportName+': '+JSON.stringify(result));
 };
 
 try{
@@ -74,7 +75,7 @@ try{
  await navigate('/');
  await waitFor('Boolean(document.querySelector(".site-header .nav-more"))');
  check(await evaluate("['/start/','/submit/','/contact/','/advertise.html'].every(p=>[...document.querySelectorAll('.nav-more-menu a')].some(a=>new URL(a.href).pathname===p))"),'All secondary destinations kept');
- check(await evaluate("document.querySelectorAll('.site-header .nav>a:not(.button)').length===5"),'Five primary reader routes');
+ check(await evaluate("(()=>{const nav=document.querySelector('#main-nav');const approved=document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='home';return approved?['/','/whats-on/','/my-sk8/','/guides/','/around-sk8/','/updates/','/noticeboard/'].every(h=>[...nav.querySelectorAll(':scope>a')].some(a=>a.getAttribute('href')===h&&a.getClientRects().length))&&Boolean(document.querySelector('.edition-header-join[href=\"/join/\"]')?.getBoundingClientRect().height>=44):document.querySelectorAll('.site-header .nav>a:not(.button)').length===5})()"),'All exact approved primary reader routes, or five original routes');
  check(await evaluate("document.querySelectorAll('.reader-first-chips > a').length===4"),'Four immediate task shortcuts');
  check(await evaluate("Boolean(document.querySelector('input[aria-describedby=\"reader-first-search-help\"]'))"),'Search scope accessible');
  await checkPaleDateContrast('desktop');
@@ -83,9 +84,9 @@ try{
  check(await evaluate("(async()=>{const p='/kids-family/tutor-finder/';const r=await fetch(p,{cache:'no-store'});if(!r.ok||new URL(r.url).pathname!==p)return false;const d=new DOMParser().parseFromString(await r.text(),'text/html');try{return d.querySelector('link[rel=canonical]')?.href==='https://www.sk8scoop.com'+p && d.querySelector('h1')?.textContent.trim()==='Tutor Finder'&&!!d.querySelector('#subject')&&JSON.parse(d.querySelector('#tutor-data').textContent).length>=30}catch{return false}})()"),"Linked Tutor Finder is a real canonical page with a subject filter and 30 or more listings");
  await evaluate("document.querySelector('.home-family-finders').scrollIntoView({block:'center',behavior:'instant'});true");
  await sleep(80);await shot('homepage-family-finders-desktop.png');
- check(await evaluate("(() => {const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const current=p.year+'-'+p.month+'-'+p.day;const active=current<='2027-01-03';const feature=document.querySelector('.holiday-club-spotlight-home');const link=feature?.querySelector('a');return active?Boolean(feature&&link?.pathname==='/indoor-play/'&&link?.hash==='#finder'&&feature.getBoundingClientRect().height>=70):!feature})()"),'Christmas indoor-play card appears before expiry and disappears after 3 January');
+ check(await evaluate("(() => {const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const current=p.year+'-'+p.month+'-'+p.day;const active=current<='2027-01-03';const feature=document.querySelector('.holiday-club-spotlight-home');const link=feature?.querySelector('a');const permanent=document.querySelector('.holiday-club-home-section')?.getAttribute('aria-label')==='Year-round indoor play'&&document.body.classList.contains('sk8-approved-editorial');const christmas=document.querySelector('#christmas-guide'),winter=document.querySelector('#winter-guide');return permanent?Boolean(feature&&link?.pathname==='/indoor-play/'&&link?.hash==='#finder'&&feature.getBoundingClientRect().height>=70&&(active?christmas&&!christmas.hidden&&winter?.hidden:!christmas&&winter&&!winter.hidden)):active?Boolean(feature&&link?.pathname==='/indoor-play/'&&link?.hash==='#finder'&&feature.getBoundingClientRect().height>=70):!feature})()"),'Christmas indoor-play card appears before expiry and disappears after 3 January');
  if(await evaluate("Boolean(document.querySelector('.holiday-club-spotlight-home'))")){
-   check(await evaluate("(() => {const hero=document.querySelector('.reader-hero');const section=hero?.nextElementSibling;return !!(section?.classList.contains('holiday-club-home-section')&&section.querySelector('.holiday-club-spotlight-home')&&section.dataset.expireAfter==='2027-01-03');})()"),'Christmas indoor-play card sits immediately beneath the newsletter hero');
+   check(await evaluate("(() => {const hero=document.querySelector('.reader-hero');const approved=document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='home';const section=approved?document.querySelector('.reader-first-discovery')?.nextElementSibling:hero?.nextElementSibling;return !!(section?.classList.contains('holiday-club-home-section')&&section.querySelector('.holiday-club-spotlight-home')&&(approved&&section.getAttribute('aria-label')==='Year-round indoor play'||section.dataset.expireAfter==='2027-01-03'));})()"),'Indoor-play card immediately follows the approved reader finder, or former newsletter hero');
    await evaluate("document.querySelector('.holiday-club-spotlight-home').scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-160,behavior:'instant'});true");
     check(await evaluate("(() => {const r=document.querySelector('.holiday-club-spotlight-home').getBoundingClientRect();return r.top>=75&&r.bottom<innerHeight;})()"),'Planner card fits fully below the sticky header in review screenshot');
    check(await evaluate("fetch('/indoor-play/',{cache:'no-store'}).then(async r=>r.ok&&Boolean(new DOMParser().parseFromString(await r.text(),'text/html').getElementById('finder')))"),'Christmas CTA opens a live indoor-play page with its finder anchor');
@@ -96,13 +97,18 @@ try{
  await shot('homepage-desktop.png');
 
  await waitFor("document.querySelectorAll('[data-explore-grid] .reader-explore-tile').length===6");
- check(await evaluate("(() => {const tiles=[...document.querySelectorAll('.home-locality-links a')];return tiles.length===4&&tiles.every(x=>x.getBoundingClientRect().height>=100&&getComputedStyle(x).backgroundImage.includes('gradient'))})()"),'Four colourful area tiles remain large enough to use');
+ check(await evaluate("(() => {const tiles=[...document.querySelectorAll('.home-locality-links a')];return tiles.length===4&&tiles.every(x=>document.body.classList.contains('sk8-approved-editorial')?x.getBoundingClientRect().height>=44&&x.getBoundingClientRect().width>=130&&x.innerText.trim()&&['/cheadle/','/cheadle-hulme/','/gatley/','/heald-green/'].includes(x.pathname):x.getBoundingClientRect().height>=100&&getComputedStyle(x).backgroundImage.includes('gradient'))})()"),'Four readable locality links remain large enough to use; older artwork tiles retain their design');
  check(await evaluate("(() => {const banners=[...document.querySelectorAll('[data-explore-grid] .reader-explore-photo')];return banners.length===6&&banners.every(x=>getComputedStyle(x).backgroundImage.includes('gradient')&&!getComputedStyle(x).backgroundImage.includes('url(')&&getComputedStyle(x,'::before').content!=='none')})()"),'Six category covers replace blurred file thumbnails with scalable artwork');
+ if(await evaluate("document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='home'")){
+   check(await evaluate(`(async() => {const cards=[...document.querySelectorAll('.home-resource-grid>.home-resource-card')];const receipt=await fetch('/data/newsletter-edition-receipt.json',{cache:'no-store'}).then(r=>r.json());const expected=[receipt.records.find(x=>x.key===receipt.latest_key)?.route,'/free-cheap-guide/','/52-adventures/'];return cards.length===3&&cards.every((card,i)=>{const title=card.querySelector('h3'),link=[...card.querySelectorAll('a')].find(a=>a.pathname===expected[i]),r=link?.getBoundingClientRect();return title?.innerText.trim()&&getComputedStyle(title).visibility==='visible'&&r?.height>=44&&r.width>=44&&r.right<=innerWidth+2})})()`),'Approved compact issue and guide cards keep distinct readable titles and visible 44px direct actions');
+   check(await evaluate(`[...document.querySelectorAll('.home-resource-card :is(.reader-latest-cover,.home-resource-visual)')].every(x=>getComputedStyle(x).display==='none')`),'Approved design suppresses obsolete decorative guide artwork rather than presenting empty boxes');
+ }else{
  check(await evaluate("(() => {const panel=document.querySelector('.home-resource-free-cheap .home-resource-visual');const art=getComputedStyle(panel,'::before').backgroundImage;return art.includes('free-guide-bg-user-20261024.png') && getComputedStyle(panel.querySelector('.home-poster-headline')).color==='rgb(16, 72, 80)';})()"),'Faded Free & Cheap MidJourney art sits behind dark teal live text');
  check(await evaluate("(() => {const panel=document.querySelector('.home-resource-adventures .home-resource-visual');const style=getComputedStyle(panel);return style.backgroundImage.includes('52-adventures-user-artwork-fallback-20261024.png')&&getComputedStyle(panel.querySelector('.home-poster-headline')).color==='rgb(16, 72, 80)';})()"),'Selected 52 Adventures artwork loaded behind sharp dark teal text');
  check(await evaluate("new Promise(resolve=>{const image=new Image();image.onload=()=>resolve(image.naturalWidth===133&&image.naturalHeight===200);image.onerror=()=>resolve(false);image.src='https://res.cloudinary.com/gocq00bt/image/upload/v1792839378/sk8-scoop/homepage/52-adventures-user-artwork-fallback-20261024.png';})"),'Permanent 52 Adventures asset loads and decodes inside the preview browser');
- check(await evaluate("(() => {const grid=document.querySelector('.home-resource-grid');const issue=grid.querySelector('.reader-latest-panel');const guide=grid.querySelector('.home-resource-free-cheap');return grid.children.length===3&&issue.getBoundingClientRect().height>guide.getBoundingClientRect().height&&document.querySelectorAll('.home-resource-visual .home-poster').length===2})()"),'One featured issue and two clear guide posters create visual hierarchy');
+ check(await evaluate("(() => {const grid=document.querySelector('.home-resource-grid');const issue=grid.querySelector('.reader-latest-panel');const guide=grid.querySelector('.home-resource-free-cheap');return grid.children.length===3&&(document.body.classList.contains('sk8-approved-editorial')?issue.querySelector('a[href]')&&guide.querySelector('a[href]')&&issue.getBoundingClientRect().height>=44&&guide.getBoundingClientRect().height>=44:issue.getBoundingClientRect().height>guide.getBoundingClientRect().height)&&document.querySelectorAll('.home-resource-visual .home-poster').length===2})()"),'One featured issue and two clear guide posters create visual hierarchy');
  check(await evaluate("(() => [...document.querySelectorAll('.home-resource-guide .home-resource-visual img')].every(x=>getComputedStyle(x).display==='none'))()"),'Old floating guide thumbnails are hidden');
+ }
  await evaluate("document.querySelector('#your-area').scrollIntoView({block:'start',behavior:'instant'});true");
  await sleep(100);await shot('home-places-categories-desktop.png');
  await evaluate("document.querySelector('.home-resources-section').scrollIntoView({block:'start',behavior:'instant'});true");
@@ -115,7 +121,7 @@ try{
   await click('[data-consent-none]');await sleep(180);
  }
  check(await evaluate('window.SK8_EVENT_DATA.length>0'),'Checked event feed loads');
- check(await evaluate("(() => {const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const current=p.year+'-'+p.month+'-'+p.day;const feature=document.querySelector('.whats-on-holiday-quicklink');return current<='2027-01-03'?Boolean(feature&&feature.dataset.expireAfter==='2027-01-03'&&feature.pathname==='/kids-family/holiday-club-finder/'&&feature.getBoundingClientRect().height>=44):!feature})()"),'What’s On displays the holiday club planner above event filters during the Christmas holidays only');
+ check(await evaluate("(() => {const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const current=p.year+'-'+p.month+'-'+p.day;const feature=document.querySelector('.whats-on-holiday-quicklink');const permanent=document.body.classList.contains('sk8-approved-editorial')&&feature?.textContent.includes('School holiday clubs');return permanent?Boolean(feature.pathname==='/kids-family/holiday-club-finder/'&&feature.getBoundingClientRect().height>=44):current<='2027-01-03'?Boolean(feature&&feature.dataset.expireAfter==='2027-01-03'&&feature.pathname==='/kids-family/holiday-club-finder/'&&feature.getBoundingClientRect().height>=44):!feature})()"),'What’s On retains a permanent year-round planner or the original date-bounded Christmas planner');
  if(await evaluate("Boolean(document.querySelector('.whats-on-holiday-quicklink'))")){
    await evaluate("document.querySelector('.whats-on-holiday-quicklink').scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-160,behavior:'instant'});true");
     check(await evaluate("(() => {const r=document.querySelector('.whats-on-holiday-quicklink').getBoundingClientRect();return r.top>=75&&r.bottom<innerHeight;})()"),'Planner card fits fully below the sticky header in review screenshot');

@@ -72,7 +72,8 @@ assert.ok(eventJs.includes('spotlightList.replaceChildren()') && eventJs.include
 assert.ok(!/data-event-spotlight-date="\d{4}-\d{2}-\d{2}"/.test(html),
   'Static calendar HTML must not retain dated event promotions');
 assert.equal((html.match(/<h1\b/g)||[]).length,1,'Exactly one H1 expected');
-assert.ok(html.includes('<h1>What’s on around SK8?</h1>'),'Visible on-page H1 should remain accurate');
+const approvedEditorial=/<body[^>]*class="[^"]*sk8-approved-editorial[^"]*"[^>]*data-editorial-page="events"/.test(html);
+assert.ok(approvedEditorial ? html.includes('<h1>What’s on.</h1>') && html.includes('Find checked events in Cheadle, Cheadle Hulme, Gatley, Heald Green') : html.includes('<h1>What’s on around SK8?</h1>'),'Visible on-page H1 and explicit geographic context should remain accurate');
 assert.ok(!html.includes('See current listings</a>'),'No SEO-motivated reversion to a big decorative hero');
 assert.ok(!eventJs.includes('whats-on-hero-visual'),'No giant hero should return from page JavaScript');
 

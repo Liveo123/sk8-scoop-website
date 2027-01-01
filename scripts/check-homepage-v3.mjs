@@ -34,9 +34,20 @@ requireText(home, 'assets/homepage-v4.css', 'homepage V4 stylesheet');
 
 // Protect the visible latest-issue card even before JavaScript runs. The static
 // number, label and headline must match the central publication config.
-const latestIssueMatch = config.match(/currentIssue:\s*\{\s*number:\s*(\d+)/);
+const latestIssueMatch = config.match(/currentIssue:\s*\{\s*number:\s*(\d+|null)/);
 if (!latestIssueMatch) {
   failures.push('latest issue: missing currentIssue.number in central config');
+} else if(latestIssueMatch[1]==='null'){
+  const receipt=JSON.parse(read('data/newsletter-edition-receipt.json'));
+  const latest=receipt.records.find(x=>x.key===receipt.latest_key);
+  const badge=config.match(/badge:\s*"([^"]+)"/)?.[1];
+  if(!latest || !badge || !config.includes(latest.route)) failures.push('Special edition requires exact receipt, route and badge');
+  else {
+    requireText(home,`<span class="home-issue-label">${latest.label.toUpperCase()}</span>`,'latest special cover label');
+    requireText(home,`data-current-issue-number>${badge}</strong>`,'latest special badge');
+    requireText(home,`<h3>${latest.label}</h3>`,'latest special heading');
+    requireText(home,`href="${latest.route}"`,'latest special destination');
+  }
 } else {
   const n = latestIssueMatch[1];
   requireText(home, `<span class="home-issue-label">ISSUE ${n}</span>`, 'latest-issue cover label');

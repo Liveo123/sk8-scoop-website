@@ -25,20 +25,36 @@ pass(home.includes('/whats-on/?filter=weekend&amp;type=free'),
   'Popular free weekend route leads into combinable filters');
 pass(home.includes('reader-first-other-ideas') && home.includes('/whats-on/?filter=free'),
   'Less-used ideas disclosed and original free preset retained');
-pass(home.indexOf('holiday-club-home-section') > home.indexOf('reader-hero reader-hero-photo') &&
-  home.indexOf('holiday-club-home-section') < home.indexOf('section reader-worth') &&
-  home.includes('data-track-event="homepage_christmas_indoor_play_click"') &&
-  home.includes('class="holiday-club-home-section" aria-label="Christmas holiday indoor play" data-expire-after="2027-01-03"') &&
-  home.includes('href="/indoor-play/#finder"') &&
-  !home.includes('October half-term'),
-  'Christmas indoor-play card follows newsletter hero, links to the finder and expires after 3 January');
+const approvedHome=/<body[^>]*class="[^"]*sk8-approved-editorial[^"]*"[^>]*data-editorial-page="home"/.test(home);
+const approvedEvents=/<body[^>]*class="[^"]*sk8-approved-editorial[^"]*"[^>]*data-editorial-page="events"/.test(whatson);
+const spot=home.indexOf('<section class="holiday-club-home-section"');
+const permanent=home.includes('aria-label="Year-round indoor play"');
+if(approvedHome){
+  pass(spot>home.indexOf('<section class="section reader-first-discovery') &&
+    spot<home.indexOf('section reader-worth') && spot<home.indexOf('reader-hero reader-hero-photo') &&
+    home.includes('data-track-event="homepage_christmas_indoor_play_click"') &&
+    home.includes('href="/indoor-play/#finder"') && !home.includes('October half-term'),
+    'Approved editorial layout retains indoor finder ahead of editorial articles and newsletter form');
+  pass(permanent ? home.includes('id="christmas-guide"') && home.includes('id="christmas-guide" aria-labelledby="home-christmas-reader-heading" data-expire-after="2027-01-03"') &&
+    home.includes('id="winter-guide" data-show-from="2027-01-04"') : home.includes('class="holiday-club-home-section" aria-label="Christmas holiday indoor play" data-expire-after="2027-01-03"'),
+    'Dated Christmas promotion expires on UK 3 January; permanent indoor finder is not wrongly removed');
+}else{
+  pass(home.indexOf('holiday-club-home-section') > home.indexOf('reader-hero reader-hero-photo') &&
+    home.indexOf('holiday-club-home-section') < home.indexOf('section reader-worth') &&
+    home.includes('data-track-event="homepage_christmas_indoor_play_click"') &&
+    home.includes('class="holiday-club-home-section" aria-label="Christmas holiday indoor play" data-expire-after="2027-01-03"') &&
+    home.includes('href="/indoor-play/#finder"') && !home.includes('October half-term'),
+    'Christmas indoor-play card follows newsletter hero, links to the finder and expires after 3 January');
+}
 pass(whatson.indexOf('whats-on-holiday-quicklink') > whatson.indexOf('whats-on-header-links') &&
   whatson.indexOf('whats-on-holiday-quicklink') < whatson.indexOf('whats-on-listings-section') &&
   whatson.includes('data-track-event="whats_on_holiday_club_planner_click"'),
   'Holiday club planner featured inside compact What’s On header ahead of event filters');
-pass(whatson.includes('class="whats-on-holiday-quicklink" href="/kids-family/holiday-club-finder/" data-expire-after="2027-01-03"') &&
+const permanentPlanner=approvedEvents&&whatson.includes('School holiday clubs and one-off activities');
+pass(permanentPlanner ? whatson.includes('class="whats-on-holiday-quicklink" href="/kids-family/holiday-club-finder/" data-nue-link') :
+  whatson.includes('class="whats-on-holiday-quicklink" href="/kids-family/holiday-club-finder/" data-expire-after="2027-01-03"') &&
   whatson.includes('Christmas day camps and one-off activities'),
-  'What’s On Christmas promotion retains its own Finder URL and expires after 3 January');
+  'What’s On keeps the correct seasonal or year-round holiday club planner and destination');
 pass(whatson.includes("timeZone:'Europe/London'") &&
   whatson.includes('today > node.dataset.expireAfter'),
   'What’s On seasonal promotions are removed based on UK local date');

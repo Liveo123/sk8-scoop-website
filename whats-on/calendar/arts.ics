@@ -1,0 +1,153 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SK8 Scoop//Local events//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:SK8 Scoop local events
+X-WR-TIMEZONE:Europe/London
+BEGIN:VEVENT
+UID:plaza-calamity-jane-2027-01-08@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270108T110000Z
+SUMMARY:Calamity Jane (U)
+LOCATION:Stockport Plaza\, Mersey Square\, SK1 1SP
+DESCRIPTION:Film screening\, certificate U.  Price: Price not stated. Sourc
+ e: https://stockportplaza.co.uk/whats-on/film-calamity-jane-cert-u/
+URL:https://stockportplaza.co.uk/whats-on/film-calamity-jane-cert-u/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:players-one-act-plays-2027-01-22@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270122T194500Z
+SUMMARY:An Evening of One Act Plays
+LOCATION:Players Theatre\, SK8 5EX
+DESCRIPTION:An evening of one-act theatre. Book through the official listin
+ g.  Price: £10. Source: https://www.ticketsource.com/playersdramaticsocie
+ ty/an-evening-of-one-act-plays/e-eaoxoem
+URL:https://www.ticketsource.com/playersdramaticsociety/an-evening-of-one-a
+ ct-plays/e-eaoxoem
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:chads-revlon-girl-2027-01-23-1945@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270123T194500Z
+SUMMARY:The Revlon Girl
+LOCATION:Chads Theatre\, SK8 5AU
+DESCRIPTION:A performance of Neil Anthony Docking’s play. Check tickets a
+ nd age guidance.  Price: £14 ticket\; any fees not yet shown. Source: htt
+ ps://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-docking/e-
+ xmyzra
+URL:https://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-dock
+ ing/e-xmyzra
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:chads-revlon-girl-2027-01-25-1945@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270125T194500Z
+SUMMARY:The Revlon Girl
+LOCATION:Chads Theatre\, SK8 5AU
+DESCRIPTION:A performance of Neil Anthony Docking’s play. Check tickets a
+ nd age guidance.  Price: £14 ticket\; any fees not yet shown. Source: htt
+ ps://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-docking/e-
+ xmyzra
+URL:https://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-dock
+ ing/e-xmyzra
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:chads-revlon-girl-2027-01-26-1945@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270126T194500Z
+SUMMARY:The Revlon Girl
+LOCATION:Chads Theatre\, SK8 5AU
+DESCRIPTION:A performance of Neil Anthony Docking’s play. Check tickets a
+ nd age guidance.  Price: £14 ticket\; any fees not yet shown. Source: htt
+ ps://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-docking/e-
+ xmyzra
+URL:https://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-dock
+ ing/e-xmyzra
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:chads-revlon-girl-2027-01-27-1945@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270127T194500Z
+SUMMARY:The Revlon Girl
+LOCATION:Chads Theatre\, SK8 5AU
+DESCRIPTION:A performance of Neil Anthony Docking’s play. Check tickets a
+ nd age guidance.  Price: £14 ticket\; any fees not yet shown. Source: htt
+ ps://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-docking/e-
+ xmyzra
+URL:https://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-dock
+ ing/e-xmyzra
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:chads-revlon-girl-2027-01-28-1945@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270128T194500Z
+SUMMARY:The Revlon Girl
+LOCATION:Chads Theatre\, SK8 5AU
+DESCRIPTION:A performance of Neil Anthony Docking’s play. Check tickets a
+ nd age guidance.  Price: £14 ticket\; any fees not yet shown. Source: htt
+ ps://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-docking/e-
+ xmyzra
+URL:https://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-dock
+ ing/e-xmyzra
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:chads-revlon-girl-2027-01-29-1945@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270129T194500Z
+SUMMARY:The Revlon Girl
+LOCATION:Chads Theatre\, SK8 5AU
+DESCRIPTION:A performance of Neil Anthony Docking’s play. Check tickets a
+ nd age guidance.  Price: £14 ticket\; any fees not yet shown. Source: htt
+ ps://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-docking/e-
+ xmyzra
+URL:https://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-dock
+ ing/e-xmyzra
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:chads-revlon-girl-2027-01-30-1430@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270130T143000Z
+SUMMARY:The Revlon Girl
+LOCATION:Chads Theatre\, SK8 5AU
+DESCRIPTION:A performance of Neil Anthony Docking’s play. Check tickets a
+ nd age guidance.  Price: £14 ticket\; any fees not yet shown. Source: htt
+ ps://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-docking/e-
+ xmyzra
+URL:https://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-dock
+ ing/e-xmyzra
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:chads-revlon-girl-2027-01-30-1945@sk8scoop.com
+DTSTAMP:20270101T120000Z
+SEQUENCE:0
+DTSTART:20270130T194500Z
+SUMMARY:The Revlon Girl
+LOCATION:Chads Theatre\, SK8 5AU
+DESCRIPTION:A performance of Neil Anthony Docking’s play. Check tickets a
+ nd age guidance.  Price: £14 ticket\; any fees not yet shown. Source: htt
+ ps://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-docking/e-
+ xmyzra
+URL:https://www.ticketsource.com/chads/the-revlon-girl-by-neil-anthony-dock
+ ing/e-xmyzra
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

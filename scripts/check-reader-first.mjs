@@ -17,12 +17,24 @@ const assertIncludes = (text, value, label) =>
 const finder = html.indexOf('<section class="section reader-first-discovery"');
 const subscriber = html.indexOf('<section class="reader-hero reader-hero-photo"');
 const editorial = html.indexOf('<section class="section reader-worth"');
-assert.ok(finder > 0 && subscriber > finder && editorial > subscriber,
-  'Homepage must open with useful activity finder, followed by newsletter then editorial');
-assert.equal((html.match(/<h1\b/g) || []).length, 1, 'Exactly one page H1');
-assertIncludes(html, '<h1 id="reader-first-heading">Find something to do around SK8</h1>',
-  'Reader need names the first heading');
-assertIncludes(html, 'body class="reader-home reader-first-mode"', 'Scoped reader-first design');
+// Exact 31 December owner-approved editorial variant: useful reading precedes
+// the inline signup, but first-screen acquisition remains a direct masthead CTA.
+const approvedEditorial=/<body\b[^>]*class="[^"]*\bsk8-approved-editorial\b[^"]*"[^>]*data-editorial-page="home"/i.test(html);
+const explore=html.indexOf('<section class="section reader-explore-section"');
+if(approvedEditorial){
+  assert.ok(finder>0 && editorial>finder && explore>editorial && subscriber>explore,'Approved design: finder, editorial, exploration then signup');
+  assertIncludes(html,'class="edition-header-join" href="/join/"','First-screen direct newsletter route');
+  assertIncludes(html,'reader-nav-join','Main navigation newsletter CTA');
+  assertIncludes(html,'class="reader-footer-signup"','Footer newsletter CTA');
+  assertIncludes(html,'/assets/approved-editorial.css','Approved editorial stylesheet');
+  assertIncludes(html,'/assets/approved-editorial.js','Approved editorial behaviour');
+  assertIncludes(html,'class="edition-photo','Real archive photo');
+}else{
+  assert.ok(finder>0 && subscriber>finder && editorial>subscriber,'Original design: finder then newsletter then editorial');
+}
+assert.equal((html.match(/<h1\b/g)||[]).length,1,'Exactly one page H1');
+assertIncludes(html,approvedEditorial?'<h1 id="reader-first-heading">Your weekend, sorted.</h1>':'<h1 id="reader-first-heading">Find something to do around SK8</h1>','Exact approved reader-need headline');
+assert.match(html,/<body\b[^>]*class="[^"]*\breader-home\b[^"]*\breader-first-mode\b[^"]*"/,'Scoped reader-first design classes');
 assert.ok(!html.includes('home-quick-answers'), 'Remove duplicate secondary quick-answer system');
 assert.ok(!html.includes('home-explore-search-shell'), 'Remove duplicate lower site search');
 assertIncludes(html, 'assets/reader-first.css', 'Reader-first stylesheet');
@@ -74,8 +86,11 @@ assertIncludes(css, ':focus-visible', 'Keyboard focus styling');
 assertIncludes(css, 'prefers-reduced-motion', 'Reduced-motion support');
 assertIncludes(css, 'reader-first-mode', 'Homepage hero inversion is styled');
 // Whole-page editorial/NUE consistency beyond the top-of-page finder.
-assertIncludes(html, '<h2>Good local ideas, every Friday</h2>', 'Newsletter purpose differs from the event H1');
-assertIncludes(html, 'home-newsletter-usefulness', 'Concrete newsletter benefit summary');
+assertIncludes(html,approvedEditorial?'<h2>Good local ideas. Every Friday.</h2>':'<h2>Good local ideas, every Friday</h2>','Newsletter purpose differs from event H1');
+if(approvedEditorial){
+ const benefit=html.match(/<p class="reader-hero-lead">([\s\S]*?)<\/p>/)?.[1]||'';
+ for(const phrase of ['Local events','free ideas','useful news','Cheadle','Cheadle Hulme','Gatley','Heald Green','Free, every Friday.'])assertIncludes(benefit,phrase,'Concrete newsletter benefit and coverage');
+}else assertIncludes(html,'home-newsletter-usefulness','Concrete newsletter benefit summary');
 assertIncludes(html, 'Get it free</button>', 'Benefit-led email signup');
 // Public numbers are interpolated by assets/homepage-nue.js, not typed into page HTML.
 assertIncludes(homepageJs, 'stats.subscriberProof || stats.subscriberCount', 'Subscriber proof source of truth');
@@ -101,9 +116,17 @@ assertIncludes(homepageJs,"'/52-adventures/': '/52-adventures/guide/'",
   'Returning subscribers get the full adventure guide');
 assert.ok(!homepageJs.includes('<svg') && !homepageJs.includes('storyGraphicSvg'),
   'Legacy generic inline SVG illustrations are not a permitted SK8 visual fallback');
-const issueNumber=Number((read('assets/config.js').match(/currentIssue:\s*\{\s*number:\s*(\d+)/)||[])[1]);
-assert.ok(issueNumber > 0, 'Current issue is configured');
-assertIncludes(html,`<h3>Issue ${issueNumber}</h3>`,'Card title is subordinate to resources section heading');
+const cfg=read('assets/config.js'), issueMatch=cfg.match(/currentIssue:\s*\{\s*number:\s*(\d+|null)/);
+assert.ok(issueMatch,'Current edition is configured');
+if(issueMatch[1]==='null'){
+ const receipt=JSON.parse(read('data/newsletter-edition-receipt.json'));
+ const latest=receipt.records.find(x=>x.key===receipt.latest_key);
+ assert.ok(latest&&cfg.includes(latest.route)&&cfg.includes(latest.iso),'Exact special-edition receipt and local route required');
+ assertIncludes(html,`<h3>${latest.label}</h3>`,'Current special resource heading');
+}else{
+ const issueNumber=Number(issueMatch[1]);assert.ok(issueNumber>0,'Current numbered issue configured');
+ assertIncludes(html,`<h3>Issue ${issueNumber}</h3>`,'Current issue resource heading');
+}
 assertIncludes(html,'Share a local tip','Visitor contribution route remains useful and explicit');
 assertIncludes(html,'Questions or corrections?','Correction route remains easy to find');
 for(const route of ['/kids-family/','/food-drink/','/local-history/','/planning/','/updates/']){
