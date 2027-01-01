@@ -7,8 +7,12 @@ const join=read('join/index.html'), config=read('assets/config.js'), style=read(
 test('no stale newsletter/reader fallbacks, SEO metadata, direct latest link',()=>{
   const current=Number(config.match(/currentIssue:\s*\{[\s\S]*?number:\s*(\d+)/)?.[1]);
   const people=config.match(/subscriberCount:\s*"([^"]+)"/)?.[1];
-  assert.ok(current>=18 && people,'Current public issue and reader count required');
-  assert.ok(join.includes('data-current-issue-number>'+current));
+  const special=/currentIssue:\s*\{\s*number:\s*null/.test(config);
+  const receipt=special?JSON.parse(read('data/newsletter-edition-receipt.json')):null;
+  const currentRecord=special?receipt.records.find(x=>x.key===receipt.latest_key):null;
+  const badge=special?config.match(/badge:\s*"([^"]+)"/)?.[1]:String(current);
+  assert.ok(people && (special?currentRecord && config.includes(currentRecord.route) && config.includes(currentRecord.iso) && badge:current>=18),'Current public edition and reader count required');
+  assert.ok(join.includes('data-current-issue-number>'+badge));
   assert.ok(join.includes('data-stat="subscriberCount">'+people));
   assert.ok(join.includes('data-current-issue-url href="/latest/"'));
   assert.ok(!join.includes('preview.mailerlite.io'));

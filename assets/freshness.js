@@ -14,9 +14,9 @@
 
   text('[data-stat="subscriberProof"]', stats.subscriberProof || stats.subscriberCount);
   text('[data-stat="latestCTOR"]', stats.latestCTOR);
-  text('[data-current-issue-number]', issue.number);
+  text('[data-current-issue-number]', issue.badge || issue.number);
   text('[data-current-issue-title]', issue.title);
   text('[data-current-issue-date]', issue.dateDisplay);
   text('[data-current-issue-summary]', issue.summary);
-  href('[data-current-issue-url]', issue.url);
+  href('[data-current-issue-url]', document.body.dataset.page === 'join' ? '/latest/' : issue.url);
 })();

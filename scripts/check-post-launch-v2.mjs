@@ -111,7 +111,8 @@ contains('sitemap.xml','https://www.sk8scoop.com/guides/</loc><lastmod>2026-10-2
 const publishedIssueMatch = read('assets/config.js').match(/issuesPublished:\s*(\d+)/);
 expect(Boolean(publishedIssueMatch), 'assets/config.js is missing the published issue count');
 const publishedIssueCount = Number(publishedIssueMatch?.[1] || 0);
-contains('archive.html',`Browse all ${publishedIssueCount} published SK8 Scoop issues`);
+const archiveSpecial=/currentIssue:\s*\{\s*number:\s*null/.test(read('assets/config.js'));
+contains('archive.html',archiveSpecial ? `Browse ${publishedIssueCount} numbered SK8 Scoop issues` : `Browse all ${publishedIssueCount} published SK8 Scoop issues`);
 
 // Halloween indexing contracts.
 contains('halloween-half-term-guide/index.html','rel="canonical" href="https://www.sk8scoop.com/halloween-half-term-guide/"');
@@ -124,12 +125,16 @@ contains('guides/index.html','Halloween &amp; Half-Term Family Guide 2026');
 contains('guides/index.html','href="../halloween-half-term-guide/"'); // Halloween guide appears on Guides hub
 
 contains('latest/index.html','/assets/latest-polish.css');
-contains('latest/index.html','latest-issue-mosaic');
+expect(read('latest/index.html').includes('latest-issue-mosaic') || read('latest/index.html').includes('Read, then explore SK8'),'Latest page preserves a clearly labelled visual/source route panel');
 contains('latest/index.html','latest-feature-card');
-const currentIssueMatch = read('assets/config.js').match(/currentIssue:\s*\{\s*number:\s*(\d+)/);
+const currentIssueMatch = read('assets/config.js').match(/currentIssue:\s*\{\s*number:\s*(\d+|null)/);
 expect(Boolean(currentIssueMatch), 'assets/config.js is missing currentIssue.number');
-const currentIssueNumber = Number(currentIssueMatch?.[1] || 0);
-contains('latest/index.html',`Issue ${currentIssueNumber}`);
+const specialEdition = currentIssueMatch[1]==='null';
+const currentIssueNumber = specialEdition ? null : Number(currentIssueMatch[1]);
+const specialReceipt = specialEdition ? JSON.parse(read('data/newsletter-edition-receipt.json')) : null;
+const latestReceipt = specialEdition ? specialReceipt.records.find(x=>x.key===specialReceipt.latest_key) : null;
+expect(!specialEdition || latestReceipt && read('assets/config.js').includes(latestReceipt.route) && read('assets/config.js').includes(latestReceipt.iso),'Exact special edition receipt and companion required');
+contains('latest/index.html',specialEdition ? latestReceipt.label : `Issue ${currentIssueNumber}`);
 expect(read('latest/index.html').includes('/planning/') || read('latest/index.html').includes('/updates/'), 'Latest issue requires at least one actionable planning or local-updates route');
 contains('latest/index.html','/local-history/');
 excludes('assets/latest-polish.css','NEXT FRIDAY');
@@ -323,11 +328,13 @@ contains('assets/search.js','minimumMatches = terms.length === 1 ? 1 : Math.ceil
   expect(fs.existsSync(path.join(root,harvestPath)), `${harvestPath} is missing`);
   const harvest = JSON.parse(read(harvestPath));
   const configText = read('assets/config.js');
-  const currentIssueMatch = configText.match(/currentIssue:\s*\{[\s\S]*?number:\s*(\d+)/);
-  expect(currentIssueMatch, 'assets/config.js currentIssue number could not be read');
-  const currentIssueNumber = Number(currentIssueMatch[1]);
   expect(harvest.final_issue_checked === true, 'Website Harvest must be rebuilt from the final published issue');
-  expect(Number(harvest.issue) === currentIssueNumber, `Website Harvest issue ${harvest.issue} does not match public current issue ${currentIssueNumber}`);
+  const expectedIssue = specialEdition ? latestReceipt.key : String(currentIssueNumber);
+  expect(String(harvest.issue) === expectedIssue, `Website Harvest issue ${harvest.issue} does not match public current issue ${expectedIssue}`);
+  if(specialEdition){
+    expect(harvest.issue_date === latestReceipt.iso,'Harvest date must agree with exact sent receipt');
+    expect(harvest.items.length === 43 && new Set(harvest.items.map(x=>x.id)).size===43,'All 43 final verified headings require one disposition; no shortcuts');
+  }
   expect(Array.isArray(harvest.items) && harvest.items.length > 0, 'Website Harvest has no item dispositions');
 
   const allowedDispositions = new Set([

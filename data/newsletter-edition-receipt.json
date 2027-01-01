@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "observed_on": "2027-01-01",
+  "source": "Final sent edition dates and subjects independently checked; public companion only, not full email.",
+  "latest_key": "new-year-2026",
+  "latest_numbered_issue": 26,
+  "records": [
+    {
+      "key": "new-year-2026",
+      "label": "New Year special",
+      "date": "31 December 2026",
+      "iso": "2026-12-31",
+      "sent": "30 December 2026",
+      "route": "/issues/new-year-2026/",
+      "headline": "New Year in SK8: free outings, local discoveries and your bin day",
+      "summary": "New Year outings, indoor play, local history, fresh-start activities and useful bin-day information."
+    },
+    {
+      "key": "christmas-eve-2026",
+      "label": "Christmas Eve special",
+      "date": "22 December 2026",
+      "iso": "2026-12-22",
+      "sent": "22 December 2026",
+      "route": "/issues/christmas-eve-2026/",
+      "headline": "Cheadle’s Christmas Eve hours, bin days and elves",
+      "summary": "This was the short Christmas-week special. Its dated festive recommendations may have expired."
+    },
+    {
+      "key": "26",
+      "label": "Issue 26",
+      "date": "18 December 2026",
+      "iso": "2026-12-18",
+      "sent": "18 December 2026",
+      "route": "/issues/issue-26/",
+      "headline": "Cheadle’s Christmas Eve times and £2.50 porridge",
+      "summary": "The full illustrated Christmas edition originally sent 18 December. Dated activities and offers may have finished."
+    },
+    {
+      "key": "25",
+      "label": "Issue 25",
+      "date": "11 December 2026",
+      "iso": "2026-12-11",
+      "sent": "11 December 2026",
+      "route": "/issues/issue-25/",
+      "headline": "Lanterns on Saturday, Victoria Baths on Sunday",
+      "summary": "The already published 11 December companion."
+    }
+  ]
+}

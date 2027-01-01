@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-04",
-  "introduction": "Useful local updates, current events and a local history story from Gatley.",
+  "updated": "2026-12-31",
+  "introduction": "Useful local updates, current events and the SK8 Time Capsule.",
   "visualStandard": "DICM_BOS_DOUBLE_PASS_NO_CROP_LOSS",
   "stories": [
     {
@@ -8,7 +8,7 @@
       "label": "KNOW THIS",
       "title": "Roads, parking and travel around SK8",
       "meta": "Useful Updates · SK8 & nearby",
-      "summary": "Find local updates on roads, parking and travel. Check the linked official notices before making plans.",
+      "summary": "Check the latest road and travel information before setting off. For your next bin day, use Stockport Council’s official collection checker.",
       "href": "/updates/",
       "linkLabel": "Browse Useful Updates →",
       "visualType": "dicm",
@@ -34,16 +34,16 @@
     {
       "mode": "DISCOVER",
       "label": "DISCOVER THIS",
-      "title": "The Gatley children who paid for a church font",
-      "meta": "Gatley · Local history",
-      "summary": "The children collected 3,000 pennies for St James’s stone font. Find out where the bricks came from and why the church began with chairs.",
-      "href": "/local-history/gatley-st-james-font/",
-      "linkLabel": "Read Gatley’s 3,000-pennies story →",
-      "visualType": "dicm",
+      "title": "Compare old and new SK8 streets",
+      "meta": "Cheadle · Cheadle Hulme · local history",
+      "summary": "Slide between archive photographs and later views, and discover surprising stories in the SK8 Time Capsule.",
+      "href": "/time-capsule/",
+      "linkLabel": "Explore the Time Capsule →",
+      "visualType": "photo",
       "fit": "cover",
       "position": "center",
-      "image": "/assets/images/editorial-20261010/SK8-12-local-history.webp",
-      "alt": "General SK8 Scoop local-history illustration"
+      "image": "/assets/images/time-capsule/gatley-road-2010.jpg",
+      "alt": "Red-brick gabled shops on Gatley Road in 2010."
     }
   ],
   "explore": [

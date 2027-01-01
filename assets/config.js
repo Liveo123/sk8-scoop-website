@@ -38,23 +38,24 @@ window.SK8_CONFIG = {
   publicStats: {
     subscriberCount: "about 900",
     subscriberProof: "about 900",
-    issuesPublished: 24,
-    checkedDate: "4 December 2026",
+    issuesPublished: 26,
+    checkedDate: "30 December 2026",
     latestMainSendRecipients: null,
     latestMainOpenRate: null,
     latestClickRate: null,
     latestCTOR: null,
-    latestIssueDate: "4 December 2026",
+    latestIssueDate: "31 December 2026",
     latestMetricsCheckedDate: null
   },
   currentIssue: {
-    number: 24,
-    dateIso: "2026-12-04",
-    dateDisplay: "Friday 4 December 2026",
-    title: "Issue 24 · Friday 4 December 2026",
-    headline: "Manchester’s free Christmas Parade, cosy cafés and Gatley’s 3,000 pennies",
-    summary: "A free Christmas parade, an artwork that follows your footsteps, cosy local cafés and Christmas ideas for every budget.",
-    url: "/issues/issue-24/"
+    number: null, key: "new-year-2026", label: "New Year special", badge: "31 DEC", cacheVersion: "20270101-edition",
+    dateIso: "2026-12-31",
+    dateDisplay: "31 December 2026",
+    title: "New Year special · 31 December 2026",
+    headline: "New Year in SK8: free outings, local discoveries and your bin day",
+    summary: "New Year outings, indoor play, local history, fresh-start activities and useful bin-day information.",
+    url: "/issues/new-year-2026/",
+    // Campaign 208297700530063136, dated 31 Dec; sent 30 Dec (UK).
   },
   stripeLinks: {
     local_spotlight: "",
@@ -66,18 +67,22 @@ window.SK8_CONFIG = {
 (() => {
   const config = window.SK8_CONFIG;
   const issue = config.currentIssue;
+  const issueLabel = issue.label || `Issue ${issue.number}`;
+  const issueKey = issue.key || String(issue.number);
+  const issueBadge = issue.badge || String(issue.number);
+  const readLabel = issue.label ? `Read the ${issueLabel}` : `Read ${issueLabel}`;
   const stats = config.publicStats;
   const page = document.body.dataset.page || '';
 
   document.querySelectorAll('[data-stat="subscriberCount"]').forEach(el => { el.textContent = stats.subscriberCount; });
   document.querySelectorAll('[data-stat="issuesPublished"]').forEach(el => { el.textContent = stats.issuesPublished; });
-  document.querySelectorAll('[data-current-issue-number]').forEach(el => { el.textContent = issue.number; });
+  document.querySelectorAll('[data-current-issue-number]').forEach(el => { el.textContent = issueBadge; });
   document.querySelectorAll('[data-current-issue-date]').forEach(el => { el.textContent = issue.dateDisplay; });
   document.querySelectorAll('[data-current-issue-title]').forEach(el => { el.textContent = issue.title; });
   document.querySelectorAll('[data-current-issue-summary]').forEach(el => { el.textContent = issue.summary; });
   document.querySelectorAll('[data-current-issue-url]').forEach(el => {
-    el.href = issue.url;
-    el.textContent = `Read Issue ${issue.number}`;
+    el.href = page === "join" ? "/latest/" : issue.url;
+    el.textContent = readLabel;
   });
 
   if (page === 'home') {
@@ -87,10 +92,10 @@ window.SK8_CONFIG = {
       const heading = latest.querySelector('.reader-latest-copy h3, .reader-latest-copy h2');
       const text = latest.querySelector('.reader-latest-copy p');
       const button = latest.querySelector('.reader-latest-copy .button');
-      if (cover) cover.textContent = `ISSUE ${issue.number}`;
-      if (heading) heading.textContent = `Issue ${issue.number}`;
+      if (cover) cover.textContent = issueLabel.toUpperCase();
+      if (heading) heading.textContent = issueLabel;
       if (text) text.textContent = issue.summary;
-      if (button) { button.href = issue.url; button.textContent = `Browse Issue ${issue.number} stories →`; }
+      if (button) { button.href = issue.url; button.textContent = `${readLabel} →`; }
     }
   }
 
@@ -101,14 +106,14 @@ window.SK8_CONFIG = {
     if (tryPanel) {
       const heading = tryPanel.querySelector('h2');
       const button = tryPanel.querySelector('.button');
-      if (heading) heading.textContent = `Read Issue ${issue.number} first`;
-      if (button) { button.href = issue.url; button.textContent = `Read Issue ${issue.number}`; }
+      if (heading) heading.textContent = `${readLabel} first`;
+      if (button) { button.href = "/latest/"; button.textContent = readLabel; }
     }
   }
 
   if (page === 'latest-issue') {
-    document.title = `Latest SK8 Scoop Newsletter | Issue ${issue.number}`;
-    const description = `Read Issue ${issue.number} of SK8 Scoop: ${issue.summary}`;
+    document.title = `Latest SK8 Scoop Newsletter | ${issueLabel}`;
+    const description = `Read the ${issueLabel.toLowerCase()} of SK8 Scoop: ${issue.summary}`;
     const metaDescription = document.querySelector('meta[name="description"]');
     const ogTitle = document.querySelector('meta[property="og:title"]');
     const ogDescription = document.querySelector('meta[property="og:description"]');
@@ -117,15 +122,15 @@ window.SK8_CONFIG = {
     if (ogDescription) ogDescription.content = description;
     const schema = document.querySelector('script[type="application/ld+json"]');
     if (schema) schema.textContent = JSON.stringify({
-      '@context':'https://schema.org','@type':'PublicationIssue',name:`SK8 Scoop Issue ${issue.number}`,
-      issueNumber:String(issue.number),datePublished:issue.dateIso,url:'https://www.sk8scoop.com/latest',
+      '@context':'https://schema.org','@type':'PublicationIssue',name:`SK8 Scoop ${issueLabel}`,
+      ...(issue.number == null ? {} : { issueNumber: String(issue.number) }),datePublished:issue.dateIso,url:'https://www.sk8scoop.com/latest',
       isPartOf:{'@type':'Periodical',name:'SK8 Scoop',url:'https://www.sk8scoop.com/'}
     });
     const snapshot = document.querySelector('.issue-proof-split h2');
     const snapshotText = document.querySelector('.issue-proof-split > div > p');
     const factStrong = document.querySelector('.issue-facts div:first-child strong');
     const factSmall = document.querySelector('.issue-facts small');
-    if (snapshot) snapshot.textContent = `${stats.issuesPublished} issues in, with ${stats.subscriberCount} active subscribers.`;
+    if (snapshot) snapshot.textContent = `${stats.issuesPublished} numbered issues plus specials, with ${stats.subscriberCount} active subscribers.`;
     if (snapshotText) snapshotText.textContent = `SK8 Scoop had ${stats.subscriberCount} active subscribers at the ${stats.checkedDate} check. The public figure is deliberately rounded because the live count changes as people join and leave.`;
     if (factStrong) factStrong.textContent = stats.issuesPublished;
     if (factSmall) factSmall.textContent = `Subscriber milestone checked on ${stats.checkedDate}. Campaign-performance figures are deliberately omitted here until the latest issue has enough data to be meaningful.`;
@@ -133,26 +138,26 @@ window.SK8_CONFIG = {
 
   if (page === 'archive') {
     document.title = 'Newsletter archive | SK8 Scoop';
-    const desc = `Browse all ${stats.issuesPublished} published SK8 Scoop issues for useful local events, updates and discoveries across SK8.`;
+    const desc = `Browse ${stats.issuesPublished} numbered SK8 Scoop issues and special editions, with local events, updates and discoveries.`;
     const metaDescription = document.querySelector('meta[name="description"]');
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (metaDescription) metaDescription.content = desc;
     if (ogDescription) ogDescription.content = desc;
     const heroEyebrow = document.querySelector('.archive-v7 .eyebrow');
     const figcaption = document.querySelector('.archive-hero-art figcaption');
-    if (heroEyebrow) heroEyebrow.textContent = `${stats.issuesPublished} issues and counting`;
-    if (figcaption) figcaption.textContent = `${stats.issuesPublished} useful Friday emails — and counting.`;
+    if (heroEyebrow) heroEyebrow.textContent = `${stats.issuesPublished} numbered issues, plus specials`;
+    if (figcaption) figcaption.textContent = `${stats.issuesPublished} numbered editions and special emails.`;
     const grid = document.querySelector('.v7-archive');
     const featured = grid && grid.querySelector('.featured-issue');
-    if (grid && featured && !grid.querySelector(`[data-issue="${issue.number}"]`)) {
+    if (grid && featured && !grid.querySelector(`[data-issue="${issueKey}"]`)) {
       const latestIssue = featured.cloneNode(true);
-      latestIssue.dataset.issue = String(issue.number);
-      latestIssue.querySelector('.tag').textContent = `Issue ${issue.number} · ${issue.dateDisplay}`;
+      latestIssue.dataset.issue = issueKey;
+      latestIssue.querySelector('.tag').textContent = `${issueLabel} · ${issue.dateDisplay}`;
       latestIssue.querySelector('h2').textContent = issue.headline;
       latestIssue.querySelector('p').textContent = issue.summary;
       const link = latestIssue.querySelector('a');
       link.href = issue.url;
-      link.textContent = `Read Issue ${issue.number}`;
+      link.textContent = readLabel;
       featured.classList.remove('featured-issue');
       featured.querySelector('.button')?.classList.replace('button','text-link');
       featured.querySelector('a')?.classList.add('arrow-link');
