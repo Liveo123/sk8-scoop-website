@@ -281,7 +281,19 @@
     const clean = normalise(query);
     const eligible = records.filter(isCurrent).filter(typeMatches).filter(areaMatches);
     if (clean.length < 2) {
-      return eligible.filter(record => record.source === 'discovery').slice(0, 10).map(record => ({ record, score: 0 }));
+      const defaultOrder = (a, b) => {
+        const archive = record => record.freshness === 'archive' ? 1 : 0;
+        return archive(a) - archive(b) ||
+          String(b.checked || '').localeCompare(String(a.checked || '')) ||
+          String(a.title || '').localeCompare(String(b.title || ''));
+      };
+      const discoveries = eligible.filter(record => record.source === 'discovery').sort(defaultOrder);
+      // Browsing the Events filter without a typed search must still show actual upcoming dates.
+      const upcoming = normalise(activeType) === 'events'
+        ? eligible.filter(record => record.source === 'events')
+          .sort((a, b) => String(a.date).localeCompare(String(b.date)) || defaultOrder(a, b))
+        : [];
+      return [...upcoming, ...discoveries].slice(0, 10).map(record => ({ record, score: 0 }));
     }
     return eligible
       .filter(record => hasEnoughQueryCoverage(record, query))
