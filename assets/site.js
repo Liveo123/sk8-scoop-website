@@ -53,7 +53,7 @@ if(sk8HeaderRow&&nav&&!location.pathname.startsWith('/admin/')){
   document.body.classList.add('sk8-unified-ux');
   sk8Header.classList.add('sk8-unified-header');
   if(!document.querySelector('link[data-sk8-unified-ux]')){
-    const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/sk8-unified-ux.css?v=1';css.dataset.sk8UnifiedUx='true';document.head.appendChild(css);
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/sk8-unified-ux.css?v=2';css.dataset.sk8UnifiedUx='true';document.head.appendChild(css);
   }
   // A single public masthead across reader routes. Keep direct signup even when JS fails.
   let mastheadJoin=sk8HeaderRow.querySelector('.edition-header-join');
