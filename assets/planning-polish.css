@@ -110,3 +110,13 @@ body.planning-article-page .planning-article-next{padding:34px 0 48px;background
   body.planning-article-page .planning-article-section{padding:34px 0 44px}
   body.planning-article-page .planning-article-copy .article-body{padding-left:16px}
 }
+
+/* Scoped reader audit: let long planning headlines use their existing text column. */
+body.sk8-unified-ux.reader-page[data-page="planning"].history-article-page:not(.sk8-approved-editorial) main .page-hero h1,
+body.sk8-unified-ux.reader-page[data-page="planning"].planning-article-page:not(.sk8-approved-editorial) main .page-hero h1{
+  max-width:min(100%,23ch)!important;
+  font-size:clamp(2rem,4vw,3.25rem)!important;
+  line-height:1.1!important;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
