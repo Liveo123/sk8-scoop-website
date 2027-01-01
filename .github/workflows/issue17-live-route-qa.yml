@@ -7,13 +7,43 @@ on:
       - '.github/workflows/issue17-live-route-qa.yml'
       - 'local-history/premier-cafe-cheadle/**'
       - 'outdoors/carr-wood-cheadle-hulme-bramhall/**'
+  pull_request:
+    paths:
+      - '.github/workflows/issue17-live-route-qa.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  checked-source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate exact current article, hub, illustration and attribution markers
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const fs=require('node:fs'), assert=require('node:assert/strict');
+          const records=[
+            ['local-history/premier-cafe-cheadle/index.html','<h1>The Art Deco café hiding above Cheadle High Street</h1>','premier-editorial-illustration.webp','local-history/index.html','/local-history/premier-cafe-cheadle/'],
+            ['outdoors/carr-wood-cheadle-hulme-bramhall/index.html','<h1>Carr Wood walk: Cheadle Hulme to Bramhall</h1>','wood-editorial-illustration.webp','outdoors/index.html','/outdoors/carr-wood-cheadle-hulme-bramhall/']
+          ];
+          const valid=(article,hub,heading,image,route)=>article.includes(heading)&&article.includes(image)&&article.includes('Illustration: SK8 Scoop.')&&hub.includes(route);
+          for(const [file,heading,image,hubFile,route] of records){
+            const article=fs.readFileSync(file,'utf8'),hub=fs.readFileSync(hubFile,'utf8');
+            assert.ok(valid(article,hub,heading,image,route),file+' exact source contract');
+            for(const marker of [heading,image,'Illustration: SK8 Scoop.']){
+              assert.ok(!valid(article.split(marker).join(''),hub,heading,image,route),'Negative mutation must reject missing '+marker);
+            }
+            assert.ok(!valid(article,hub.split(route).join(''),heading,image,route),'Negative mutation must reject missing hub continuation');
+            console.log('PASS '+file+' current heading, illustration, attribution and hub; four negative controls');
+          }
+          JS
   live-article-verification:
+    if: github.event_name != 'pull_request'
+    needs: checked-source-contract
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -39,8 +69,8 @@ jobs:
             echo "Not live or missing unique article marker: $url"
             return 1
           }
-          check_page 'https://www.sk8scoop.com/local-history/premier-cafe-cheadle/' 'The Art Deco café hiding above Cheadle High Street'
-          check_page 'https://www.sk8scoop.com/outdoors/carr-wood-cheadle-hulme-bramhall/' 'The wooded third of the walk to Bramhall'
+          check_page 'https://www.sk8scoop.com/local-history/premier-cafe-cheadle/' '<h1>The Art Deco café hiding above Cheadle High Street</h1>'
+          check_page 'https://www.sk8scoop.com/outdoors/carr-wood-cheadle-hulme-bramhall/' '<h1>Carr Wood walk: Cheadle Hulme to Bramhall</h1>'
           check_page 'https://www.sk8scoop.com/local-history/' '/local-history/premier-cafe-cheadle/'
           check_page 'https://www.sk8scoop.com/outdoors/' '/outdoors/carr-wood-cheadle-hulme-bramhall/'
           check_page 'https://www.sk8scoop.com/local-history/premier-cafe-cheadle/' 'premier-editorial-illustration.webp'
