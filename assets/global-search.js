@@ -182,7 +182,7 @@
     closePanel();
   });
 
-  const inlineSearchQuery = window.matchMedia('(min-width: 1450px), (min-width: 821px) and (max-width: 1359px)');
+  const inlineSearchQuery = window.matchMedia(document.body.classList.contains('sk8-unified-ux')?'(min-width: 1021px)':'(min-width: 1450px), (min-width: 821px) and (max-width: 1359px)');
   const handleInlineSearchChange = event => { if (event.matches) closePanel(); };
   if (typeof inlineSearchQuery.addEventListener === 'function') inlineSearchQuery.addEventListener('change', handleInlineSearchChange);
   else if (typeof inlineSearchQuery.addListener === 'function') inlineSearchQuery.addListener(handleInlineSearchChange);

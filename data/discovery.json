@@ -1652,6 +1652,255 @@
       ],
       "freshness": "archive",
       "checked": "2027-01-01"
+    },
+    {
+      "id": "whats-new",
+      "type": "Useful updates",
+      "category": "Website",
+      "title": "What’s New around SK8",
+      "summary": "New local challenges, diary features and the latest newsletter.",
+      "href": "/whats-new/",
+      "area": "All areas",
+      "tags": [
+        "what’s new",
+        "new",
+        "latest",
+        "puzzle",
+        "diary"
+      ],
+      "freshness": "current",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "weekly-challenge",
+      "type": "Stories",
+      "category": "Local puzzle",
+      "title": "The Missing Clock – Friday Puzzle",
+      "summary": "A playable SK8 local clock challenge.",
+      "href": "/weekly-challenge/",
+      "area": "All areas",
+      "tags": [
+        "puzzle",
+        "game",
+        "challenge",
+        "clock"
+      ],
+      "freshness": "current",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "pocket-diary",
+      "type": "Events",
+      "category": "Pocket Diary",
+      "title": "SK8 Pocket Diary",
+      "summary": "Plan a short day out, browse checked dates and add them to your calendar.",
+      "href": "/whats-on/calendar/",
+      "area": "All areas",
+      "tags": [
+        "calendar",
+        "diary",
+        "events",
+        "plan",
+        "weekend"
+      ],
+      "freshness": "current",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-heald-green-anvil-video-shop",
+      "type": "Stories",
+      "category": "Local History",
+      "title": "Before streaming, Heald Green rented films at The Anvil",
+      "summary": "A corner shop at Finney Lane and Wilmslow Road once rented films. The memories tell an unexpectedly recognisable story about choosing your Friday-night entertainment.",
+      "href": "/local-history/heald-green-anvil-video-shop/",
+      "area": "Heald Green",
+      "tags": [
+        "anvil",
+        "before",
+        "films",
+        "green",
+        "heald",
+        "heald green",
+        "history",
+        "newsletter archive",
+        "rented",
+        "streaming"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-gatley-station-twins",
+      "type": "Stories",
+      "category": "Local History",
+      "title": "When Gatley station had two matching buildings",
+      "summary": "The 1909 station once had a timber building on each platform. The railway archive lets us compare the same station in 1989 and 2016.",
+      "href": "/local-history/gatley-station-twins/",
+      "area": "Gatley",
+      "tags": [
+        "buildings",
+        "gatley",
+        "history",
+        "matching",
+        "newsletter archive",
+        "station"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-cheadle-lnwr-station",
+      "type": "Stories",
+      "category": "Local History",
+      "title": "Cheadle’s other railway station: the 1895 photograph",
+      "summary": "The old picture of a train at Cheadle looks familiar, but it is not the station now used by the Cheshire Line Tavern.",
+      "href": "/local-history/cheadle-lnwr-station/",
+      "area": "Cheadle",
+      "tags": [
+        "cheadle",
+        "history",
+        "newsletter archive",
+        "other",
+        "photograph",
+        "railway",
+        "station"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-heald-green-railway-carriage-cafe",
+      "type": "Stories",
+      "category": "Local History",
+      "title": "A cup of tea in a railway carriage",
+      "summary": "Before the modern road network, an old railway carriage served as a café on Wilmslow Road.",
+      "href": "/local-history/heald-green-railway-carriage-cafe/",
+      "area": "Heald Green",
+      "tags": [
+        "carriage",
+        "heald green",
+        "history",
+        "newsletter archive",
+        "railway"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-ladybrook-four-names",
+      "type": "Guides",
+      "category": "Outdoors",
+      "title": "Ladybrook: one watercourse, four names",
+      "summary": "The stream running through the Ladybrook Valley changes name along its journey. Follow the council’s trail to see a familiar landscape with fresh eyes.",
+      "href": "/outdoors/ladybrook-four-names/",
+      "area": "Cheadle Hulme",
+      "tags": [
+        "cheadle hulme and the ladybrook valley",
+        "ladybrook",
+        "names",
+        "newsletter archive",
+        "outdoors",
+        "watercourse"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-borrowbox-stockport-library",
+      "type": "Useful updates",
+      "category": "Useful Updates",
+      "title": "Your Stockport library card works from the sofa",
+      "summary": "Borrow ebooks and audiobooks at home through Stockport Libraries’ BorrowBox service.",
+      "href": "/updates/borrowbox-stockport-library/",
+      "area": "All areas",
+      "tags": [
+        "all sk8 areas",
+        "library",
+        "newsletter archive",
+        "practical",
+        "stockport",
+        "works"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-local-company-and-memory-support",
+      "type": "Useful updates",
+      "category": "Useful Updates",
+      "title": "Two local places to find company and support",
+      "summary": "The Light Café and Memory Lane are different kinds of local welcome. Here is how to find the organisers and check the right session.",
+      "href": "/updates/local-company-and-memory-support/",
+      "area": "Cheadle",
+      "tags": [
+        "cheadle and cheadle hulme",
+        "company",
+        "local",
+        "newsletter archive",
+        "places",
+        "practical",
+        "support"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-stockport-winters-clock",
+      "type": "Stories",
+      "category": "Local History",
+      "title": "The shop window that disappeared into a vault",
+      "summary": "Winter’s of Stockport had ingenious shop fittings as well as its familiar mechanical clock.",
+      "href": "/local-history/stockport-winters-clock/",
+      "area": "Stockport",
+      "tags": [
+        "disappeared",
+        "history",
+        "newsletter archive",
+        "stockport underbanks",
+        "vault",
+        "window"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-heald-green-fingerpost-house-memories",
+      "type": "Stories",
+      "category": "Local History",
+      "title": "The Heald Green Christmas remembered by one family",
+      "summary": "A family’s memories from a house built in 1950 are a small window into ordinary life after the war.",
+      "href": "/local-history/heald-green-fingerpost-house-memories/",
+      "area": "Heald Green",
+      "tags": [
+        "christmas",
+        "family",
+        "green",
+        "heald",
+        "heald green",
+        "history",
+        "newsletter archive",
+        "remembered"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "archive-bramall-hall-inside",
+      "type": "Stories",
+      "category": "Local History",
+      "title": "Look up inside Bramall Hall",
+      "summary": "The Hall’s woodwork and paintings are more than a backdrop for a seasonal visit. A free virtual tour reveals details that are otherwise easy to miss.",
+      "href": "/local-history/bramall-hall-inside/",
+      "area": "Bramhall",
+      "tags": [
+        "bramall",
+        "bramhall",
+        "history",
+        "inside",
+        "newsletter archive"
+      ],
+      "freshness": "evergreen",
+      "checked": "2027-01-01"
     }
   ]
 }

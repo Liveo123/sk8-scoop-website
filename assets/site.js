@@ -20,8 +20,8 @@ const sk8HeaderRow=sk8Header&&sk8Header.querySelector('.header-row');
 let nav=sk8HeaderRow&&sk8HeaderRow.querySelector('.nav');
 let menu=sk8HeaderRow&&sk8HeaderRow.querySelector('.menu-btn');
 const sk8GlobalSearchCss=document.querySelector('link[data-sk8-global-search]');
-if(sk8GlobalSearchCss&&!sk8GlobalSearchCss.href.includes('20261026-headerwidth1')){
-  sk8GlobalSearchCss.href='/assets/global-search.css?v=20261026-headerwidth1';
+if(sk8GlobalSearchCss&&!sk8GlobalSearchCss.href.includes('20270101-unified1')){
+  sk8GlobalSearchCss.href='/assets/global-search.css?v=20270101-unified1';
 }
 
 const sk8NormalisePath=value=>{
@@ -50,10 +50,30 @@ if(sk8HeaderRow&&nav&&!location.pathname.startsWith('/admin/')){
   nav.setAttribute('aria-label','Main navigation');
   menu.setAttribute('aria-controls','main-nav');
 
+  document.body.classList.add('sk8-unified-ux');
+  sk8Header.classList.add('sk8-unified-header');
+  if(!document.querySelector('link[data-sk8-unified-ux]')){
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/assets/sk8-unified-ux.css?v=2';css.dataset.sk8UnifiedUx='true';document.head.appendChild(css);
+  }
+  // A single public masthead across reader routes. Keep direct signup even when JS fails.
+  let mastheadJoin=sk8HeaderRow.querySelector('.edition-header-join');
+  if(!mastheadJoin){
+    mastheadJoin=document.createElement('a');mastheadJoin.className='edition-header-join';mastheadJoin.href='/join/';
+    mastheadJoin.dataset.trackEvent='header_join_click';mastheadJoin.dataset.linkLocation='masthead';
+    sk8HeaderRow.insertBefore(mastheadJoin,menu);
+  }
+  mastheadJoin.textContent='Get the Friday email';
+  let places=sk8HeaderRow.querySelector('.edition-localplaces');
+  if(!places){places=document.createElement('p');places.className='edition-localplaces';places.textContent='Cheadle · Cheadle Hulme · Gatley · Heald Green';sk8HeaderRow.insertBefore(places,mastheadJoin);}
   const currentPath=sk8NormalisePath(location.pathname);
   const activeHref=(()=>{
     if(currentPath==='/') return '/';
+    if(currentPath.startsWith('/whats-new')||currentPath==='/latest'||currentPath.startsWith('/issues/')) return '/whats-new/';
+    if(currentPath.startsWith('/whats-on/calendar')) return '/whats-on/calendar/';
+    if(currentPath.startsWith('/weekly-challenge')) return '/weekly-challenge/';
     if(currentPath.startsWith('/whats-on')) return '/whats-on/';
+    if(currentPath.startsWith('/updates')) return '/updates/';
+    if(currentPath.startsWith('/noticeboard')) return '/noticeboard/';
     const explorePaths=['/around-sk8','/cheadle','/cheadle-hulme','/gatley','/heald-green',
       '/food-drink','/kids-family','/outdoors','/local-history','/planning','/updates'];
     if(explorePaths.some(prefix=>currentPath===prefix||currentPath.startsWith(prefix+'/'))) return '/around-sk8/';
@@ -71,10 +91,15 @@ if(sk8HeaderRow&&nav&&!location.pathname.startsWith('/admin/')){
   // publisher/admin tasks. Secondary routes remain accessible under More.
   const items=[
     ['Home','/'],
+    ['What’s New','/whats-new/'],
     ['What’s On','/whats-on/'],
     ['My SK8','/my-sk8/'],
+    ['Pocket Diary','/whats-on/calendar/'],
+    ['Friday Puzzle','/weekly-challenge/'],
     ['Guides','/guides/'],
-    ['Explore SK8','/around-sk8/']
+    ['Explore SK8','/around-sk8/'],
+    ['Local Life','/updates/'],
+    ['Noticeboard','/noticeboard/']
   ];
   const secondaryItems=[
     ['Where to start','/start/'],
@@ -114,6 +139,10 @@ if(sk8HeaderRow&&nav&&!location.pathname.startsWith('/admin/')){
     const labelSpan=document.createElement('span');
     labelSpan.textContent=label;
     link.appendChild(labelSpan);
+    if(['/whats-new/','/whats-on/calendar/','/weekly-challenge/'].includes(href)){
+      link.dataset.nueLink='';link.dataset.nueType=href.includes('calendar')?'calendar':href.includes('challenge')?'puzzle':'site-discovery';
+      link.dataset.linkLocation='main-navigation';
+    }
     if(href==='/my-sk8/'){
       link.classList.add('nav-my-sk8');
       const badge=document.createElement('span');
@@ -169,7 +198,7 @@ if(sk8HeaderRow&&nav&&!location.pathname.startsWith('/admin/')){
   if(activeHref==='/join/'){
     joinButton.setAttribute('aria-current','page');
   }
-  nav.appendChild(joinButton);
+  navMoreMenu.appendChild(joinButton);
 
   const subscriberKey='sk8_subscriber_recognition_v1';
   const readRecognisedSubscriber=()=>{
@@ -201,8 +230,8 @@ if(sk8HeaderRow&&nav&&!location.pathname.startsWith('/admin/')){
         latest=document.createElement('a');
         latest.className='button reader-nav-latest';
         latest.href='/latest';
-        latest.textContent='See what’s new';
-        nav.insertBefore(latest,joinButton);
+        latest.textContent='Latest issue';
+        nav.insertBefore(latest,navMore);
       }
     }else if(latest){
       latest.remove();
@@ -240,7 +269,10 @@ ensureMySk8PageSaveAssets();
 
 const setMenuLabel=(open)=>{if(!menu)return;menu.setAttribute('aria-expanded',String(open));const label=menu.querySelector('span:last-child');if(label)label.textContent=open?'Close':'Menu';else menu.textContent=open?'Close':'Menu';};
 if(menu&&nav){
-  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');setMenuLabel(open);});
+  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');if(!open){const more=nav.querySelector('.nav-more');if(more)more.open=false;}setMenuLabel(open);});
+  const compact=window.matchMedia('(max-width:1020px)');
+  const reset=()=>{nav.classList.remove('open');const more=nav.querySelector('.nav-more');if(more)more.open=false;setMenuLabel(false);};
+  compact.addEventListener?.('change',reset);window.addEventListener('pageshow',e=>{if(e.persisted)reset();});
   // Avoid trapping keyboard and mobile readers in an open menu.
   document.addEventListener('keydown',event=>{
     if(event.key!=='Escape')return;
@@ -301,6 +333,7 @@ const sourceLabel=value=>{
   return {
     facebook:'Facebook',
     instagram:'Instagram',
+    nextdoor:'Nextdoor',
     meta:'Meta',
     whatsapp:'WhatsApp',
     google:'Google',
@@ -411,7 +444,7 @@ function deriveAttribution(options={}){
       signup_content:groupLabel
     };
   }
-  if(['facebook','instagram'].includes(source)&&(/social|organic/.test(medium)||medium==='page'||medium==='post')){
+  if(['facebook','instagram','nextdoor'].includes(source)&&(/social|organic/.test(medium)||medium==='page'||medium==='post')){
     return {
       acquisition_channel:'Organic Social',
       signup_source:sourceLabel(source),
@@ -473,6 +506,14 @@ function deriveAttribution(options={}){
       return {
         acquisition_channel:'Organic Social',
         signup_source:'Facebook',
+        signup_campaign:'',
+        signup_content:''
+      };
+    }
+    if(/(^|\.)nextdoor\.(com|co\.uk)$/.test(referralHost)){
+      return {
+        acquisition_channel:'Organic Social',
+        signup_source:'Nextdoor',
         signup_campaign:'',
         signup_content:''
       };
@@ -999,38 +1040,49 @@ if(menu&&nav){
 (function signupModal(){
   const triggers=[...document.querySelectorAll('.nav-join,[data-open-signup]')];
   if(!triggers.length)return;
-  const readerCount=Number(SK8_CONFIG.publicStats&&SK8_CONFIG.publicStats.subscriberCount)||300;
+  const readerProof=String(SK8_CONFIG.publicStats?.subscriberCount||'').trim();
+  const readerLine=/^(?:about )?[0-9][0-9,]*$/.test(readerProof)?'Join '+readerProof+' local readers':'Join your local readers';
   const modal=document.createElement('div');
   modal.className='signup-modal';
   modal.hidden=true;
   modal.innerHTML=`<div class="signup-modal-backdrop" data-close-signup></div>
     <section class="signup-modal-card" role="dialog" aria-modal="true" aria-labelledby="signup-modal-title">
       <button class="signup-modal-close" type="button" aria-label="Close signup" data-close-signup>×</button>
-      <div class="signup-modal-art"><span>ONE FREE LOCAL EMAIL</span><strong>Every Friday, without the endless scroll.</strong><small>Cheadle · Cheadle Hulme · Gatley · Heald Green</small></div>
+      <figure class="signup-modal-art"><img src="/assets/images/time-capsule/abney-hall-park-2007.jpg" alt="Abney Hall Park lake, Cheadle, archive photograph from 2007"><figcaption>Abney Hall Park · <a href="https://commons.wikimedia.org/wiki/File:Abney_Hall_Park,_Cheadle_-_geograph.org.uk_-_389370.jpg">Mike Harris / Geograph</a>, 2007 · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption></figure>
       <div class="signup-modal-copy">
-        <div class="eyebrow">Join ${readerCount}+ local readers</div>
-        <h2 id="signup-modal-title">Get the free Friday Scoop.</h2>
-        <p>Weekend plans, useful updates, new openings and money-saving local ideas in one quick email.</p>
+        <div class="eyebrow">${readerLine}</div>
+        <h2 id="signup-modal-title">Your weekend starts here.</h2>
+        <p>Free every Friday: local events, low-cost days out and stories worth sharing.</p>
         <form class="signup signup-modal-form" action="https://assets.mailerlite.com/jsonp/2462354/forms/193724501149615325/subscribe" method="post" data-signup-form data-form-position="modal">
-          <label class="sr-only" for="modal-email">Email address</label>
+          <label for="modal-email">Your email</label>
           <input id="modal-email" type="email" name="fields[email]" inputmode="email" autocomplete="email" placeholder="Your email address" required>
           <button class="button" type="submit">Subscribe free</button>
         </form>
-        <small>Local, useful and free. No spam. Unsubscribe whenever you like. <a href="/privacy.html">Privacy</a>.</small>
+        <small>Unsubscribe any time. <a href="/privacy.html">Privacy</a> · <a href="/latest/">Read the latest edition first</a>.</small>
       </div>
     </section>`;
   document.body.appendChild(modal);
   let lastTrigger=null;
   const open=trigger=>{
     lastTrigger=trigger;modal.hidden=false;document.body.classList.add('modal-open');
+    if(nav?.classList.contains('open')){nav.classList.remove('open');setMenuLabel(false);}
+    const more=nav?.querySelector('.nav-more');if(more)more.open=false;
     requestAnimationFrame(()=>{modal.classList.add('is-open');const input=modal.querySelector('input[type=email]');if(input)input.focus();});
     sk8Track('signup_modal_open',{trigger_location:trigger.closest('header')?'header':'page'});
   };
   const close=()=>{
     modal.classList.remove('is-open');document.body.classList.remove('modal-open');
-    setTimeout(()=>{modal.hidden=true;if(lastTrigger)lastTrigger.focus();},180);
+    setTimeout(()=>{modal.hidden=true;if(lastTrigger?.getClientRects().length)lastTrigger.focus();else sk8Header?.querySelector('.edition-header-join,.menu-btn')?.focus();},180);
   };
   triggers.forEach(trigger=>trigger.addEventListener('click',event=>{event.preventDefault();open(trigger);}));
   modal.querySelectorAll('[data-close-signup]').forEach(el=>el.addEventListener('click',close));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)close();});
+  document.addEventListener('keydown',event=>{
+    if(modal.hidden)return;
+    if(event.key==='Escape'){event.preventDefault();close();return;}
+    if(event.key!=='Tab')return;
+    const focusable=[...modal.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]')].filter(e=>e.getClientRects().length);
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+  });
 })();

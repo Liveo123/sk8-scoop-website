@@ -134,11 +134,11 @@ try {
     "expiresAt:Date.now()+30*86400000})); true"
   );
   await navigate('/my-sk8/?subscriber-test=recognised');
-  check('Recognised reader gets See what’s new', await evalJS(
-    "document.querySelector('.reader-nav-latest')?.textContent.trim()==='See what’s new'"
+  check('Recognised reader gets direct latest issue shortcut', await evalJS(
+    "(() => {const node=document.querySelector('.reader-nav-latest');const unified=document.body.classList.contains('sk8-unified-ux');return Boolean(node&&node.getBoundingClientRect().width>0&&node.textContent.trim()===(unified?'Latest issue':'See what’s new')&&new URL(node.href).pathname==='/latest');})()"
   ));
-  check('Join free is retained beside latest link', await evalJS(
-    "document.querySelector('.reader-nav-join')?.textContent.trim()==='Join free'"
+  check('Join free is retained and public masthead points directly to Join', await evalJS(
+    "(() => {const nav=document.querySelector('.reader-nav-join'),unified=document.body.classList.contains('sk8-unified-ux');const action=unified?document.querySelector('.edition-header-join'):nav;return Boolean(nav&&nav.textContent.trim()==='Join free'&&action&&action.getAttribute('href')==='/join/'&&action.getBoundingClientRect().width>0);})()"
   ));
   const recognised = await accessStatus();
   check('Local recognition alone does not become server authentication',
