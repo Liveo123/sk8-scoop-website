@@ -35,22 +35,23 @@ const checkPaleDateContrast=async viewportName=>{
  const result=await evaluate(`(() => {
    const host=document.querySelector('.reader-first-discovery');
    if(!host)return {found:false};
+   const approved=document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='home';
    const probe=document.createElement('time');
-   probe.className='reader-first-date';
-   probe.textContent='Sat 24 Oct';
-   probe.style.position='absolute';
-   probe.style.left='-10000px';
-   host.append(probe);
-   const style=getComputedStyle(probe);
-   const colour=style.color, background=style.backgroundColor;
-   const actual=[...document.querySelectorAll('.reader-first-event .reader-first-date')]
-     .every(x=>getComputedStyle(x).color===colour&&getComputedStyle(x).backgroundColor===background);
-   probe.remove();
-   return {found:true,colour,background,actual};
+   probe.className='reader-first-date';probe.textContent='Sat 24 Oct';
+   probe.style.position='absolute';probe.style.left='-10000px';host.append(probe);
+   const style=getComputedStyle(probe),colour=style.color,background=style.backgroundColor;
+   const dates=[...document.querySelectorAll('.reader-first-event .reader-first-date')];
+   const actual=dates.every(x=>getComputedStyle(x).color===colour&&getComputedStyle(x).backgroundColor===background);
+   const parse=c=>c.match(/[0-9.]+/g)?.map(Number);
+   const bg=x=>{for(let n=x;n;n=n.parentElement){const c=parse(getComputedStyle(n).backgroundColor);if(c?.length===3||c?.length===4&&c[3]===1)return c}return [255,255,255]};
+   const L=c=>c.slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+   const contrast=x=>{const a=L(parse(getComputedStyle(x).color)),b=L(bg(x));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+   const ratios=[probe,...dates,...dates.flatMap(d=>[...d.querySelectorAll('span,strong')])].map(contrast);
+   probe.remove();return {found:true,approved,colour,background,actual,minContrast:Math.min(...ratios)};
  })()`);
- check(result?.found&&result.colour==='rgb(16, 72, 80)'&&
-   result.background==='rgb(230, 240, 237)'&&result.actual,
-   'Pale homepage date tiles have dark teal text and AA contrast at '+viewportName);
+ check(result?.found&&result.actual&&result.minContrast>=4.5&&
+   (result.approved||result.colour==='rgb(16, 72, 80)'&&result.background==='rgb(230, 240, 237)'),
+   'Date labels retain WCAG AA measured text contrast at '+viewportName+': '+JSON.stringify(result));
 };
 
 try{
@@ -96,13 +97,18 @@ try{
  await shot('homepage-desktop.png');
 
  await waitFor("document.querySelectorAll('[data-explore-grid] .reader-explore-tile').length===6");
- check(await evaluate("(() => {const tiles=[...document.querySelectorAll('.home-locality-links a')];return tiles.length===4&&tiles.every(x=>document.body.classList.contains('sk8-approved-editorial')?x.getBoundingClientRect().height>=44&&x.getBoundingClientRect().width>=130&&x.innerText.trim()&&x.href.includes('/whats-on/?area='):x.getBoundingClientRect().height>=100&&getComputedStyle(x).backgroundImage.includes('gradient'))})()"),'Four readable locality links remain large enough to use; older artwork tiles retain their design');
+ check(await evaluate("(() => {const tiles=[...document.querySelectorAll('.home-locality-links a')];return tiles.length===4&&tiles.every(x=>document.body.classList.contains('sk8-approved-editorial')?x.getBoundingClientRect().height>=44&&x.getBoundingClientRect().width>=130&&x.innerText.trim()&&['/cheadle/','/cheadle-hulme/','/gatley/','/heald-green/'].includes(x.pathname):x.getBoundingClientRect().height>=100&&getComputedStyle(x).backgroundImage.includes('gradient'))})()"),'Four readable locality links remain large enough to use; older artwork tiles retain their design');
  check(await evaluate("(() => {const banners=[...document.querySelectorAll('[data-explore-grid] .reader-explore-photo')];return banners.length===6&&banners.every(x=>getComputedStyle(x).backgroundImage.includes('gradient')&&!getComputedStyle(x).backgroundImage.includes('url(')&&getComputedStyle(x,'::before').content!=='none')})()"),'Six category covers replace blurred file thumbnails with scalable artwork');
+ if(await evaluate("document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='home'")){
+   check(await evaluate(`(async() => {const cards=[...document.querySelectorAll('.home-resource-grid>.home-resource-card')];const receipt=await fetch('/data/newsletter-edition-receipt.json',{cache:'no-store'}).then(r=>r.json());const expected=[receipt.records.find(x=>x.key===receipt.latest_key)?.route,'/free-cheap-guide/','/52-adventures/'];return cards.length===3&&cards.every((card,i)=>{const title=card.querySelector('h3'),link=[...card.querySelectorAll('a')].find(a=>a.pathname===expected[i]),r=link?.getBoundingClientRect();return title?.innerText.trim()&&getComputedStyle(title).visibility==='visible'&&r?.height>=44&&r.width>=44&&r.right<=innerWidth+2})})()`),'Approved compact issue and guide cards keep distinct readable titles and visible 44px direct actions');
+   check(await evaluate(`[...document.querySelectorAll('.home-resource-card :is(.reader-latest-cover,.home-resource-visual)')].every(x=>getComputedStyle(x).display==='none')`),'Approved design suppresses obsolete decorative guide artwork rather than presenting empty boxes');
+ }else{
  check(await evaluate("(() => {const panel=document.querySelector('.home-resource-free-cheap .home-resource-visual');const art=getComputedStyle(panel,'::before').backgroundImage;return art.includes('free-guide-bg-user-20261024.png') && getComputedStyle(panel.querySelector('.home-poster-headline')).color==='rgb(16, 72, 80)';})()"),'Faded Free & Cheap MidJourney art sits behind dark teal live text');
  check(await evaluate("(() => {const panel=document.querySelector('.home-resource-adventures .home-resource-visual');const style=getComputedStyle(panel);return style.backgroundImage.includes('52-adventures-user-artwork-fallback-20261024.png')&&getComputedStyle(panel.querySelector('.home-poster-headline')).color==='rgb(16, 72, 80)';})()"),'Selected 52 Adventures artwork loaded behind sharp dark teal text');
  check(await evaluate("new Promise(resolve=>{const image=new Image();image.onload=()=>resolve(image.naturalWidth===133&&image.naturalHeight===200);image.onerror=()=>resolve(false);image.src='https://res.cloudinary.com/gocq00bt/image/upload/v1792839378/sk8-scoop/homepage/52-adventures-user-artwork-fallback-20261024.png';})"),'Permanent 52 Adventures asset loads and decodes inside the preview browser');
  check(await evaluate("(() => {const grid=document.querySelector('.home-resource-grid');const issue=grid.querySelector('.reader-latest-panel');const guide=grid.querySelector('.home-resource-free-cheap');return grid.children.length===3&&(document.body.classList.contains('sk8-approved-editorial')?issue.querySelector('a[href]')&&guide.querySelector('a[href]')&&issue.getBoundingClientRect().height>=44&&guide.getBoundingClientRect().height>=44:issue.getBoundingClientRect().height>guide.getBoundingClientRect().height)&&document.querySelectorAll('.home-resource-visual .home-poster').length===2})()"),'One featured issue and two clear guide posters create visual hierarchy');
  check(await evaluate("(() => [...document.querySelectorAll('.home-resource-guide .home-resource-visual img')].every(x=>getComputedStyle(x).display==='none'))()"),'Old floating guide thumbnails are hidden');
+ }
  await evaluate("document.querySelector('#your-area').scrollIntoView({block:'start',behavior:'instant'});true");
  await sleep(100);await shot('home-places-categories-desktop.png');
  await evaluate("document.querySelector('.home-resources-section').scrollIntoView({block:'start',behavior:'instant'});true");

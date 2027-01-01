@@ -43,10 +43,12 @@ jobs:
           node scripts/promote-ready-events.mjs
           node scripts/check-post-launch-v2.mjs
           git diff --check
+      - name: Refresh checked Pocket Diary from canonical occurrences
+        run: python3 tools/sk8-pocket-diary/refresh-maintenance.py
       - name: Confirm change scope
         shell: bash
         run: |
-          extras="$(git diff --name-only -- . ':!data/events.json' ':!data/website-harvest.json')"
+          extras="$(git diff --name-only -- . ':!data/events.json' ':!data/website-harvest.json' ':!data/pocket-diary-published-manifest.json' ':!whats-on/calendar/index.html' ':!whats-on/calendar/all.ics' ':!whats-on/calendar/core.ics' ':!whats-on/calendar/arts.ics' ':!whats-on/calendar/outdoors.ics' ':!whats-on/calendar/events-preview.ics')"
           if [ -n "$extras" ]; then
             echo "Unexpected modified files: $extras"
             exit 1
@@ -54,14 +56,14 @@ jobs:
       - name: Commit only verified expiry changes
         shell: bash
         run: |
-          if git diff --quiet -- data/events.json data/website-harvest.json; then
+          if git diff --quiet -- data/events.json data/website-harvest.json data/pocket-diary-published-manifest.json whats-on/calendar/index.html whats-on/calendar/all.ics whats-on/calendar/core.ics whats-on/calendar/arts.ics whats-on/calendar/outdoors.ics whats-on/calendar/events-preview.ics; then
             echo 'No expired events; nothing to commit.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- data/events.json data/website-harvest.json
-          git commit -m 'chore(whats-on): retire expired events and preserve audit'
+          git add -- data/events.json data/website-harvest.json data/pocket-diary-published-manifest.json whats-on/calendar/index.html whats-on/calendar/all.ics whats-on/calendar/core.ics whats-on/calendar/arts.ics whats-on/calendar/outdoors.ics whats-on/calendar/events-preview.ics
+          git commit -m 'chore(whats-on): retire expired events and refresh checked diary'
           git push origin HEAD:main
           echo 'Changed source; production deployment must still be verified.'
 
