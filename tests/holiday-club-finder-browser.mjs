@@ -188,6 +188,9 @@ try {
     check(await evalJS("document.getElementById('expired')?.hidden===false && document.getElementById('expired')?.textContent.includes('These Christmas listings have expired')"),
       'Expired Christmas guide clearly labelled');
     check(await count()===0,'No expired holiday club booking cards shown');
+    const retiredControlsHidden = "['find-club-link','finder-featured-offer','finder-featured-shortcut'].every(id=>{const e=document.getElementById(id);return e.hidden&&getComputedStyle(e).display==='none'&&e.getBoundingClientRect().height===0;})";
+    check(await evalJS(retiredControlsHidden),'Expired hero and commercial controls actually disappear');
+
     check(await evalJS("document.getElementById('finder-featured-offer').hidden && document.getElementById('finder-sponsored').hidden"),'Expired placements and offer do not persist onsite');
     check(await evalJS("document.querySelector('.finder-filters')?.hidden===true"),
       'Out-of-date date and age filters hidden');
@@ -206,11 +209,17 @@ try {
       await rpc('Emulation.setDeviceMetricsOverride',{width,height:844,screenWidth:width,screenHeight:844,deviceScaleFactor:1,mobile:true});
       await goto();
       check(await count()===0,'Expired cards stay hidden at '+width+'px');
+      check(await evalJS(retiredControlsHidden),'Expired controls actually disappear at '+width+'px');
       check(await evalJS("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),
         'Expired-state mobile layout fits at '+width+'px');
       check(await evalJS("(() => {const a=document.querySelector('#expired a[href=\"/kids-family/\"]');if(!a)return false;const b=a.getBoundingClientRect();return b.width>0&&b.height>0&&getComputedStyle(a).visibility==='visible';})()"),
         'Current family link remains visible and operable at '+width+'px');
       await screenshot('mobile-expired-'+width+'.png');
+    }
+    // Raw source must fail closed even before any page script runs.
+    const raw=await (await fetch(BASE+'/kids-family/holiday-club-finder/')).text();
+    for(const id of ['find-club-link','finder-featured-offer','finder-featured-shortcut']){
+      check(new RegExp('<[^>]*id="'+id+'"[^>]*\\bhidden\\b[^>]*>').test(raw),'Static '+id+' starts hidden');
     }
     console.log('Seasonal finder correctly retires all Christmas club cards and offers current family ideas.');
   }
