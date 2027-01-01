@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 
 const BASE_URL = (process.env.HEADER_QA_BASE_URL || 'https://www.sk8scoop.com').replace(/\/$/, '');
 const CHROME = process.env.CHROME || 'google-chrome';
-const widths = [390, 820, 821, 1024, 1199, 1200, 1279, 1280, 1359, 1360, 1366, 1440];
+const widths = [390, 820, 821, 1020, 1021, 1024, 1199, 1200, 1279, 1280, 1359, 1360, 1366, 1440];
 const routes = ['/', '/advertise.html', '/about.html'];
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 

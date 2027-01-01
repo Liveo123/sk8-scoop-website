@@ -26,8 +26,18 @@ test('navigation breakpoints match CSS, JS and browser QA',()=>{
   assert.ok(searchCss.includes('@media(max-width:1359px)'));
   assert.ok(searchCss.includes('(max-width:1359px)'));
   assert.ok(searchJs.includes('max-width: 1359px'));
-  assert.ok(config.includes('20261026-headerwidth1'));
-  assert.ok(script.includes('20261026-headerwidth1'));
+  if(script.includes("sk8-unified-ux")){
+    const unified=read('assets/sk8-unified-ux.css');
+    assert.ok(config.includes('20270101-unified1'));
+    assert.ok(script.includes('20270101-unified1'));
+    assert.ok(script.includes('(max-width:1020px)'));
+    assert.ok(searchJs.includes('(min-width: 1021px)'));
+    assert.ok(unified.includes('@media(max-width:1020px)'));
+    assert.ok(header.includes('1020, 1021'));
+  }else{
+    assert.ok(config.includes('20261026-headerwidth1'));
+    assert.ok(script.includes('20261026-headerwidth1'));
+  }
   assert.ok(header.includes('1199, 1200, 1279, 1280, 1359, 1360, 1366, 1440'));
 });
 test('white text on dark-orange Join CTA meets WCAG AA normal text',()=>{
@@ -36,6 +46,15 @@ test('white text on dark-orange Join CTA meets WCAG AA normal text',()=>{
   assert.match(block,/color:#fff!important/);
   const luminance=hex=>{const [r,g,b]=hex.match(/\w\w/g).map(v=>parseInt(v,16)/255).map(v=>v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4));return 0.2126*r+0.7152*g+0.0722*b};
   assert.ok(1.05/(luminance('b84e00')+.05)>=4.5);
+  if(script.includes("sk8-unified-ux")){
+    const unified=read('assets/sk8-unified-ux.css');
+    const green=unified.match(/--sk8-green:#([0-9a-f]{6})/i)?.[1];
+    const masthead=unified.match(/\.site-header\.sk8-unified-header \.edition-header-join\{([^}]+)\}/)?.[1]||'';
+    assert.ok(green);
+    assert.match(masthead,/background:var\(--sk8-green\)!important/);
+    assert.match(masthead,/color:#fff!important/);
+    assert.ok(1.05/(luminance(green)+.05)>=4.5);
+  }
 });
 test('sitemap preserves approved pages without adding private/noindex routes',()=>{
   const loc=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
