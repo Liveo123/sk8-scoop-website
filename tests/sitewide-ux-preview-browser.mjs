@@ -407,7 +407,7 @@ try {
     available:document.querySelectorAll('.guide-grid > article.guide-card').length,
     currentIds:[...document.querySelectorAll('.guide-grid > article.guide-card')].map(el=>el.id),
     futureIds:[...document.querySelectorAll('.sitewide-developing .guide-card')].map(el=>el.id),
-    futureHidden:[...document.querySelectorAll('.sitewide-developing .guide-card')].every(el=>!el.getClientRects().length),
+    futureHidden:[...document.querySelectorAll('.sitewide-developing .guide-card')].every(el=>!el.checkVisibility({contentVisibilityAuto:true,checkOpacity:true,checkVisibilityCSS:true})),
     launched:!!document.querySelector('.secrets-guide-card'),
     secretsVisible:!!document.querySelector('.guide-grid > #secrets .guide-status')?.getClientRects().length,
     secretsStatus:document.querySelector('.guide-grid > #secrets')?.innerText||'',
@@ -438,7 +438,7 @@ try {
   }
   await evaluate("document.querySelector('.sitewide-developing summary').click(); true");
   check('Planned guides can still be found without false live promises',
-    await evaluate("document.querySelector('.sitewide-developing').open && document.querySelectorAll('.sitewide-developing .guide-card').length==="+futureGuideIds.length+" && [...document.querySelectorAll('.sitewide-developing .guide-card')].every(el=>el.getClientRects().length>0)"));
+    await evaluate("document.querySelector('.sitewide-developing').open && document.querySelectorAll('.sitewide-developing .guide-card').length==="+futureGuideIds.length+" && [...document.querySelectorAll('.sitewide-developing .guide-card')].every(el=>el.checkVisibility({contentVisibilityAuto:true,checkOpacity:true,checkVisibilityCSS:true}))"));
 
   await navigate('/search/?q=Gatley');
   await waitFor("document.querySelector('[data-search-status]') && !document.querySelector('[data-search-status]').textContent.includes('Loading')",
