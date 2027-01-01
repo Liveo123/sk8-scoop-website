@@ -240,14 +240,35 @@ try {
   await setViewport(1360, 900, false);
   await navigate('/whats-on/');
   record('Desktop header has no horizontal overflow at 1360px', Boolean(await evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1')), String(await evaluate("document.documentElement.scrollWidth + '/' + document.documentElement.clientWidth")));
-  record('Desktop nav does not overlap logo at 1360px', Boolean(await evaluate(`(() => { const brand=document.querySelector('.brand')?.getBoundingClientRect(); const nav=document.querySelector('#main-nav')?.getBoundingClientRect(); if(!brand||!nav) return false; return brand.right <= nav.left + 0.5 && nav.right <= innerWidth + 1; })()`)));
+  const navGeometry = await evaluate(`(() => {
+    const brand=document.querySelector('.brand')?.getBoundingClientRect(), el=document.querySelector('#main-nav'), nav=el?.getBoundingClientRect();
+    const approved=document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='events';
+    if(!brand||!nav||!nav.width||!nav.height)return {ok:false};
+    const links=[...el.querySelectorAll(':scope>a')].filter(a=>a.getClientRects().length);
+    const contained=links.every(a=>{const r=a.getBoundingClientRect();return r.left>=nav.left-1&&r.right<=nav.right+1&&r.top>=nav.top-1&&r.bottom<=nav.bottom+1&&r.height>=24});
+    const disjoint=brand.right<=nav.left+.5||nav.right<=brand.left+.5||brand.bottom<=nav.top+.5||nav.bottom<=brand.top+.5;
+    return {ok:nav.right<=innerWidth+1&&nav.left>=0&&contained&&disjoint&&(approved?brand.bottom<nav.top:brand.right<=nav.left+.5),approved};
+  })()`);
+  record('Desktop nav does not overlap logo at 1360px and keeps all visible actions inside nav',navGeometry.ok, JSON.stringify(navGeometry));
 
   await setViewport(1120, 900, false);
   await navigate('/whats-on/');
-  record('Narrow desktop header switches to menu before overlap', Boolean(await evaluate(`(() => { const menu=document.querySelector('.menu-btn'); const nav=document.querySelector('#main-nav'); if(!menu||!nav) return false; return getComputedStyle(menu).display !== 'none' && getComputedStyle(nav).display === 'none'; })()`)));
-  record('Narrow desktop menu opens with My SK8 near the top', await click('.menu-btn'));
-  await sleep(120);
-  record('My SK8 remains discoverable in narrow desktop menu', Boolean(await evaluate(`(() => { const nav=document.querySelector('#main-nav'); const hrefs=[...nav.querySelectorAll(':scope>a')].map(a=>a.getAttribute('href')); return getComputedStyle(nav).display !== 'none' && hrefs.indexOf('/my-sk8/') === hrefs.indexOf('/whats-on/') + 1; })()`)));
+  const approvedNarrow=Boolean(await evaluate("document.body.classList.contains('sk8-approved-editorial')&&document.body.dataset.editorialPage==='events'"));
+  if(approvedNarrow){
+    record('Approved narrow desktop keeps a distinct, fully visible second navigation row',Boolean(await evaluate(`(() => {const b=document.querySelector('.brand').getBoundingClientRect(),n=document.querySelector('#main-nav'),r=n.getBoundingClientRect();return getComputedStyle(n).display!=='none'&&b.bottom<r.top&&r.left>=0&&r.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth+1&&[...n.querySelectorAll(':scope>a')].every(a=>{const x=a.getBoundingClientRect();return x.width>0&&x.height>=24&&x.right<=r.right+1})})()`)));
+  }else{
+    record('Narrow desktop header switches to menu before overlap', Boolean(await evaluate(`(() => { const menu=document.querySelector('.menu-btn'); const nav=document.querySelector('#main-nav'); if(!menu||!nav) return false; return getComputedStyle(menu).display !== 'none' && getComputedStyle(nav).display === 'none'; })()`)));
+    record('Narrow desktop menu opens with My SK8 near the top', await click('.menu-btn'));
+    await sleep(120);
+  }
+  record('My SK8 remains discoverable at narrow desktop', Boolean(await evaluate(`(() => { const nav=document.querySelector('#main-nav'); const hrefs=[...nav.querySelectorAll(':scope>a')].map(a=>a.getAttribute('href')); return getComputedStyle(nav).display !== 'none' && hrefs.indexOf('/my-sk8/') === hrefs.indexOf('/whats-on/') + 1; })()`)));
+  if(approvedNarrow){
+    await setViewport(390,844,true);await navigate('/whats-on/');
+    record('Approved phone nav starts closed and usable Menu opens',Boolean(await evaluate("getComputedStyle(document.querySelector('.menu-btn')).display!=='none'&&getComputedStyle(document.querySelector('#main-nav')).display==='none'"))&&await click('.menu-btn'));
+    record('Approved phone menu shows My SK8 and closes with Escape',Boolean(await evaluate(`(() => {const e=document.querySelector('#main-nav a[href="/my-sk8/"]');return !!e?.getClientRects().length})()`)));
+    await evaluate("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));true");
+    record('Phone navigation closed after Escape',Boolean(await evaluate("getComputedStyle(document.querySelector('#main-nav')).display==='none'")));
+  }
 
   await setViewport(390, 844, true);
   await navigate('/my-sk8/');

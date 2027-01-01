@@ -66,8 +66,8 @@ jobs:
             code="$(curl -L -sS --max-time 20 -D /tmp/sk8-live-headers -o /tmp/sk8-live-home -w '%{http_code}' 'https://www.sk8scoop.com/' || true)"
             if [ "$code" = 200 ] &&
               grep -Fq 'reader-first-discovery' /tmp/sk8-live-home &&
-              grep -Fq 'Good local ideas, every Friday' /tmp/sk8-live-home; then
-              echo "Live www.sk8scoop.com serves the approved homepage release #240"
+              { grep -Fq 'Good local ideas, every Friday' /tmp/sk8-live-home || { grep -Fq 'data-editorial-page="home"' /tmp/sk8-live-home && grep -Fq 'sk8-approved-editorial' /tmp/sk8-live-home && grep -Fq 'Your weekend, sorted.' /tmp/sk8-live-home && grep -Fq 'Good local ideas. Every Friday.' /tmp/sk8-live-home && grep -Fq 'class="edition-header-join" href="/join/"' /tmp/sk8-live-home; }; }; then
+              echo "Live www.sk8scoop.com serves an exact approved homepage layout"
               for route in whats-on/ guides/ search/; do
                 status="$(curl -L -sS --max-time 20 -o /tmp/sk8-live-route -w '%{http_code}' "https://www.sk8scoop.com/$route" || true)"
                 [ "$status" = 200 ] || { echo "Live $route returned $status"; exit 1; }
